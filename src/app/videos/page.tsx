@@ -109,7 +109,7 @@ function getInterleavedBaseItems(): AllVideoItem[] {
   return [...newItems, ...oldItems];
 }
 
-export interface EduFilterItem {
+interface EduFilterItem {
   id: string;
   name: string;
   emoji: string;
@@ -119,7 +119,7 @@ export interface EduFilterItem {
 }
 
 // Helper to check if a video is Danny Go or DJ Raphi and >= 30 minutes
-export function isDanceLongVideo(vid: EducationalVideo): boolean {
+function isDanceLongVideo(vid: EducationalVideo): boolean {
   const isTarget =
     vid.channel === "Danny Go!" ||
     vid.channel === "DJ Raphi" ||
