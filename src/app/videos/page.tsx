@@ -58,6 +58,7 @@ function getInterleavedEduVideos(): EducationalVideo[] {
     "Sesame Street",
     "Nat Geo Kids",
     "Danny Go!",
+    "DJ Raphi",
     "Wild Safari",
     "Ms Rachel",
     "Numberblocks",
@@ -113,12 +114,32 @@ export interface EduFilterItem {
   name: string;
   emoji: string;
   count: number;
-  type: "all" | "channel" | "category";
+  type: "all" | "channel" | "category" | "custom";
   target: string;
+}
+
+// Helper to check if a video is Danny Go or DJ Raphi and >= 30 minutes
+export function isDanceLongVideo(vid: EducationalVideo): boolean {
+  const isTarget =
+    vid.channel === "Danny Go!" ||
+    vid.channel === "DJ Raphi" ||
+    (vid.title &&
+      (vid.title.toLowerCase().includes("danny go") ||
+        vid.title.toLowerCase().includes("dj raphi")));
+  if (!isTarget) return false;
+  if (vid.category === "habits") return false;
+  const d = vid.duration || "";
+  if (d.includes("giờ") || d.includes("hour")) return true;
+  const m = d.match(/(\d+)\s*phút/);
+  return !!(m && parseInt(m[1], 10) >= 30);
 }
 
 const eduUnifiedFilters: EduFilterItem[] = [
   { id: "all", name: "Tất cả", emoji: "🌟", count: educationalVideos.length, type: "all", target: "all" },
+  { id: "dance-30min", name: "⚡ Nhảy 30+ Phút", emoji: "🕺", count: educationalVideos.filter(isDanceLongVideo).length, type: "custom", target: "dance-30min" },
+  { id: "movement", name: "Nhảy múa vui", emoji: "💃", count: educationalVideos.filter(v => v.category === "movement").length, type: "category", target: "movement" },
+  { id: "danny-go", name: "Danny Go!", emoji: "🏃", count: educationalVideos.filter(v => v.channel === "Danny Go!").length, type: "channel", target: "Danny Go!" },
+  { id: "dj-raphi", name: "DJ Raphi", emoji: "🎧", count: educationalVideos.filter(v => v.channel === "DJ Raphi").length, type: "channel", target: "DJ Raphi" },
   { id: "art", name: "Bé vẽ sáng tạo", emoji: "🎨", count: educationalVideos.filter(v => v.category === "art").length, type: "category", target: "art" },
   { id: "art-for-kids", name: "Art for Kids", emoji: "🎨", count: educationalVideos.filter(v => v.channel === "Art for Kids Hub").length, type: "channel", target: "Art for Kids Hub" },
   { id: "yoga", name: "Yoga & Cảm xúc", emoji: "🧘‍♀️", count: educationalVideos.filter(v => v.category === "yoga").length, type: "category", target: "yoga" },
@@ -133,7 +154,6 @@ const eduUnifiedFilters: EduFilterItem[] = [
   { id: "ms-rachel", name: "Ms Rachel", emoji: "👧", count: educationalVideos.filter(v => v.channel === "Ms Rachel").length, type: "channel", target: "Ms Rachel" },
   { id: "numberblocks", name: "Numberblocks", emoji: "🔢", count: educationalVideos.filter(v => v.channel === "Numberblocks").length, type: "channel", target: "Numberblocks" },
   { id: "alphablocks", name: "Alphablocks", emoji: "🔤", count: educationalVideos.filter(v => v.channel === "Alphablocks").length, type: "channel", target: "Alphablocks" },
-  { id: "danny-go", name: "Danny Go! Nhảy", emoji: "🏃", count: educationalVideos.filter(v => v.channel === "Danny Go!").length, type: "channel", target: "Danny Go!" },
   { id: "speech", name: "Bé tập nói", emoji: "🗣️", count: educationalVideos.filter(v => v.category === "speech").length, type: "category", target: "speech" },
   { id: "caities-classroom", name: "Caitie's Class", emoji: "🎨", count: educationalVideos.filter(v => v.channel === "Caitie's Classroom").length, type: "channel", target: "Caitie's Classroom" },
   { id: "super-simple", name: "Super Simple", emoji: "🎵", count: educationalVideos.filter(v => v.channel === "Super Simple").length, type: "channel", target: "Super Simple" },
@@ -492,10 +512,11 @@ function VideosContent() {
       if (selectedEduFilter !== "all") {
         const item = eduUnifiedFilters.find((f) => f.id === selectedEduFilter);
         if (item) {
-          if (item.type === "channel" && vid.channel !== item.target) {
+          if (item.type === "custom" && item.target === "dance-30min") {
+            if (!isDanceLongVideo(vid)) return false;
+          } else if (item.type === "channel" && vid.channel !== item.target) {
             return false;
-          }
-          if (item.type === "category" && vid.category !== item.target) {
+          } else if (item.type === "category" && vid.category !== item.target) {
             return false;
           }
         }

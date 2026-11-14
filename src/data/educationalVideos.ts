@@ -17,6 +17,7 @@ export interface EducationalVideo {
     | "Alphablocks"
     | "Super Simple"
     | "Danny Go!"
+    | "DJ Raphi"
     | "Steve & Maggie"
     | "Oxford Phonics"
     | "Wild Safari"
@@ -166,6 +167,14 @@ export const educationalChannels = [
     emoji: "🏃",
     color: "#8B5CF6",
     description: "Vận động thể chất, nhảy theo nhạc & Brain Break",
+  },
+  {
+    id: "dj-raphi",
+    channelName: "DJ Raphi",
+    name: "DJ Raphi",
+    emoji: "🎧",
+    color: "#F59E0B",
+    description: "Vũ điệu sôi động, bài tập nhảy Cardio & Workout tràn đầy năng lượng",
   },
   {
     id: "steve-maggie",
