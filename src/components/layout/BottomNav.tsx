@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { BookOpen, Music, Gamepad2, Home, Tv } from "lucide-react";
+import { BookOpen, Music, Gamepad2, Home, Tv, Puzzle } from "lucide-react";
 import { useAppStore } from "@/stores/appStore";
 import { useEffect, useState } from "react";
 import { playSFX } from "@/utils/soundEffects";
@@ -13,6 +13,7 @@ const navItems = [
   { href: "/learn", icon: BookOpen, label: "Học", emoji: "📚" },
   { href: "/videos", icon: Tv, label: "Xem & Hát", emoji: "📺" },
   { href: "/play", icon: Gamepad2, label: "Chơi", emoji: "🎮" },
+  { href: "/games", icon: Puzzle, label: "Vui Chơi", emoji: "🎠" },
   { href: "/review", icon: BookOpen, label: "Ôn tập", emoji: "📝" },
 ];
 

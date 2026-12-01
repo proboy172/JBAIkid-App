@@ -41,7 +41,7 @@ export interface ChoiceRound {
 export function CalmChoiceGame({
   title,
   emoji,
-  backHref = "/play/junior",
+  backHref = "/games",
   rounds,
   choiceColumns = 2,
   choiceSizeClass,

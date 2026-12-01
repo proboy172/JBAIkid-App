@@ -9,7 +9,7 @@ import { playSFX } from "@/utils/soundEffects";
 export function JuniorGameShell({
   title,
   emoji,
-  backHref = "/play/junior",
+  backHref = "/games",
   backLabel = "Khu Vui Chơi",
   promptText,
   promptLang = "vi-VN",

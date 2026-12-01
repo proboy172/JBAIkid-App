@@ -19,7 +19,7 @@ export default function JuniorPlayPage() {
     <div className="min-h-dvh flex flex-col">
       {/* Header */}
       <div className="pt-3 sm:pt-5 pb-2 px-5 relative z-10 flex items-center justify-between max-w-2xl mx-auto w-full">
-        <BackButton label="Game Center" href="/play" />
+        <BackButton label="Home" href="/" />
         <div className="glass-card px-3 py-1 text-sm font-bold flex items-center gap-1">
           <span>⭐</span>
           <span style={{ color: "var(--color-primary)", fontFamily: "var(--font-heading)" }}>{isMounted ? totalStars : 0}</span>
