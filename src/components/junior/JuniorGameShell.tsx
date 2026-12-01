@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import BackButton from "@/components/layout/BackButton";
 import { useSpeech } from "@/hooks/useSpeech";
@@ -114,24 +114,40 @@ export function JuniorItemArt({
   alt: string;
   sizeClass?: string;
 }) {
-  const src = photoUrl || illustrationUrl;
+  // Trò chơi ưu tiên ảnh 3D nhẹ (~40KB) thay vì ảnh thực tế hàng MB; fallback emoji luôn sẵn.
+  const src = illustrationUrl || photoUrl;
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setLoaded(false);
+    setFailed(false);
+  }, [src]);
+
+  const showFallback = !src || failed || !loaded;
+
   return (
     <div className={`${sizeClass} relative flex items-center justify-center`}>
-      {src ? (
+      {/* Emoji luôn hiện trước khi ảnh tải xong / nếu ảnh lỗi → không thấy ô trống. */}
+      <span
+        className="junior-emoji-fallback text-5xl sm:text-6xl items-center justify-center w-full h-full absolute inset-0"
+        style={{ display: showFallback ? "flex" : "none" }}
+        aria-hidden
+      >
+        {emoji}
+      </span>
+      {src && !failed ? (
         <img
           src={src}
           alt={alt}
-          className="w-full h-full object-contain"
-          onError={(e) => {
-            (e.currentTarget as HTMLElement).style.display = "none";
-            const fb = e.currentTarget.parentElement?.querySelector(".junior-emoji-fallback") as HTMLElement | null;
-            if (fb) fb.style.display = "flex";
-          }}
+          className="w-full h-full object-contain relative"
+          loading="eager"
+          decoding="async"
+          style={{ opacity: loaded ? 1 : 0 }}
+          onLoad={() => setLoaded(true)}
+          onError={() => { setFailed(true); setLoaded(false); }}
         />
       ) : null}
-      <span className="junior-emoji-fallback text-5xl sm:text-6xl items-center justify-center w-full h-full" style={{ display: src ? "none" : "flex" }} aria-hidden>
-        {emoji}
-      </span>
     </div>
   );
 }
