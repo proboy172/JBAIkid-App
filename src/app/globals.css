@@ -722,3 +722,39 @@ button, a, [role="button"] {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
+
+/* Nội dung đọc không bị cắt/ẩn:
+   Không dùng truncate / line-clamp / ellipsis để cắt chữ ở bất kỳ giao diện nào.
+   Nội dung hiện đủ; nếu dài, hiện tóm tắt rõ thay vì cắt/che.
+   Chữ wrap, không overflow; không max-width cắt. */
+.truncate,
+.text-ellipsis {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  max-width: 100% !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+[class*="line-clamp-"] {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  -webkit-line-clamp: none !important;
+  line-clamp: none !important;
+  -webkit-box-orient: unset !important;
+  display: block !important;
+  max-width: 100% !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+/* Không ẩn chữ bằng line-clamp/truncate trên card */
+.truncate.leading-tight,
+.truncate.leading-snug,
+[class*="line-clamp-"].leading-tight,
+[class*="line-clamp-"].leading-snug {
+  line-height: 1.25 !important;
+}
+
