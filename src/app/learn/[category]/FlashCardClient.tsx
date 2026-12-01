@@ -14,6 +14,7 @@ import stringSimilarity from "string-similarity";
 import Link from "next/link";
 import { playSFX, playRealLifeSound } from "@/utils/soundEffects";
 import { getWordSyllables } from "@/utils/syllableHelper";
+import { getOptimizedImageSources } from "@/utils/imageSources";
 import SpeechPracticeModal from "@/components/shared/SpeechPracticeModal";
 
 export default function FlashCardClient() {
@@ -53,6 +54,8 @@ export default function FlashCardClient() {
 
   // Always show real photo directly (authentic Montessori learning)
   const currentImageUrl = current?.photoUrl || current?.illustrationUrl;
+  // Ảnh nhẹ: thumbnail/WebP + srcset (npm run optimize-images); không next/image vì output export.
+  const optimizedImage = getOptimizedImageSources(currentImageUrl);
 
   const playPhonicsSequence = useCallback(async () => {
     if (!current || syllables.length === 0 || isPlayingPhonics) return;
@@ -458,23 +461,29 @@ export default function FlashCardClient() {
 
                   {/* Visual Presentation: Montessori Real Photo Always Direct */}
                   <div className="relative w-20 h-20 sm:w-28 sm:h-28 md:w-36 md:h-36 shrink-0 rounded-2xl overflow-hidden flex items-center justify-center bg-gradient-to-b from-white to-slate-50 shadow-md border-2 border-white/90 my-0.5 sm:my-1 flashcard-photo-box">
+                    {/* Preload ảnh hiện tại */}
+                    {optimizedImage && !imageError ? (
+                      <link rel="preload" as="image" href={optimizedImage.src} imageSrcSet={optimizedImage.srcSet} imageSizes={optimizedImage.sizes} />
+                    ) : null}
                     {/* Emoji hiện trước khi ảnh tải xong / nếu ảnh lỗi → không thấy ô trống. */}
                     <motion.span
                       className="absolute inset-0 flex items-center justify-center text-4xl sm:text-5xl md:text-6xl"
-                      style={{ display: imageLoading || imageError || !currentImageUrl ? "flex" : "none" }}
+                      style={{ display: imageLoading || imageError || !optimizedImage ? "flex" : "none" }}
                       animate={{ scale: [1, 1.1, 1] }}
                       transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 2 }}
                       aria-hidden
                     >
                       {current.emoji}
                     </motion.span>
-                    {currentImageUrl && !imageError ? (
+                    {optimizedImage && !imageError ? (
                       <img
                         key={current.en}
-                        src={currentImageUrl}
+                        src={optimizedImage.src}
+                        srcSet={optimizedImage.srcSet}
+                        sizes={optimizedImage.sizes}
                         alt={current.en}
                         className="w-full h-full object-cover rounded-2xl relative"
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
                         style={{ opacity: imageLoading ? 0 : 1 }}
                         onLoad={() => setImageLoading(false)}

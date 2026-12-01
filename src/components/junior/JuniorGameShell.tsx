@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
+import { getOptimizedImageSources, JUNIOR_SIZES } from "@/utils/imageSources";
 import BackButton from "@/components/layout/BackButton";
 import { useSpeech } from "@/hooks/useSpeech";
 import { playSFX } from "@/utils/soundEffects";
@@ -125,6 +126,7 @@ export function JuniorItemArt({
   }, [src]);
 
   const showFallback = !src || failed || !loaded;
+  const opt = getOptimizedImageSources(src, JUNIOR_SIZES);
 
   return (
     <div className={`${sizeClass} relative flex items-center justify-center`}>
@@ -136,9 +138,11 @@ export function JuniorItemArt({
       >
         {emoji}
       </span>
-      {src && !failed ? (
+      {opt && !failed ? (
         <img
-          src={src}
+          src={opt.src}
+          srcSet={opt.srcSet}
+          sizes={opt.sizes}
           alt={alt}
           className="w-full h-full object-contain relative"
           loading="eager"
