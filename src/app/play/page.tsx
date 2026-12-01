@@ -102,6 +102,30 @@ export default function PlayMenuPage() {
         <p className="text-xs sm:text-sm text-text-light mt-0.5">Chọn một trò chơi để bắt đầu nhé!</p>
       </motion.div>
 
+      {/* Khu Vui Chơi cho trẻ 3-5 tuổi */}
+      <div className="px-4 sm:px-6 max-w-2xl mx-auto w-full relative z-10 mb-3">
+        <Link href="/play/junior" className="block">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            whileTap={{ scale: 0.98 }}
+            whileHover={{ translateY: -2 }}
+            className="rounded-3xl px-4 py-3 flex items-center gap-3 border-2 border-transparent hover:border-pink-300 transition-all cursor-pointer shadow-md"
+            style={{ background: "linear-gradient(135deg, #FF6B9D, #C084FC)" }}
+          >
+            <div className="w-12 h-12 rounded-2xl bg-white/25 flex items-center justify-center text-3xl shrink-0" aria-hidden>🎠</div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-1.5">
+                <h2 className="text-base sm:text-lg font-bold text-white truncate leading-tight" style={{ fontFamily: "var(--font-heading)" }}>Khu Vui Chơi</h2>
+                <span className="text-[10px] bg-white/25 text-white font-bold px-1.5 py-0.2 rounded-md shrink-0">3-5 tuổi</span>
+              </div>
+              <p className="text-xs text-white/90 font-medium mt-0.5 truncate">Trò nhẹ nhàng không cần đọc · Tìm giống nhau · Phân loại · Đếm · Hình khối</p>
+            </div>
+            <div className="w-7 h-7 rounded-full bg-white/25 flex items-center justify-center text-white shrink-0" aria-hidden><span className="text-sm font-black">›</span></div>
+          </motion.div>
+        </Link>
+      </div>
+
       {/* Next Lesson Recommendation Banner */}
       {isMounted && (
         <div className="px-4 sm:px-6 max-w-2xl mx-auto w-full relative z-10 mb-3">

@@ -40,6 +40,17 @@
 - **Nghe & Chọn (Quiz Game)**: Luyện nghe nhận biết từ vựng.
 - **Nối Hình (Match Game)**: Rèn phản xạ ghép cặp từ và hình ảnh.
 
+### 🎠 Khu Vui Chơi cho bé 3-5 tuổi (`/play/junior`)
+Khu vực trò chơi nhẹ nhàng, **không cần đọc, không hẹn giờ, không phạt sai**, giọng đọc tiếng Việt, vùng chạm lớn, thưởng cố định, không quảng cáo/thu dữ liệu; thiết kế tham khảo nguyên tắc "calm" & chương trình mầm non.
+- **Tìm Món Giống Nhau**: chạm món giống hệt hình mẫu (nhận biết sự giống nhau/so sánh).
+- **Tìm Món Khác Biệt**: 3 món giống nhau + 1 món khác.
+- **Phân Loại Đồ Vật**: phân loại Động vật/Trái cây (1 dấu hiệu).
+- **Đếm Số 1-10**: đếm món → chạm đúng số (xếp tương ứng, hiểu nghĩa số; 3-4 tuổi trong 5, 4-5 tuổi trong 10).
+- **Nhận Biết Hình Khối**: hình tròn/vuông/tam giác... 
+- **Gợi ý thêm trò chơi** + **Nguồn học tập uy tín** + **repo mở đã rà soát**.
+- Sai không bị phạt; sau 2 lần sai gợi ý chỗ đúng; không tự chuyển cấp; cho thoát 1 chạm; không streak/timer/thưởng ngẫu nhiên.
+- **Nguồn**: Chương trình Giáo dục mầm non 2019 (Thông tư 01/VBHN-BGDĐT, Bộ GD&ĐT VN); NAEYC; AAP 2016; Hirsh-Pasek 2015; Lillard & Peterson 2011; Fisher 2014; Radesky 2022; WCAG 2.3.1; NN/g; repo mở MIT `tobob/pasujki`...
+
 ### 🎁 Cửa Hàng Nhãn Dán (Sticker Store)
 - Bé tích lũy "Sao Thưởng" qua mỗi bài học, video và trò chơi để đổi các nhãn dán sticker ngộ nghĩnh.
 - Lưu trữ dữ liệu học tập an toàn trên trình duyệt qua Local Storage / Preferences.
