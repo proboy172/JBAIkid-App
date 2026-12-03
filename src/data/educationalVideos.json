@@ -1,5 +1,141 @@
 [
   {
+    "id": "caities-classroom-can-you-spot-your-favorite-nhl-t",
+    "title": "Can you spot your favorite NHL team's mascot? #mascot #hockey",
+    "channel": "Caitie's Classroom",
+    "channelAvatar": "https://images.unsplash.com/photo-1567057420215-0afa9cf72a5a?w=100&q=80",
+    "channelColor": "#10B981",
+    "youtubeId": "-4EVotScR3U",
+    "duration": "15:00",
+    "category": "science",
+    "categoryNameVi": "Khoa học nhí",
+    "categoryEmoji": "🔬",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Caitie's Classroom: Can you spot your favorite NHL team's mascot? #mascot #hockey",
+    "parentTip": "Cùng bé quan sát các thí nghiệm và hoạt động thủ công của cô Caitie để kích thích trí tò mò sáng tạo.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "storyline-online-why-jesse-eisenberg-still-gets-s",
+    "title": "Why Jesse Eisenberg Still Gets Stage Fright",
+    "channel": "Storyline Online",
+    "channelAvatar": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=100&q=80",
+    "channelColor": "#0284C7",
+    "youtubeId": "7ihnwGZUEtU",
+    "duration": "15:00",
+    "category": "story",
+    "categoryNameVi": "Đọc truyện nhí",
+    "categoryEmoji": "📚",
+    "recommendedAge": "4-6 tuổi",
+    "description": "Video học tập bổ ích từ kênh Storyline Online: Why Jesse Eisenberg Still Gets Stage Fright",
+    "parentTip": "Lắng nghe nghệ sĩ diễn đọc truyện tranh kinh điển, giúp bé mở rộng vốn từ tiếng Anh và phát triển trí tưởng tượng.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "pbs-kids-can-you-guess-the-pbs-kids-chara",
+    "title": "Can You Guess the PBS KIDS Character? 🤔| Super Why's Comic Book Adventures | PBS KIDS Games",
+    "channel": "PBS KIDS",
+    "channelAvatar": "https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?w=100&q=80",
+    "channelColor": "#16A34A",
+    "youtubeId": "flPpJU_lZzA",
+    "duration": "15:00",
+    "category": "lifeskills",
+    "categoryNameVi": "Kỹ năng & Cư xử",
+    "categoryEmoji": "🤝",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh PBS KIDS: Can You Guess the PBS KIDS Character? 🤔| Super Why's Comic Book Adventures | PBS KIDS Games",
+    "parentTip": "Trò chuyện cùng bé về bài học chia sẻ, lòng biết ơn và cách ứng xử tử tế với bạn bè xung quanh.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "sesame-street-bert-and-ernies-blizzard-safety-",
+    "title": "Bert and Ernie’s Blizzard Safety Strategies | Emergencies",
+    "channel": "Sesame Street",
+    "channelAvatar": "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=100&q=80",
+    "channelColor": "#EAB308",
+    "youtubeId": "bChK-N_BWB0",
+    "duration": "15:00",
+    "category": "habits",
+    "categoryNameVi": "Thói quen tốt",
+    "categoryEmoji": "🌟",
+    "recommendedAge": "0-3 tuổi",
+    "description": "Video học tập bổ ích từ kênh Sesame Street: Bert and Ernie’s Blizzard Safety Strategies | Emergencies",
+    "parentTip": "Hát theo Elmo và các bạn để bé rèn luyện các thói quen tốt như đánh răng, rửa tay và đi ngủ đúng giờ.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
     "id": "dj-raphi-1-hour-fun-dance-workout",
     "title": "1 Hour of DJ Raphi | Fun Dance WORKOUT | DANCE COMPILATION",
     "channel": "DJ Raphi",
@@ -64,7 +200,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "dj-raphi-35-minute-dance-workout",
@@ -113,7 +249,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "dj-raphi-35-min-fire-it-up-red-light",
@@ -156,7 +292,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "dj-raphi-35-min-happy-dance-compilation",
@@ -199,7 +335,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "dj-raphi-30-min-warmup-moveit-compilation",
@@ -236,7 +372,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "storyline-the-rainbow-fish",
@@ -275,7 +411,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "storyline-room-on-the-broom",
@@ -314,7 +450,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "storyline-the-three-little-pigs",
@@ -353,7 +489,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "storyline-the-king-of-kindergarten",
@@ -392,7 +528,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "storyline-library-lion",
@@ -431,7 +567,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "storyline-arnie-the-doughnut",
@@ -465,7 +601,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "cosmic-yoga-frozen-adventure",
@@ -499,7 +635,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "cosmic-yoga-safari-adventure",
@@ -533,7 +669,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "numberblocks-learn-how-to-tell-the-time-learn",
@@ -567,7 +703,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "numberblocks-captain-hex-beards-return-hallow",
@@ -601,7 +737,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "numberblocks-a-guide-to-fractions-learn-early",
@@ -635,7 +771,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "numberblocks-aliens-in-numberland-halloween-m",
@@ -669,7 +805,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "numberblocks-numberblock-ones-spooky-counting",
@@ -703,7 +839,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "alphablocks-the-halloween-theme-tune-hallowe",
@@ -737,7 +873,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "alphablocks-alphablocks---watch-whilst-you-e",
@@ -771,7 +907,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "alphablocks-100-spellings-for-kids-to-learn-",
@@ -805,7 +941,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "alphablocks-lets-learn-halloween-cvc-words-h",
@@ -839,7 +975,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "alphablocks-long-vowels-ou-oy-y-lesson-thirt",
@@ -873,7 +1009,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "super-simple-top-20-halloween-songs-kids-song",
@@ -907,7 +1043,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "geckos-garage-winter-bbq-at-the-garage-geckos-",
@@ -941,7 +1077,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "geckos-garage-the-monster-trucks-song-geckos-g",
@@ -975,7 +1111,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "geckos-garage-10-trucks-in-the-bed-geckos-gara",
@@ -1009,7 +1145,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "geckos-garage-the-garage-is-haunted-by-ghost-g",
@@ -1043,7 +1179,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "geckos-garage-trick-or-treat-treasure-hunt-gec",
@@ -1077,7 +1213,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "steve-maggie-magic-halloween-broomsticks-more",
@@ -1111,7 +1247,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "oxford-phonics-oxford-phonics-world-student-boo-218",
@@ -1145,7 +1281,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "oxford-phonics-oxford-phonics-world-student-boo-82",
@@ -1179,7 +1315,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "oxford-phonics-oxford-phonics-world-student-boo-368",
@@ -1213,7 +1349,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "oxford-phonics-oxford-phonics-world-student-boo-174",
@@ -1247,7 +1383,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "oxford-phonics-oxford-phonics-world-student-boo-943",
@@ -1281,7 +1417,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "wild-safari-looking-for-the-red-wolf-learn-w",
@@ -1315,7 +1451,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "wild-safari-bison-learn-with-steve-backshall",
@@ -1349,7 +1485,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "wild-safari-learn-about-dinosaurs-dinosaur-f",
@@ -1383,7 +1519,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "wild-safari-beluga-learn-with-steve-backshal",
@@ -1417,7 +1553,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "wild-safari-learn-about-baby-animals-wildlif",
@@ -1451,7 +1587,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "art-for-kids-hub-how-to-draw-punch-the-monkey",
@@ -1485,7 +1621,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "art-for-kids-hub-how-to-draw-stitch-in-a-ghost-co",
@@ -1519,7 +1655,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "art-for-kids-hub-how-to-draw-stitch-in-a-pumpkin-",
@@ -1553,7 +1689,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "art-for-kids-hub-how-to-draw-a-vampire-kitten",
@@ -1587,7 +1723,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "art-for-kids-hub-how-to-draw-a-zombie-teddy-bear",
@@ -1621,7 +1757,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "cosmic-kids-yoga-kids-yoga-live-fun-yoga-adventur",
@@ -1655,7 +1791,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "cosmic-kids-yoga-kids-yoga-live-fun-yoga-adventur-23",
@@ -1689,7 +1825,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "cosmic-kids-yoga-kids-yoga-live-fun-yoga-adventur-502",
@@ -1723,7 +1859,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "cosmic-kids-yoga-kids-yoga-live-fun-yoga-adventur-562",
@@ -1757,7 +1893,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "cosmic-kids-yoga-kids-yoga-live-fun-yoga-adventur-732",
@@ -1791,7 +1927,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "pbs-kids-odd-squad-gaming-unit-scribbles-",
@@ -1825,7 +1961,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "pbs-kids-super-letter-race-full-gameplay-",
@@ -1859,7 +1995,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "pbs-kids-pbs-kids-games-odd-squad-gaming-",
@@ -1893,7 +2029,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "pbs-kids-pbs-kids-games-rosies-rules-rosi",
@@ -1927,7 +2063,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "pbs-kids-pbs-kids-games-odd-squad-gaming--46",
@@ -1961,7 +2097,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "sesame-street-whats-new-this-fall-from-sesame-",
@@ -1995,7 +2131,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "sesame-street-the-neighborhood-that-raised-you",
@@ -2029,7 +2165,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "sesame-street-support-the-soundtrack-of-childh",
@@ -2063,7 +2199,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "sesame-street-elmo-loses-his-laugh",
@@ -2097,7 +2233,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "sesame-street-sesame-street-celebrates-the-peo",
@@ -2131,7 +2267,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "nat-geo-kids-jack-hannas-passport-full-episod",
@@ -2165,7 +2301,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "nat-geo-kids-epic-animal-migrations-which-ani",
@@ -2199,7 +2335,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "nat-geo-kids-the-scariest-ancient-greek-monst",
@@ -2233,7 +2369,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "nat-geo-kids-unlikely-animal-friends-full-epi",
@@ -2267,7 +2403,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "nat-geo-kids-pigs-vs-cows-vs-goats-barnyard-s",
@@ -2301,7 +2437,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "numberblocks-struggling-with-math-start-here-",
@@ -41297,7 +41433,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "cosmic-kids-yoga-kids-yoga-live-fun-yoga-adventur-358",
