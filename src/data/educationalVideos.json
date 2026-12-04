@@ -1,5 +1,39 @@
 [
   {
+    "id": "art-for-kids-hub-how-to-draw-a-fall-mushroom",
+    "title": "🍄🍂 How To Draw A Fall Mushroom 🍂🍄",
+    "channel": "Art for Kids Hub",
+    "channelAvatar": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=100&q=80",
+    "channelColor": "#E11D48",
+    "youtubeId": "0eY5_ydcvz0",
+    "duration": "8:02",
+    "category": "art",
+    "categoryNameVi": "Bé vẽ sáng tạo",
+    "categoryEmoji": "🎨",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Art for Kids Hub: 🍄🍂 How To Draw A Fall Mushroom 🍂🍄",
+    "parentTip": "Chuẩn bị sẵn giấy và bút màu cho bé vẽ từng nét cùng bố con Rob, rèn luyện sự khéo léo của đôi tay.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
     "id": "caities-classroom-can-you-spot-your-favorite-nhl-t",
     "title": "Can you spot your favorite NHL team's mascot? #mascot #hockey",
     "channel": "Caitie's Classroom",
@@ -31,7 +65,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "storyline-online-why-jesse-eisenberg-still-gets-s",
@@ -65,7 +99,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "pbs-kids-can-you-guess-the-pbs-kids-chara",
@@ -99,7 +133,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "sesame-street-bert-and-ernies-blizzard-safety-",
@@ -133,7 +167,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "dj-raphi-1-hour-fun-dance-workout",
