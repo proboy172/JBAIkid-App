@@ -101,6 +101,27 @@ export default function TimeTracker() {
     }
   };
 
+  // Khi hết giờ, dừng mọi âm thanh/video đang phát để bé thực sự nghỉ mắt.
+  useEffect(() => {
+    if (!isLocked) return;
+    try {
+      window.speechSynthesis?.cancel();
+    } catch {}
+    document.querySelectorAll("video, audio").forEach((media) => {
+      try {
+        (media as HTMLMediaElement).pause();
+      } catch {}
+    });
+    document.querySelectorAll<HTMLIFrameElement>('iframe[src*="youtube"]').forEach((frame) => {
+      try {
+        frame.contentWindow?.postMessage(
+          JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
+          "*"
+        );
+      } catch {}
+    });
+  }, [isLocked]);
+
   // Never lock parents out while on the parent settings page
   if (pathname === "/parent" || !isLocked) return null;
 
