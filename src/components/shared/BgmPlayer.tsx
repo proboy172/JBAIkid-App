@@ -33,7 +33,7 @@ export default function BgmPlayer({ className = "" }: { className?: string }) {
           : "border-gray-200 bg-white/70 text-gray-400"
       } ${className}`}
       title={bgmEnabled ? "Tắt nhạc nền vui nhộn" : "Bật nhạc nền vui nhộn"}
-      aria-label="Toggle background music"
+      aria-label={bgmEnabled ? "Tắt nhạc nền" : "Bật nhạc nền"}
     >
       {bgmEnabled ? (
         <>
