@@ -1,12 +1,12 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/proboy172/JBAIkid-App/main/public/icon.png" width="120" alt="JBAIkid Logo" />
+  <img src="https://raw.githubusercontent.com/proboy172/JBAIkid-App/main/public/app_icon.png" width="120" alt="JBAIkid Logo" />
   <h1>🌟 JBAIkid - Học Hay, Vui Sáng Tạo 🌟</h1>
   <p><strong>Nền tảng Học tập & Giải trí Tiếng Anh An Toàn Tuyệt Đối cho Trẻ Em (Web App / PWA)</strong></p>
 
-  [![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
+  [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
   [![React](https://img.shields.io/badge/React-19-blue?logo=react)](https://react.dev/)
-  [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v3.4-38bdf8?logo=tailwindcss)](https://tailwindcss.com/)
-  [![Kid-Safe](https://img.shields.io/badge/Safety-COPPA%20Compliant%20%7C%20No%20Ads-green)](#)
+  [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-38bdf8?logo=tailwindcss)](https://tailwindcss.com/)
+  [![Kid-Safe](https://img.shields.io/badge/Safety-Kid--Safe%20%7C%20No%20Ads-green)](#)
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 </div>
 
@@ -20,13 +20,13 @@
 
 ## 🚀 Tính Năng Nổi Bật (Key Features)
 
-### 📚 Kho Video Giáo Dục Chọn Lọc (148+ Video Đã Thẩm Định 100%)
-- Tuyển tập 148 video chất lượng cao từ các kênh giáo dục trẻ em hàng đầu (VTV7 Kids, Cocomelon, Super Simple Songs, ChuChu TV, Pinkfong, Numberblocks, SciShow Kids...).
+### 📚 Kho Video Giáo Dục Chọn Lọc (550 Video)
+- Tuyển tập 550 video chất lượng cao từ các kênh giáo dục trẻ em hàng đầu (Danny Go!, Ms Rachel, Numberblocks, Alphablocks, Super Simple, SciShow Kids, PBS KIDS...).
 - Phân loại rõ ràng: **Tiếng Anh, Toán tư duy, Khoa học & Tự nhiên, Bài hát thiếu nhi, Kỹ năng sống**.
-- Toàn bộ video được kiểm duyệt và xác thực đường truyền, loại bỏ 100% video lỗi/không khả dụng.
+- Toàn bộ video được kiểm tra kỹ thuật (thời lượng, khả năng nhúng, video lỗi) trước khi đưa vào kho.
 
 ### 🎵 Trình Phát Video Bài Hát & Học Từ Vựng
-- Hơn 40 bài hát song ngữ Anh - Việt quen thuộc cho bé.
+- 84 bài hát song ngữ Anh - Việt quen thuộc cho bé.
 - Khung hiển thị **Từ vựng trọng tâm** kèm phát âm chuẩn bản ngữ qua Web Speech Audio.
 - Bảng phụ đề và lời dịch song ngữ trực quan cho phụ huynh cùng học với bé, giữ khung hình video sạch sẽ và rõ nét.
 
@@ -59,14 +59,21 @@ Khu vực trò chơi nhẹ nhàng, **không cần đọc, không hẹn giờ, kh
 - Bé tích lũy "Sao Thưởng" qua mỗi bài học, video và trò chơi để đổi các nhãn dán sticker ngộ nghĩnh.
 - Lưu trữ dữ liệu học tập an toàn trên trình duyệt qua Local Storage / Preferences.
 
+### 🧠 Buổi Học 10 Phút Có Thiết Kế Sư Phạm
+- Mỗi buổi 8–10 phút, tối đa **3 từ mới + 3 từ ôn**, phù hợp khả năng chú ý của trẻ 3–5 tuổi.
+- Trình tự cố định, dễ đoán: **nhìn & nghe → nói theo → chọn hình → ôn tập → kết thúc nhẹ nhàng**.
+- Học qua nhiều giác quan (hình ảnh, phát âm, câu ví dụ, thao tác chọn), không đọc chữ dài.
+- Ôn tập ngắt quãng theo SRS; sai không bị phạt, sau 2 lần sẽ gợi ý đáp án đúng.
+- Không có đồng hồ đếm ngược, không tự động lặp vô hạn; trẻ được nghỉ hoặc thoát bất cứ lúc nào.
+
 ---
 
 ## 🛠️ Ngăn Xếp Công Nghệ (Tech Stack)
 
-- **Core Framework:** Next.js 15 (App Router, Static Export `output: "export"`).
+- **Core Framework:** Next.js 16 (App Router, Static Export `output: "export"`).
 - **UI & Animation:** React 19, TailwindCSS, Framer Motion, Lucide Icons.
 - **Audio & Speech:** Web Speech API, Web Audio Context Singleton.
-- **Deployment Target:** Web App / PWA (Firebase Hosting, Vercel, Cloudflare Pages).
+- **Deployment Target:** Vercel (web chính `kid.jbai.vn`); PWA. Firebase chỉ dùng làm bản phụ nếu cần.
 - **Data Pipeline:** Node.js / Python kiểm định chất lượng nội dung và định dạng JSON tĩnh tối ưu bộ nhớ.
 
 ---

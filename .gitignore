@@ -45,6 +45,9 @@ next-env.d.ts
 *.exe
 test.mp4
 
+# Local media backup (not deployed to the web)
+/backup/
+
 # scraper & AI processing temp files
 temp_*
 temp_audio/

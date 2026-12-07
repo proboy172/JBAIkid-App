@@ -23,9 +23,15 @@ export default function ReviewClient() {
   const { pieces, fire } = useConfetti();
 
   useEffect(() => {
-    setIsMounted(true);
-    const words = getDueWords();
-    setDueWords(words);
+    const loadDueWords = () => {
+      setDueWords(useAppStore.getState().getDueWords());
+      setIsMounted(true);
+    };
+    if (useAppStore.persist.hasHydrated()) {
+      loadDueWords();
+      return;
+    }
+    return useAppStore.persist.onFinishHydration(loadDueWords);
   }, []);
 
   const allTopics = useMemo(() => getAllTopics(), []);
@@ -48,6 +54,7 @@ export default function ReviewClient() {
   const [imageError, setImageError] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setImageLoading(true);
     setImageError(false);
   }, [currentIndex]);

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Baloo_2, Quicksand } from "next/font/google";
 import "./globals.css";
 import TimeTracker from "@/components/shared/TimeTracker";
+import ServiceWorkerRegister from "@/components/shared/ServiceWorkerRegister";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 
 const baloo = Baloo_2({
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "/favicon.ico",
-    apple: "/app_icon.png",
+    apple: "/icons/icon-192.png",
   },
   appleWebApp: {
     capable: true,
@@ -77,8 +78,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   themeColor: "#FFF1F5",
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
@@ -102,6 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
           {children}
           <TimeTracker />
+          <ServiceWorkerRegister />
         </div>
       </body>
     </html>

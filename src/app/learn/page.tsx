@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import BackButton from "@/components/layout/BackButton";
 import BottomNav from "@/components/layout/BottomNav";
 import Mascot from "@/components/shared/Mascot";
 import { curriculum } from "@/data/vocabulary";
 import { useAppStore } from "@/stores/appStore";
 import { playSFX } from "@/utils/soundEffects";
-import { MapPin, Grid, Lock, CheckCircle2, Star, Sparkles } from "lucide-react";
+import { MapPin, Grid, Lock, Star } from "lucide-react";
 
 export default function LearnPage() {
   const { learnedWords, totalStars } = useAppStore();
@@ -98,6 +98,30 @@ export default function LearnPage() {
         </p>
       </motion.div>
 
+      {/* Guided 10-minute lesson */}
+      <div className="px-4 sm:px-5 relative z-10 mb-3">
+        <Link
+          href="/lesson"
+          onClick={() => playSFX("tap")}
+          className="max-w-md mx-auto flex items-center gap-3 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 px-4 py-3 text-white shadow-lg shadow-emerald-200/50 border border-white/20 active:scale-[0.99] transition-transform"
+        >
+          <span className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl shrink-0">
+            🧠
+          </span>
+          <span className="flex-1 min-w-0 text-left">
+            <span className="block text-sm font-black leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
+              Buổi học 10 phút
+            </span>
+            <span className="block text-[11px] text-white/90">
+              3 từ mới • ôn từ cũ, không áp lực thời gian
+            </span>
+          </span>
+          <span className="text-xs font-black bg-white/20 px-2.5 py-1.5 rounded-full shrink-0">
+            Bắt đầu ›
+          </span>
+        </Link>
+      </div>
+
       {/* Content Area */}
       <div className="flex-1 px-4 sm:px-5 pb-36 sm:pb-40 lg:pb-44 pt-1 scroll-area relative z-10 w-full">
         {viewMode === "map" ? (
@@ -143,7 +167,6 @@ export default function LearnPage() {
                       const total = topic.items.length;
                       const isComplete = learned >= total;
                       const isCurrent = isUnlocked && topic.id === activeTopicId;
-                      const pct = Math.round((learned / total) * 100);
 
                       // S-Curve horizontal offset pattern: center -> right -> center -> left
                       const offsets = [0, 45, 0, -45];

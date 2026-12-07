@@ -13,8 +13,9 @@ import TreasureChestPopup from "@/components/shared/TreasureChestPopup";
 import PwaPrompt from "@/components/shared/PwaPrompt";
 import ParentalGateModal from "@/components/shared/ParentalGateModal";
 import { useAppStore } from "@/stores/appStore";
+import { getLocalDateStr } from "@/utils/dateUtils";
 import { playSFX } from "@/utils/soundEffects";
-import { Trophy, Smartphone, Gift, Sparkles, Globe } from "lucide-react";
+import { Trophy, Smartphone, Globe } from "lucide-react";
 
 const modes = [
   {
@@ -35,8 +36,8 @@ const modes = [
     emoji: "🎵",
     title: "Bé Ca Hát",
     titleEn: "Sing & Dance",
-    subtitle: "29 Bài hát có lyric & học từ",
-    subtitleEn: "29 Songs with Lyrics",
+    subtitle: "Bài hát có lời & học từ",
+    subtitleEn: "Songs with Lyrics",
     gradientClass: "gradient-sing",
     shadow: "0 8px 20px -4px rgba(168, 85, 247, 0.4), 0 4px 0 #7C3AED",
     delay: 0.08,
@@ -118,16 +119,17 @@ export default function HomePage() {
   const [showParentGate, setShowParentGate] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsMounted(true);
     updateStreak();
   }, [updateStreak]);
 
   const dueCount = isMounted ? getDueWords().length : 0;
-  const today = new Date().toISOString().split("T")[0];
+  const today = getLocalDateStr();
   const todayWords = isMounted ? (dailyWordsLearned?.[today] || []) : [];
   const todayWordsCount = todayWords.length;
   const isChestClaimed = isMounted ? !!hasClaimedDailyChest?.[today] : false;
-  const canClaimChest = todayWordsCount >= 5 && !isChestClaimed;
+  const canClaimChest = todayWordsCount >= 3 && !isChestClaimed;
 
   return (
     <div className="min-h-dvh flex flex-col">
@@ -291,17 +293,17 @@ export default function HomePage() {
             <div className="flex-1 text-left min-w-0">
               <div className="flex items-center justify-between gap-1 mb-1">
                 <span className="text-xs font-bold text-gray-800 truncate" style={{ fontFamily: "var(--font-heading)" }}>
-                  {canClaimChest ? "🎉 Mở Hòm Nhận 10 ⭐!" : "Mục tiêu ngày: Học 5 từ"}
+                  {canClaimChest ? "🎉 Mở Hòm Nhận 10 ⭐!" : "Mục tiêu ngày: Học 3 từ"}
                 </span>
                 <span className="text-[10px] font-extrabold text-amber-600 shrink-0">
-                  {todayWordsCount}/5 từ
+                  {Math.min(todayWordsCount, 3)}/3 từ
                 </span>
               </div>
 
               <div className="w-full bg-gray-200/80 h-1.5 rounded-full overflow-hidden">
                 <motion.div
                   className="h-full bg-gradient-to-r from-amber-400 to-yellow-500 rounded-full"
-                  animate={{ width: `${Math.min(100, (todayWordsCount / 5) * 100)}%` }}
+                  animate={{ width: `${Math.min(100, (todayWordsCount / 3) * 100)}%` }}
                   transition={{ duration: 0.4 }}
                 />
               </div>
@@ -311,6 +313,33 @@ export default function HomePage() {
               {canClaimChest ? "MỞ" : "›"}
             </span>
           </motion.div>
+
+          {/* Guided 10-minute lesson */}
+          <Link
+            href="/lesson"
+            onClick={() => playSFX("tap")}
+            className="w-full max-w-sm mx-auto mt-2.5 block"
+          >
+            <motion.div
+              whileTap={{ scale: 0.98 }}
+              className="rounded-2xl px-3.5 py-2.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 text-white shadow-lg shadow-emerald-200/50 border border-white/20 flex items-center gap-2.5"
+            >
+              <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg shrink-0">
+                🧠
+              </div>
+              <div className="flex-1 min-w-0 text-left">
+                <div className="text-[11px] font-black leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
+                  Buổi học hôm nay
+                </div>
+                <div className="text-[10px] text-white/90 font-medium">
+                  8–10 phút • 3 từ mới • ôn từ cũ
+                </div>
+              </div>
+              <span className="text-[10px] font-black bg-white/20 px-2 py-1 rounded-full shrink-0">
+                Bắt đầu ›
+              </span>
+            </motion.div>
+          </Link>
         </div>
 
         {/* Right Panel: Mode Cards Grid (Balanced 2 columns in landscape to match left panel height and give plenty of room for text) */}
@@ -320,7 +349,7 @@ export default function HomePage() {
             const isReview = mode.id === "review";
             const showReviewBadge = isReview && isMounted && dueCount > 0;
             const currentSubtitle = showReviewBadge
-              ? (immersionMode ? `${dueCount} words to review!` : `${dueCount} từ cần ôn hôm nay!`)
+              ? (immersionMode ? "words to review today!" : "từ cần ôn hôm nay!")
               : (immersionMode ? mode.subtitleEn : mode.subtitle);
             const currentTitle = immersionMode ? mode.titleEn : mode.title;
 

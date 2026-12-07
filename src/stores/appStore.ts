@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { persist, StateStorage, createJSONStorage } from "zustand/middleware";
 import { Preferences } from '@capacitor/preferences';
 import { Capacitor } from '@capacitor/core';
+import { getLocalDateStr, getLocalTomorrowStr, getLocalYesterdayStr } from "@/utils/dateUtils";
 
 // Custom storage adapter for Capacitor
 const capacitorStorage: StateStorage = {
@@ -113,6 +114,11 @@ interface ProgressState {
   getWeeklyStudyStats: () => { dayLabel: string; dateStr: string; minutes: number; isToday: boolean }[];
   clearTempCache: () => { freedKB: number };
 
+  // Guided 10-minute lesson
+  sessionsCompleted: number;
+  lastSessionDate: string;
+  recordSession: () => void;
+
   // 100% English Immersion Mode
   immersionMode: boolean;
   toggleImmersionMode: () => void;
@@ -122,7 +128,7 @@ interface ProgressState {
   toggleEcoMode: () => void;
 }
 
-const getTodayStr = () => new Date().toISOString().split("T")[0];
+const getTodayStr = () => getLocalDateStr();
 
 // SM-2 Algorithm Implementation
 function calculateSM2(card: SRSCard, quality: SRSQuality): Partial<SRSCard> {
@@ -155,7 +161,7 @@ function calculateSM2(card: SRSCard, quality: SRSQuality): Partial<SRSCard> {
     interval,
     easeFactor: Math.round(easeFactor * 100) / 100,
     repetitions,
-    nextReview: nextDate.toISOString().split("T")[0],
+    nextReview: getLocalDateStr(nextDate),
   };
 }
 
@@ -176,6 +182,8 @@ export const useAppStore = create<ProgressState>()(
       lastPlayDate: "",
       aiApiKeys: [],
       studyHistory: {},
+      sessionsCompleted: 0,
+      lastSessionDate: "",
       bgmEnabled: false,
       unlockedBadges: [],
       dailyWordsLearned: {},
@@ -216,12 +224,12 @@ export const useAppStore = create<ProgressState>()(
         if (claimed[today]) return 0;
         
         const currentWords = get().dailyWordsLearned?.[today] || [];
-        if (currentWords.length < 5) return 0;
+        if (currentWords.length < 3) return 0;
 
         set({
           hasClaimedDailyChest: { ...claimed, [today]: true },
-          totalStars: get().totalStars + 10,
         });
+        get().addStars(10);
         get().unlockBadge("badge_daily_chest");
         return 10;
       },
@@ -287,9 +295,7 @@ export const useAppStore = create<ProgressState>()(
         const last = get().lastActiveDate;
         if (last === today) return;
 
-        const yesterday = new Date();
-        yesterday.setDate(yesterday.getDate() - 1);
-        const yesterdayStr = yesterday.toISOString().split("T")[0];
+        const yesterdayStr = getLocalYesterdayStr();
 
         const newStreak = last === yesterdayStr ? get().streak + 1 : 1;
         set({
@@ -324,6 +330,8 @@ export const useAppStore = create<ProgressState>()(
           dailyRewardStreak: 0,
           dailyPlayTime: 0,
           studyHistory: {},
+          sessionsCompleted: 0,
+          lastSessionDate: "",
         });
       },
 
@@ -344,17 +352,14 @@ export const useAppStore = create<ProgressState>()(
       addToSRS: (categoryId, wordEn) => {
         const cards = get().srsCards || {};
         if (cards[wordEn]) return; // Already in SRS
-        
-        const tomorrow = new Date();
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        
+
         set({
           srsCards: {
             ...cards,
             [wordEn]: {
               wordEn,
               categoryId,
-              nextReview: tomorrow.toISOString().split("T")[0],
+              nextReview: getLocalTomorrowStr(),
               interval: 1,
               easeFactor: 2.5,
               repetitions: 0,
@@ -385,6 +390,15 @@ export const useAppStore = create<ProgressState>()(
         );
       },
 
+      // ===== Guided 10-minute lesson =====
+      recordSession: () => {
+        const today = getTodayStr();
+        set({
+          sessionsCompleted: (get().sessionsCompleted || 0) + 1,
+          lastSessionDate: today,
+        });
+      },
+
       // ===== Daily Reward Actions =====
       canClaimDailyReward: () => {
         const today = getTodayStr();
@@ -396,9 +410,7 @@ export const useAppStore = create<ProgressState>()(
         if (!get().canClaimDailyReward()) return 0;
 
         const last = get().lastDailyReward;
-        const yesterday = new Date();
-        yesterday.setDate(yesterday.getDate() - 1);
-        const yesterdayStr = yesterday.toISOString().split("T")[0];
+        const yesterdayStr = getLocalYesterdayStr();
 
         const isConsecutive = last === yesterdayStr;
         const newStreak = isConsecutive ? get().dailyRewardStreak + 1 : 1;
@@ -408,8 +420,8 @@ export const useAppStore = create<ProgressState>()(
         set({
           lastDailyReward: today,
           dailyRewardStreak: newStreak,
-          totalStars: get().totalStars + stars,
         });
+        get().addStars(stars);
 
         return stars;
       },
@@ -454,7 +466,7 @@ export const useAppStore = create<ProgressState>()(
         for (let i = 6; i >= 0; i--) {
           const d = new Date();
           d.setDate(d.getDate() - i);
-          const dateStr = d.toISOString().split("T")[0];
+          const dateStr = getLocalDateStr(d);
           const dayOfWeek = dayNames[d.getDay()];
           const seconds = dateStr === todayStr 
             ? Math.max(history[dateStr] || 0, todayPlayTime)
@@ -471,12 +483,15 @@ export const useAppStore = create<ProgressState>()(
       },
 
       clearTempCache: () => {
+        let freedBytes = 0;
         try {
           if (typeof window !== "undefined") {
             const keysToRemove = [];
             for (let i = 0; i < localStorage.length; i++) {
               const k = localStorage.key(i);
               if (k && (k.startsWith("temp_") || k.startsWith("log_") || k.includes("debug"))) {
+                const value = localStorage.getItem(k) || "";
+                freedBytes += new Blob([k + value]).size;
                 keysToRemove.push(k);
               }
             }
@@ -485,7 +500,7 @@ export const useAppStore = create<ProgressState>()(
         } catch (e) {
           console.error("Failed to clear temp cache", e);
         }
-        return { freedKB: 16.4 };
+        return { freedKB: Math.round((freedBytes / 1024) * 10) / 10 };
       },
     }),
     { 

@@ -1,14 +1,27 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import BackButton from "@/components/layout/BackButton";
 import BottomNav from "@/components/layout/BottomNav";
 import { useAppStore } from "@/stores/appStore";
 import { getAllTopics } from "@/data/vocabulary";
-import { RotateCcw, Trophy, BookOpen, Gamepad2, Volume2, Clock, Key, Plus, Trash2, BarChart3, Sparkles, CheckCircle2 } from "lucide-react";
+import { RotateCcw, Clock, Key, Plus, Trash2, CheckCircle2, Download, Upload, Database, HardDrive } from "lucide-react";
 import { playSFX } from "@/utils/soundEffects";
+import { getLocalDateStr } from "@/utils/dateUtils";
+
+const PROGRESS_STORAGE_KEY = "kidstar-progress";
+const VIDEO_HEALTH_STORAGE_KEY = "jbaikid_unplayable_videos";
+
+function getProgressSizeKB(): number {
+  try {
+    const raw = localStorage.getItem(PROGRESS_STORAGE_KEY) || "";
+    return Math.max(0, Math.round((new Blob([raw]).size / 1024) * 10) / 10);
+  } catch {
+    return 0;
+  }
+}
 
 const generateMathProblem = () => {
   const a = Math.floor(Math.random() * 20) + 10;
@@ -16,9 +29,13 @@ const generateMathProblem = () => {
   return { a, b, answer: a + b };
 };
 
+// Giá trị đầu tiên cố định để server và client khớp nhau (tránh lỗi hydration).
+// Sau lần trả lời sai đầu tiên, phép toán sẽ được đổi ngẫu nhiên.
+const INITIAL_MATH_PROBLEM = { a: 12, b: 15, answer: 27 };
+
 export default function ParentPage() {
   const [unlocked, setUnlocked] = useState(false);
-  const [mathProblem, setMathProblem] = useState(generateMathProblem());
+  const [mathProblem, setMathProblem] = useState(INITIAL_MATH_PROBLEM);
   const [userAnswer, setUserAnswer] = useState("");
   const [error, setError] = useState(false);
   const { 
@@ -26,14 +43,23 @@ export default function ParentPage() {
     screenTimeLimit, setScreenTimeLimit, dailyPlayTime, resetDailyPlayTime,
     aiApiKeys, addApiKey, removeApiKey,
     getWeeklyStudyStats, clearTempCache, getDueWords, srsCards,
-    ecoMode, toggleEcoMode
+    ecoMode, toggleEcoMode, sessionsCompleted, lastSessionDate
   } = useAppStore();
   const [showReset, setShowReset] = useState(false);
   const [newApiKey, setNewApiKey] = useState("");
-  const [clickCount, setClickCount] = useState(0);
-  const [cleanSuccess, setCleanSuccess] = useState(false);
-  const [diagSuccess, setDiagSuccess] = useState(false);
+  const [, setClickCount] = useState(0);
+  const [storageKB, setStorageKB] = useState(0);
+  const [cleanMessage, setCleanMessage] = useState("");
+  const [diagMessage, setDiagMessage] = useState("");
+  const [backupMessage, setBackupMessage] = useState("");
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const router = useRouter();
+
+  // Đổi phép toán sau khi hydrate để không lệch server/client (React #418).
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMathProblem(generateMathProblem());
+  }, []);
 
   const handleTitleClick = () => {
     setClickCount(prev => {
@@ -53,14 +79,103 @@ export default function ParentPage() {
     }
   };
 
+  const handleExportProgress = () => {
+    try {
+      const progressRaw = localStorage.getItem(PROGRESS_STORAGE_KEY) || "{}";
+      const videoHealthRaw = localStorage.getItem(VIDEO_HEALTH_STORAGE_KEY) || "{}";
+      const payload = {
+        app: "JBAIkid",
+        exportedAt: new Date().toISOString(),
+        progress: JSON.parse(progressRaw),
+        videoHealth: JSON.parse(videoHealthRaw),
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {
+        type: "application/json",
+      });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `jbaikid-progress-${getLocalDateStr()}.json`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+      setBackupMessage("Đã tải file sao lưu tiến trình.");
+      playSFX("star");
+    } catch {
+      setBackupMessage("Không thể sao lưu. Ba mẹ thử lại nhé.");
+    }
+  };
+
+  const handleImportProgress = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text) as {
+        progress?: unknown;
+        videoHealth?: unknown;
+      };
+      if (!data.progress || typeof data.progress !== "object") {
+        throw new Error("invalid");
+      }
+      localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(data.progress));
+      if (data.videoHealth && typeof data.videoHealth === "object") {
+        localStorage.setItem(
+          VIDEO_HEALTH_STORAGE_KEY,
+          JSON.stringify(data.videoHealth)
+        );
+      }
+      setBackupMessage("Khôi phục thành công. Đang tải lại...");
+      window.setTimeout(() => window.location.reload(), 700);
+    } catch {
+      setBackupMessage("File không hợp lệ hoặc không phải bản sao lưu JBAIkid.");
+    } finally {
+      event.target.value = "";
+    }
+  };
+
+  const handleCheckData = () => {
+    try {
+      const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+      if (!raw) {
+        setDiagMessage("Chưa có dữ liệu tiến trình trên thiết bị này.");
+        return;
+      }
+      const parsed = JSON.parse(raw) as {
+        state?: { learnedWords?: Record<string, string[]> };
+      };
+      const words = Object.values(parsed.state?.learnedWords || {}).flat().length;
+      setDiagMessage(
+        `Dữ liệu hợp lệ • ${words} từ đã học • ${sessionsCompleted} buổi học • ${storageKB} KB`
+      );
+      playSFX("correct");
+    } catch {
+      setDiagMessage("Dữ liệu tiến trình bị lỗi định dạng. Hãy khôi phục từ file sao lưu.");
+    }
+  };
+
+  const handleCleanCache = () => {
+    try {
+      const result = clearTempCache();
+      setStorageKB(getProgressSizeKB());
+      setCleanMessage(`Đã dọn ${result.freedKB.toFixed(1)} KB cache tạm.`);
+      playSFX("tap");
+    } catch {
+      setCleanMessage("Không thể dọn cache lúc này.");
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (parseInt(userAnswer) === mathProblem.answer) {
       setUnlocked(true);
+      setStorageKB(getProgressSizeKB());
     } else {
       setError(true);
       setUserAnswer("");
       setTimeout(() => setError(false), 500);
+      setMathProblem(generateMathProblem());
     }
   };
 
@@ -177,8 +292,10 @@ export default function ParentPage() {
             const maxMinutes = Math.max(10, ...weeklyStats.map((d) => d.minutes));
             const totalWeeklyMinutes = Math.round(weeklyStats.reduce((acc, d) => acc + d.minutes, 0) * 10) / 10;
             const avgDailyMinutes = Math.round((totalWeeklyMinutes / 7) * 10) / 10;
-            const allLearnedWords = Object.values(learnedWords).flat();
-            const masteredWords = allLearnedWords.slice(0, 4);
+            const masteredWords = Object.values(srsCards || {})
+              .filter((card) => card.repetitions >= 2 || card.interval >= 3)
+              .map((card) => card.wordEn)
+              .slice(0, 6);
             const dueWords = getDueWords();
 
             return (
@@ -239,6 +356,10 @@ export default function ParentPage() {
                     <span>🎯 Trung bình: <strong className="text-gray-800">{avgDailyMinutes} phút/ngày</strong></span>
                     <span>⭐ Hôm nay: <strong className="text-orange-600">{weeklyStats.find((d) => d.isToday)?.minutes || 0} phút</strong></span>
                   </div>
+                  <div className="flex items-center justify-between border-t border-gray-200/80 pt-2 mt-2 text-xs text-gray-600 font-medium">
+                    <span>🧠 Buổi học 10 phút: <strong className="text-emerald-700">{sessionsCompleted}</strong></span>
+                    <span>Gần nhất: <strong className="text-gray-800">{lastSessionDate || "chưa có"}</strong></span>
+                  </div>
                 </div>
 
                 {/* Mastered words & SRS insights */}
@@ -275,6 +396,35 @@ export default function ParentPage() {
             );
           })()}
 
+          {/* Phương pháp học */}
+          <div className="glass-card p-5">
+            <div className="flex items-center gap-2 mb-3">
+              <div className="w-8 h-8 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-600 font-bold">
+                🧠
+              </div>
+              <div>
+                <h3 className="font-bold text-base text-gray-800" style={{ fontFamily: "var(--font-heading)" }}>
+                  Buổi học được thiết kế thế nào?
+                </h3>
+                <p className="text-xs text-text-light">8–10 phút, phù hợp khả năng chú ý của bé 3–5 tuổi</p>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-600">
+              <div className="rounded-2xl bg-emerald-50/80 border border-emerald-100 p-3">
+                <strong className="block text-emerald-700 mb-1">1. 3 từ mới + 3 từ ôn</strong>
+                Ít từ để bé không quá tải; từ cũ được ôn theo lịch ngắt quãng.
+              </div>
+              <div className="rounded-2xl bg-sky-50/80 border border-sky-100 p-3">
+                <strong className="block text-sky-700 mb-1">2. Nhìn – nghe – nói – chọn</strong>
+                Hình ảnh, phát âm, câu ví dụ và thao tác giúp bé ghi nhớ đa giác quan.
+              </div>
+              <div className="rounded-2xl bg-amber-50/80 border border-amber-100 p-3">
+                <strong className="block text-amber-700 mb-1">3. Sai không bị phạt</strong>
+                Sau 2 lần chưa đúng, app gợi ý nhẹ nhàng; không có đồng hồ hay buzzers.
+              </div>
+            </div>
+          </div>
+
           {/* Per-category progress */}
           <div className="glass-card p-5">
             <h3 className="font-bold text-base mb-3" style={{ fontFamily: "var(--font-heading)" }}>
@@ -305,69 +455,96 @@ export default function ParentPage() {
             </div>
           </div>
 
-          {/* Quản Lý Bộ Nhớ & Smart Cache */}
+          {/* Dữ liệu học trên thiết bị */}
           <div className="glass-card p-5">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-purple-500/15 flex items-center justify-center text-purple-600 font-bold">
-                  💾
+                <div className="w-8 h-8 rounded-xl bg-blue-500/15 flex items-center justify-center text-blue-600 font-bold">
+                  <Database size={17} />
                 </div>
                 <div>
                   <h3 className="font-bold text-base text-gray-800" style={{ fontFamily: "var(--font-heading)" }}>
-                    Quản Lý Bộ Nhớ & Smart Cache
+                    Dữ liệu học trên thiết bị
                   </h3>
-                  <p className="text-xs text-text-light">Tối ưu hiệu năng & lưu trữ thiết bị</p>
+                  <p className="text-xs text-text-light">Lưu trên máy • Ba mẹ có thể sao lưu bất cứ lúc nào</p>
                 </div>
               </div>
               <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">
-                ⚡ Tối ưu 100%
+                🔒 Riêng tư
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
               <div className="bg-white/70 p-3 rounded-2xl border border-gray-100">
-                <span className="text-xs text-gray-500 block">Nhạc & Video KTV</span>
-                <span className="text-base font-extrabold text-gray-800">30 bài (~480MB)</span>
-                <span className="text-[10px] text-emerald-600 font-medium block mt-0.5">✓ 100% Offline</span>
-              </div>
-              <div className="bg-white/70 p-3 rounded-2xl border border-gray-100">
                 <span className="text-xs text-gray-500 block">Dữ liệu tiến trình</span>
-                <span className="text-base font-extrabold text-gray-800">~16.4 KB</span>
-                <span className="text-[10px] text-blue-600 font-medium block mt-0.5">✓ Flush buffer 30s</span>
+                <span className="text-base font-extrabold text-gray-800">{storageKB} KB</span>
+                <span className="text-[10px] text-blue-600 font-medium block mt-0.5">Lưu tự động sau mỗi hoạt động</span>
               </div>
               <div className="bg-white/70 p-3 rounded-2xl border border-gray-100">
-                <span className="text-xs text-gray-500 block">Trạng thái bộ nhớ</span>
-                <span className="text-base font-extrabold text-emerald-600">Khỏe mạnh</span>
-                <span className="text-[10px] text-gray-500 font-medium block mt-0.5">Zero I/O lag</span>
+                <span className="text-xs text-gray-500 block">Từ đã học</span>
+                <span className="text-base font-extrabold text-gray-800">{totalLearned}/{totalWords}</span>
+                <span className="text-[10px] text-emerald-600 font-medium block mt-0.5">Theo từng chủ đề</span>
+              </div>
+              <div className="bg-white/70 p-3 rounded-2xl border border-gray-100">
+                <span className="text-xs text-gray-500 block">Buổi học 10 phút</span>
+                <span className="text-base font-extrabold text-gray-800">{sessionsCompleted}</span>
+                <span className="text-[10px] text-amber-600 font-medium block mt-0.5">
+                  {lastSessionDate ? `Gần nhất: ${lastSessionDate}` : "Chưa có buổi nào"}
+                </span>
               </div>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-2">
               <button
-                onClick={() => {
-                  playSFX("tap");
-                  clearTempCache();
-                  setCleanSuccess(true);
-                  setTimeout(() => setCleanSuccess(false), 2500);
-                }}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 text-xs font-bold hover:bg-purple-100 flex items-center justify-center gap-1.5 transition-colors active:scale-95"
+                type="button"
+                onClick={handleExportProgress}
+                className="flex-1 py-2.5 px-4 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold hover:bg-blue-100 flex items-center justify-center gap-1.5 transition-colors active:scale-95"
               >
-                <Sparkles size={16} />
-                <span>{cleanSuccess ? "✓ Đã dọn sạch cache rác!" : "Dọn dẹp cache rác"}</span>
+                <Download size={16} />
+                <span>Sao lưu tiến trình</span>
               </button>
 
               <button
-                onClick={() => {
-                  playSFX("star");
-                  setDiagSuccess(true);
-                  setTimeout(() => setDiagSuccess(false), 2500);
-                }}
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
                 className="flex-1 py-2.5 px-4 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold hover:bg-emerald-100 flex items-center justify-center gap-1.5 transition-colors active:scale-95"
               >
+                <Upload size={16} />
+                <span>Khôi phục</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCheckData}
+                className="flex-1 py-2.5 px-4 rounded-xl bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold hover:bg-slate-100 flex items-center justify-center gap-1.5 transition-colors active:scale-95"
+              >
                 <CheckCircle2 size={16} />
-                <span>{diagSuccess ? "✓ Bộ nhớ 100% toàn vẹn!" : "Kiểm tra tính toàn vẹn"}</span>
+                <span>Kiểm tra dữ liệu</span>
               </button>
             </div>
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json,.json"
+              className="hidden"
+              onChange={handleImportProgress}
+            />
+
+            <button
+              type="button"
+              onClick={handleCleanCache}
+              className="mt-2 w-full py-2 rounded-xl text-[11px] font-bold text-slate-400 hover:text-slate-600 transition-colors"
+            >
+              <HardDrive size={13} className="inline mr-1" />
+              Dọn cache tạm
+            </button>
+
+            {(backupMessage || diagMessage || cleanMessage) && (
+              <div className="mt-2 rounded-xl bg-slate-50 border border-slate-100 px-3 py-2 text-[11px] font-medium text-slate-600">
+                {backupMessage || diagMessage || cleanMessage}
+              </div>
+            )}
           </div>
 
           {/* Settings */}
@@ -562,6 +739,7 @@ export default function ParentPage() {
                   onClick={() => {
                     resetProgress();
                     setShowReset(false);
+                    setStorageKB(0);
                   }}
                   className="flex-1 py-3 rounded-2xl bg-danger text-white text-sm font-bold"
                 >

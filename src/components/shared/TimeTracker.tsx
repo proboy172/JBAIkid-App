@@ -176,7 +176,7 @@ export default function TimeTracker() {
                   onClick={() => handleUnlockWithAction("add15")}
                   className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl shadow-md active:scale-95 transition-all text-xs sm:text-sm"
                 >
-                  ➕ Thêm 15 phút học cho bé
+                  ➕ Cộng thêm 15 phút vào giới hạn
                 </button>
 
                 <button 
@@ -192,7 +192,7 @@ export default function TimeTracker() {
                   onClick={() => handleUnlockWithAction("unlimited")}
                   className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 rounded-xl active:scale-95 transition-all text-xs"
                 >
-                  ♾️ Tắt giới hạn hôm nay (Vô hạn)
+                  ♾️ Tắt giới hạn (ba mẹ bật lại khi cần)
                 </button>
 
                 <button 

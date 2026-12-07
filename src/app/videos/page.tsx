@@ -2,12 +2,21 @@
 
 import { useState, useMemo, useEffect, useCallback, Suspense, memo, useRef } from "react";
 import { useSearchParams } from "next/navigation";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import BackButton from "@/components/layout/BackButton";
 import BottomNav from "@/components/layout/BottomNav";
-import SafeVideoModal from "@/components/videos/SafeVideoModal";
-import KaraokePlayer from "@/components/shared/KaraokePlayer";
 import BgmPlayer from "@/components/shared/BgmPlayer";
+
+// Trình phát nặng chỉ tải khi bé thực sự mở video/bài hát.
+const SafeVideoModal = dynamic(
+  () => import("@/components/videos/SafeVideoModal"),
+  { ssr: false }
+);
+const KaraokePlayer = dynamic(
+  () => import("@/components/shared/KaraokePlayer"),
+  { ssr: false }
+);
 import { renderAvatar } from "@/utils/avatarHelper";
 import {
   educationalVideos,

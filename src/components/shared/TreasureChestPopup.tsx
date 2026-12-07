@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Sparkles, Gift } from "lucide-react";
+import { X } from "lucide-react";
 import { useAppStore } from "@/stores/appStore";
 import { playSFX, speakCheer } from "@/utils/soundEffects";
 import { useConfetti } from "@/hooks/useConfetti";
+import { getLocalDateStr } from "@/utils/dateUtils";
 import { ConfettiOverlay } from "./ConfettiOverlay";
 
 export default function TreasureChestPopup({
@@ -19,11 +20,11 @@ export default function TreasureChestPopup({
   const { pieces, fire } = useConfetti();
   const [justOpened, setJustOpened] = useState(false);
 
-  const today = new Date().toISOString().split("T")[0];
+  const today = getLocalDateStr();
   const todayWords = dailyWordsLearned?.[today] || [];
   const count = todayWords.length;
   const isClaimed = !!hasClaimedDailyChest?.[today];
-  const canClaim = count >= 5 && !isClaimed;
+  const canClaim = count >= 3 && !isClaimed;
 
   const handleOpenChest = () => {
     if (!canClaim) return;
@@ -68,7 +69,7 @@ export default function TreasureChestPopup({
               }`}
               onClick={handleOpenChest}
             >
-              {isClaimed || justOpened ? "👑" : count >= 5 ? "🎁" : "📦"}
+              {isClaimed || justOpened ? "👑" : count >= 3 ? "🎁" : "📦"}
             </span>
           </div>
 
@@ -78,7 +79,7 @@ export default function TreasureChestPopup({
           >
             {isClaimed || justOpened
               ? "Đã Mở Kho Báu Hôm Nay!"
-              : count >= 5
+              : count >= 3
               ? "Hòm Kho Báu Đã Sẵn Sàng!"
               : "Hòm Kho Báu Bí Mật"}
           </h2>
@@ -86,9 +87,9 @@ export default function TreasureChestPopup({
           <p className="text-xs text-text-light mt-1 max-w-xs">
             {isClaimed || justOpened
               ? "Bé đã nhận +10 sao may mắn! Hãy quay lại vào ngày mai nhé!"
-              : count >= 5
-              ? "Bé đã hoàn thành xuất sắc mục tiêu 5 từ hôm nay! Chạm vào hòm để mở thưởng!"
-              : `Bé cần học 5 từ vựng mỗi ngày để mở khóa hòm bí mật. Hiện tại: ${count}/5 từ.`}
+              : count >= 3
+              ? "Bé đã hoàn thành xuất sắc mục tiêu 3 từ hôm nay! Chạm vào hòm để mở thưởng!"
+              : `Bé cần học 3 từ vựng mỗi ngày để mở khóa hòm bí mật. Hiện tại: ${count}/3 từ.`}
           </p>
 
           {/* Progress Bar */}
@@ -96,13 +97,13 @@ export default function TreasureChestPopup({
             <motion.div
               className="h-full bg-gradient-to-r from-amber-400 to-yellow-500 rounded-full"
               initial={{ width: 0 }}
-              animate={{ width: `${Math.min(100, (count / 5) * 100)}%` }}
+              animate={{ width: `${Math.min(100, (count / 3) * 100)}%` }}
               transition={{ duration: 0.6 }}
             />
           </div>
 
           <span className="text-xs font-bold text-amber-600 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-            Tiến độ hôm nay: {count} / 5 từ
+            Tiến độ hôm nay: {Math.min(count, 3)} / 3 từ
           </span>
 
           {/* Action Button */}
