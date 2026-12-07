@@ -350,7 +350,7 @@ export default function FlashCardClient() {
   }
 
   return (
-    <div 
+    <main 
       className="h-dvh max-h-dvh w-full overflow-hidden flashcard-screen-root flex flex-col justify-between select-none"
       style={{
         paddingTop: "max(env(safe-area-inset-top, 6px), 6px)",
@@ -799,6 +799,6 @@ export default function FlashCardClient() {
           />
         )}
       </AnimatePresence>
-    </div>
+    </main>
   );
 }
