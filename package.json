@@ -9,6 +9,8 @@
     "start": "next start",
     "serve": "node serve.js",
     "lint": "eslint",
+    "test": "vitest run",
+    "check-data": "node scripts/check-data.mjs",
     "sync": "node auto-sync.js",
     "update-videos": "node scripts/auto-update-videos.mjs",
     "optimize-images": "node scripts/optimize-images.mjs"
@@ -41,6 +43,7 @@
     "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5",
+    "vitest": "^2.1.9",
     "youtube-captions-scraper": "^2.0.3"
   }
 }

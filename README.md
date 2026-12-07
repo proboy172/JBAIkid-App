@@ -97,6 +97,13 @@ npm run build
 ```
 Toàn bộ mã nguồn tĩnh được xuất ra thư mục `/out`, sẵn sàng deploy lên Vercel hoặc bất kỳ nền tảng Web Hosting tĩnh nào (Netlify, Nginx, GitHub Pages).
 
+### 4. Kiểm tra dữ liệu và test:
+```bash
+npm run check-data
+npm test
+```
+`check-data` kiểm tra video/bài hát/ảnh có đủ file và đúng định dạng; `test` chạy các bài test cho ngày giờ địa phương và buổi học 10 phút.
+
 ---
 
 ## 🏗️ Cấu Trúc Thư Mục (Project Structure)

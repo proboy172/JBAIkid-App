@@ -5922,27 +5922,27 @@
         "words": [
           {
             "text": "Build",
-            "duration": null
+            "duration": 0.6
           },
           {
             "text": "it",
-            "duration": null
+            "duration": 0.4
           },
           {
             "text": "up",
-            "duration": null
+            "duration": 0.4
           },
           {
             "text": "with",
-            "duration": null
+            "duration": 0.53
           },
           {
             "text": "iron",
-            "duration": null
+            "duration": 0.53
           },
           {
             "text": "bars",
-            "duration": null
+            "duration": 1.33
           }
         ]
       },
@@ -5951,21 +5951,22 @@
         "words": [
           {
             "text": "Iron",
-            "duration": null
+            "duration": 0.6
           },
           {
             "text": "bars,",
-            "duration": null
+            "duration": 0.6
           },
           {
             "text": "iron",
-            "duration": null
+            "duration": 0.6
           },
           {
             "text": "bars",
-            "duration": null
+            "duration": 0.6
           }
-        ]
+        ],
+        "time": 29
       },
       {
         "time": 33,

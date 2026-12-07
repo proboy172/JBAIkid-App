@@ -7,7 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 Sau khi hoàn thành bất kỳ tác vụ nào (thêm tính năng, sửa bug, cập nhật dữ liệu...):
 1. **Build sản xuất**: Chạy `npm run build` để kiểm tra TypeScript và xuất bản tĩnh ra thư mục `out/`.
-2. **Kiểm tra**: Chạy `npx tsc --noEmit`. Với thay đổi lớn, mở thử bằng trình duyệt các trang chính.
+2. **Kiểm tra**: Chạy `npx tsc --noEmit`; nếu sửa dữ liệu chạy `npm run check-data`; nếu sửa logic chạy `npm test`. Với thay đổi lớn, mở thử bằng trình duyệt các trang chính.
 3. **Deploy Web chính (Vercel)**: Chạy `git add .`, `git commit -m "..."` và `git push origin main`. Vercel tự build và deploy từ nhánh `main` lên `https://kid.jbai.vn`.
 4. **Không dùng Firebase**: Không chạy `firebase deploy`, không thêm cấu hình Firebase Hosting. Nếu cần bản dự phòng, dùng đúng quy trình Vercel.
 5. **Báo cáo**: Xác nhận trạng thái build/deploy và cung cấp liên kết `https://kid.jbai.vn` cho người dùng.

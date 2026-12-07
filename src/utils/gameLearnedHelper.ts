@@ -49,7 +49,7 @@ export function getLearnedGameData(learnedWords: Record<string, string[]> = {}):
   // 1. Topic in progress (already started but not finished)
   // 2. Or the first topic not started yet
   // 3. Fallback to first topic
-  let nextTopic = inProgressTopics[0] || allTopics.find((t) => !(learnedWords[t.id]?.length)) || allTopics[0];
+  const nextTopic = inProgressTopics[0] || allTopics.find((t) => !(learnedWords[t.id]?.length)) || allTopics[0];
 
   return {
     learnedItems,
