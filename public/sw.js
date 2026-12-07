@@ -1,6 +1,6 @@
 /* JBAIkid service worker — chỉ cache tài nguyên tĩnh nhỏ, không cache video. */
-const CACHE_NAME = "jbaikid-shell-v1";
-const PRECACHE = ["/", "/manifest.json", "/app_icon.png", "/offline.html"];
+const CACHE_NAME = "jbaikid-shell-v2";
+const PRECACHE = ["/", "/manifest.json", "/app_icon.png", "/offline/"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -46,7 +46,7 @@ async function networkFirst(request) {
   } catch {
     const cached = await caches.match(request);
     if (cached) return cached;
-    return (await caches.match("/offline.html")) || (await caches.match("/"));
+    return (await caches.match("/offline/")) || (await caches.match("/"));
   }
 }
 
