@@ -30,7 +30,7 @@ export default function BgmPlayer({ className = "" }: { className?: string }) {
       className={`glass-card px-3 py-1.5 rounded-full flex items-center gap-1.5 cursor-pointer border shadow-sm transition-all ${
         bgmEnabled 
           ? "border-pink-300 bg-pink-50/90 text-primary shadow-pink-200/50" 
-          : "border-gray-200 bg-white/70 text-gray-400"
+          : "border-gray-200 bg-white/80 text-slate-600"
       } ${className}`}
       title={bgmEnabled ? "Tắt nhạc nền vui nhộn" : "Bật nhạc nền vui nhộn"}
       aria-label={bgmEnabled ? "Tắt nhạc nền" : "Bật nhạc nền"}
@@ -49,8 +49,8 @@ export default function BgmPlayer({ className = "" }: { className?: string }) {
         </>
       ) : (
         <>
-          <VolumeX size={15} className="text-gray-400" />
-          <span className="text-[11px] font-bold text-gray-400 hidden sm:inline" style={{ fontFamily: "var(--font-heading)" }}>
+          <VolumeX size={15} className="text-slate-500" />
+          <span className="text-[11px] font-bold text-slate-600 hidden sm:inline" style={{ fontFamily: "var(--font-heading)" }}>
             Nhạc
           </span>
         </>
