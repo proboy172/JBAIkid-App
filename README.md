@@ -73,7 +73,7 @@ Khu vực trò chơi nhẹ nhàng, **không cần đọc, không hẹn giờ, kh
 - **Core Framework:** Next.js 16 (App Router, Static Export `output: "export"`).
 - **UI & Animation:** React 19, TailwindCSS, Framer Motion, Lucide Icons.
 - **Audio & Speech:** Web Speech API, Web Audio Context Singleton.
-- **Deployment Target:** Vercel (web chính `kid.jbai.vn`); PWA. Firebase chỉ dùng làm bản phụ nếu cần.
+- **Deployment Target:** Vercel (web chính `kid.jbai.vn`); PWA.
 - **Data Pipeline:** Node.js / Python kiểm định chất lượng nội dung và định dạng JSON tĩnh tối ưu bộ nhớ.
 
 ---
@@ -95,7 +95,7 @@ Truy cập ứng dụng tại `http://localhost:3000`.
 ```bash
 npm run build
 ```
-Toàn bộ mã nguồn tĩnh được xuất ra thư mục `/out`, sẵn sàng deploy lên bất kỳ nền tảng Web Hosting tĩnh nào (Firebase, Vercel, Netlify, Nginx, GitHub Pages).
+Toàn bộ mã nguồn tĩnh được xuất ra thư mục `/out`, sẵn sàng deploy lên Vercel hoặc bất kỳ nền tảng Web Hosting tĩnh nào (Netlify, Nginx, GitHub Pages).
 
 ---
 

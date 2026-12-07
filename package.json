@@ -11,7 +11,6 @@
     "lint": "eslint",
     "sync": "node auto-sync.js",
     "update-videos": "node scripts/auto-update-videos.mjs",
-    "deploy": "next build && firebase deploy --only hosting:jbaikid",
     "optimize-images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
