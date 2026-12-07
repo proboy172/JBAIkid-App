@@ -123,7 +123,7 @@ export default function LearnPage() {
       </div>
 
       {/* Content Area */}
-      <div className="flex-1 px-4 sm:px-5 pb-36 sm:pb-40 lg:pb-44 pt-1 scroll-area relative z-10 w-full">
+      <main className="flex-1 px-4 sm:px-5 pb-36 sm:pb-40 lg:pb-44 pt-1 scroll-area relative z-10 w-full">
         {viewMode === "map" ? (
           /* ================= ADVENTURE MAP VIEW ================= */
           <div className="max-w-md mx-auto flex flex-col items-center gap-6 sm:gap-8 w-full py-2">
@@ -358,7 +358,7 @@ export default function LearnPage() {
             })}
           </div>
         )}
-      </div>
+      </main>
 
       <BottomNav />
     </div>
