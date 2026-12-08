@@ -109,6 +109,34 @@ export default function PlayMenuPage() {
         </div>
       )}
 
+      {/* Liên kết sang Khu Vui Chơi (trò chơi cho bé 3–5 tuổi, không cần biết chữ) */}
+      <div className="px-4 sm:px-6 max-w-2xl mx-auto w-full relative z-10 mb-4">
+        <Link href="/games" className="block group">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            whileTap={{ scale: 0.98 }}
+            className="rounded-3xl p-4 sm:p-5 text-white shadow-lg shadow-pink-200/60 flex items-center gap-4 border-2 border-white/40 hover:border-white transition-all"
+            style={{ backgroundImage: "linear-gradient(135deg, #FF6B9D 0%, #C084FC 100%)" }}
+          >
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/25 flex items-center justify-center text-3xl sm:text-4xl shrink-0 group-hover:scale-105 transition-transform">
+              🎠
+            </div>
+            <div className="flex-1 min-w-0">
+              <h2 className="text-lg sm:text-xl font-extrabold leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
+                Khu Vui Chơi cho bé 3–5 tuổi
+              </h2>
+              <p className="text-xs sm:text-sm text-white/90 font-medium mt-0.5">
+                11 trò chơi nhẹ nhàng · 3 mức Dễ – Vừa – Thử thách · không hẹn giờ
+              </p>
+            </div>
+            <div className="w-8 h-8 rounded-full bg-white/30 flex items-center justify-center text-lg font-black shrink-0 group-hover:translate-x-0.5 transition-transform">
+              ›
+            </div>
+          </motion.div>
+        </Link>
+      </div>
+
       <div className="flex-1 px-4 sm:px-6 pb-32 sm:pb-36 lg:pb-40 scroll-area relative z-10 w-full flex flex-col justify-start">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 max-w-2xl mx-auto w-full">
           {games.map((game, i) => {

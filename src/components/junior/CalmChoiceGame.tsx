@@ -2,11 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useRouter } from "next/navigation";
-import { ConfettiOverlay } from "@/components/shared/ConfettiOverlay";
 import { JuniorGameShell, JuniorItemArt } from "@/components/junior/JuniorGameShell";
+import { JuniorGameResult, type JuniorPlayResult } from "@/components/junior/JuniorGameSession";
 import { useSpeech } from "@/hooks/useSpeech";
-import { useConfetti } from "@/hooks/useConfetti";
 import { playSFX } from "@/utils/soundEffects";
 
 export interface Choice {
@@ -36,34 +34,42 @@ export interface ChoiceRound {
  * - Không hẹn giờ, không phạt sai, không streak, không âm buzzer sai.
  * - Sai: nhẹ nhàng 'hmm', không tô đỏ X; sau 2 lần sai gợi ý chỗ đúng.
  * - Đúng: tô nhẹ + chime + nói khen; KHÔNG tự chuyển, chờ chạm "Tiếp theo".
- * - Thưởng cố định 1 sao/round + 1 sao hoàn thành; thoát 1 chạm.
+ * - Thưởng cố định 1 sao/round + 1 sao hoàn thành.
  */
 export function CalmChoiceGame({
   title,
   emoji,
   backHref = "/games",
   rounds,
+  level,
   choiceColumns = 2,
   choiceSizeClass,
   renderChoice,
-  addStars,
-  completeTitle = "Giỏi quá! 🎉",
+  onFinish,
+  onReplay,
+  onNextLevel,
+  onChangeLevel,
+  hasNextLevel,
+  completeTitle = "Hoàn thành rồi! 🎉",
   completeMessage,
 }: {
   title: string;
   emoji: string;
   backHref?: string;
   rounds: ChoiceRound[];
+  level: number;
   choiceColumns?: number;
   choiceSizeClass?: string;
   renderChoice?: (choice: Choice, state: { correct: boolean; revealed: boolean; chosen: boolean }) => ReactNode;
-  addStars: (count: number) => void;
+  onFinish: (result: JuniorPlayResult) => void;
+  onReplay: () => void;
+  onNextLevel: () => void;
+  onChangeLevel: () => void;
+  hasNextLevel: boolean;
   completeTitle?: string;
   completeMessage?: string;
 }) {
   const { speak } = useSpeech();
-  const { pieces, fire } = useConfetti();
-  const router = useRouter();
 
   const total = rounds.length;
   const [index, setIndex] = useState(0);
@@ -101,23 +107,18 @@ export function CalmChoiceGame({
       if (isCorrect) {
         playSFX("correct");
         setSolved(true);
-        const nextEarned = earned + 1;
-        setEarned(nextEarned);
+        setEarned((e) => e + 1);
         speak(round.correctSpeak ?? "Đúng rồi! Giỏi quá!", "vi-VN");
       } else {
         // Không phạt; âm nhẹ; không tô sai đỏ.
         playSFX("boop");
         speak("Thử lại nhé.", "vi-VN");
-        setAttempts((a) => {
-          const next = a + 1;
-          // Không reset chosenId để trẻ thấy chỗ vừa chạm; gợi ý chỗ đúng sau 2 lần sai.
-          return next;
-        });
+        setAttempts((a) => a + 1);
         // Cho phép chạm tiếp sau một nhịp nhỏ.
         setTimeout(() => setChosenId(null), 450);
       }
     },
-    [round, solved, earned, speak]
+    [round, solved, speak]
   );
 
   const goNext = useCallback(() => {
@@ -125,23 +126,14 @@ export function CalmChoiceGame({
     playSFX("tap");
     if (index + 1 >= total) {
       // Thưởng cố định: 1 sao/round đã cộng + 1 sao hoàn thành.
-      addStars(earned + 1);
-      playSFX("cheer");
-      fire();
+      const stars = earned + 1;
+      onFinish({ stars, total, detailText: completeMessage ?? `Bé đã hoàn thành ${total} vòng và nhận ${stars} ⭐.` });
       setFinished(true);
     } else {
       setIndex((i) => i + 1);
       resetForRound();
     }
-  }, [solved, index, total, earned, addStars, fire, resetForRound]);
-
-  const replayAll = useCallback(() => {
-    playSFX("tap");
-    setIndex(0);
-    setEarned(0);
-    setFinished(false);
-    resetForRound();
-  }, [resetForRound]);
+  }, [solved, index, total, earned, onFinish, completeMessage, resetForRound]);
 
   const revealed = !solved && attempts >= 2; // gợi ý chỗ đúng sau 2 lần sai
 
@@ -154,36 +146,20 @@ export function CalmChoiceGame({
   // ---- Màn hoàn thành ----
   if (finished) {
     return (
-      <JuniorGameShell title={title} emoji={emoji} backHref={backHref} earnedStars={earned + 1} backLabel="Khu Vui Chơi">
-        <ConfettiOverlay pieces={pieces} />
-        <div className="flex-1 flex flex-col items-center justify-center text-center gap-4 py-6">
-          <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 200, damping: 14 }} className="text-6xl" aria-hidden>
-            🏆
-          </motion.div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>{completeTitle}</h2>
-          <p className="text-text-light text-sm sm:text-base max-w-md">
-            {completeMessage ?? `Bé hoàn thành ${total} vòng! Thêm ${earned + 1} ⭐.`}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
-            <motion.button
-              whileTap={{ scale: 0.96 }}
-              onClick={replayAll}
-              className="px-6 py-3 rounded-2xl text-white font-bold shadow-md min-h-[52px]"
-              style={{ background: "linear-gradient(135deg, #FF6B9D, #C084FC)", fontFamily: "var(--font-heading)" }}
-            >
-              Chơi lại 🔄
-            </motion.button>
-            <motion.button
-              whileTap={{ scale: 0.96 }}
-              onClick={() => { playSFX("tap"); router.push(backHref); }}
-              className="px-6 py-3 rounded-2xl glass-card font-bold min-h-[52px]"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              Về Khu Vui Chơi
-            </motion.button>
-          </div>
-        </div>
-      </JuniorGameShell>
+      <JuniorGameResult
+        title={title}
+        emoji={emoji}
+        stars={earned + 1}
+        total={total}
+        detailText={completeMessage ?? `Bé đã hoàn thành ${total} vòng và nhận ${earned + 1} ⭐.`}
+        heading={completeTitle}
+        level={level}
+        hasNextLevel={hasNextLevel}
+        onReplay={onReplay}
+        onNextLevel={onNextLevel}
+        onChangeLevel={onChangeLevel}
+        backHref={backHref}
+      />
     );
   }
 
@@ -199,8 +175,6 @@ export function CalmChoiceGame({
       progressTotal={total}
       earnedStars={earned}
     >
-      <ConfettiOverlay pieces={pieces} />
-
       {/* Câu hỏi */}
       <div className="flex-1 flex flex-col items-center justify-center gap-4 py-3">
         <p className="text-base sm:text-lg font-bold text-center" style={{ fontFamily: "var(--font-heading)" }}>

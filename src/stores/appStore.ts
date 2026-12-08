@@ -47,6 +47,15 @@ export type SRSQuality = 0 | 1 | 2 | 3 | 4 | 5;
 // ===== Daily Reward =====
 const DAILY_REWARDS = [2, 3, 4, 5, 6, 8, 10]; // Stars per day in a 7-day cycle
 
+// ===== Khu Vui Chơi (trò chơi 3-5 tuổi) =====
+export interface GameProgress {
+  plays: number;
+  starsEarned: number;
+  bestStars: number;
+  completed: number;
+  lastPlayed: string;
+}
+
 interface ProgressState {
   learnedWords: Record<string, string[]>; // categoryId -> learned word EN names
   streak: number;
@@ -55,7 +64,10 @@ interface ProgressState {
   quizHighScore: number;
   unlockedStickers: string[];
 
-  // SRS
+  // Khu Vui Chơi (trò chơi 3-5 tuổi)
+  gameProgress: Record<string, GameProgress>;
+  recordGamePlay: (gameId: string, level: number, stars: number, completed: boolean) => void;
+
   srsCards: Record<string, SRSCard>; // key = wordEn
   
   // Daily Reward
@@ -174,6 +186,7 @@ export const useAppStore = create<ProgressState>()(
       totalStars: 0,
       quizHighScore: 0,
       unlockedStickers: [],
+      gameProgress: {},
       srsCards: {},
       lastDailyReward: "",
       dailyRewardStreak: 0,
@@ -274,6 +287,24 @@ export const useAppStore = create<ProgressState>()(
         if (newTotal >= 100) get().unlockBadge("badge_stars_100");
       },
 
+      recordGamePlay: (gameId, level, stars, completed) => {
+        const key = `${gameId}:${level}`;
+        const current = get().gameProgress || {};
+        const prev = current[key];
+        set({
+          gameProgress: {
+            ...current,
+            [key]: {
+              plays: (prev?.plays || 0) + 1,
+              starsEarned: (prev?.starsEarned || 0) + stars,
+              bestStars: Math.max(prev?.bestStars || 0, stars),
+              completed: (prev?.completed || 0) + (completed ? 1 : 0),
+              lastPlayed: getTodayStr(),
+            },
+          },
+        });
+      },
+
       spendStars: (count) => {
         const currentStars = get().totalStars;
         if (currentStars >= count) {
@@ -322,6 +353,7 @@ export const useAppStore = create<ProgressState>()(
           totalStars: 0,
           quizHighScore: 0,
           unlockedStickers: [],
+          gameProgress: {},
           unlockedBadges: [],
           dailyWordsLearned: {},
           hasClaimedDailyChest: {},

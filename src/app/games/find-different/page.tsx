@@ -1,67 +1,85 @@
 "use client";
 
 import { useMemo } from "react";
-import { CalmChoiceGame, type ChoiceRound, type Choice } from "@/components/junior/CalmChoiceGame";
-import { getJuniorPool, JUNIOR_LEVEL1_TOPIC_IDS } from "@/data/juniorGames";
-import { useAppStore } from "@/stores/appStore";
+import { CalmChoiceGame, type Choice, type ChoiceRound } from "@/components/junior/CalmChoiceGame";
+import { JuniorGameSession, getJuniorGame, type JuniorPlayProps } from "@/components/junior/JuniorGameSession";
+import { getUniqueJuniorPool, JUNIOR_LEVEL1_TOPIC_IDS } from "@/data/juniorGames";
 
 const ROUNDS = 5;
+const CHOICE_COUNTS = [4, 6, 8];
 
 function shuffle<T>(arr: T[]): T[] {
   return [...arr].sort(() => Math.random() - 0.5);
 }
 
-function toChoice(v: { en: string; vi: string; emoji: string; photoUrl?: string; illustrationUrl?: string }, id: string): Choice {
+type PoolItem = { en: string; vi: string; emoji: string; photoUrl?: string; illustrationUrl?: string };
+
+function toChoice(v: PoolItem, id: string): Choice {
   return { id, emoji: v.emoji, labelVi: v.vi, photoUrl: v.photoUrl, illustrationUrl: v.illustrationUrl };
 }
 
-export default function FindDifferentPage() {
-  const addStars = useAppStore((s) => s.addStars);
+const game = getJuniorGame("find-different");
 
-  const rounds = useMemo<ChoiceRound[]>(() => {
-    const pool = getJuniorPool(JUNIOR_LEVEL1_TOPIC_IDS);
-    const out: ChoiceRound[] = [];
+function buildRounds(level: number): ChoiceRound[] {
+  const pool = shuffle(getUniqueJuniorPool(JUNIOR_LEVEL1_TOPIC_IDS));
+  const choiceCount = CHOICE_COUNTS[Math.min(3, Math.max(1, level)) - 1];
+  const out: ChoiceRound[] = [];
 
-    for (let r = 0; r < ROUNDS; r++) {
-      // 3 món giống nhau + 1 món khác biệt.
-      const same = shuffle(pool)[r % pool.length];
-      const others = shuffle(pool.filter((p) => p.en !== same.en));
-      const different = others[0];
-      const sameChoice = toChoice(same, "");
-      const diffChoice = toChoice(different, `odd-${r}`);
-      const choices: Choice[] = shuffle([
-        { ...sameChoice, id: `same1-${r}` },
-        { ...sameChoice, id: `same2-${r}` },
-        { ...sameChoice, id: `same3-${r}` },
-        diffChoice,
-      ]);
+  for (let r = 0; r < ROUNDS; r++) {
+    const odd = pool[(r * 2 + level) % pool.length];
+    const others = pool.filter((p) => p.en !== odd.en && p.emoji !== odd.emoji);
+    const filler = others[(r * 3 + level) % others.length];
 
-      out.push({
-        key: `odd-${r}`,
-        promptText: `Tìm món khác biệt.`,
-        correctSpeak: `Đúng rồi! ${different.vi} khác biệt.`,
-        hideLabels: false,
-        promptNode: (
-          <div className="glass-card rounded-2xl px-4 py-2 text-sm font-bold text-text-light">
-            3 món giống nhau, 1 món khác. Con tìm món khác nhé!
-          </div>
-        ),
-        choices,
-        correctId: `odd-${r}`,
-      });
-    }
-    return out;
-  }, []);
+    const choices: Choice[] = shuffle([
+      toChoice(odd, `odd-${r}`),
+      ...Array.from({ length: choiceCount - 1 }, (_, i) => toChoice(filler, `same-${r}-${i}`)),
+    ]);
+
+    out.push({
+      key: `diff-${level}-${r}`,
+      promptText: "Các hình này giống nhau, chỉ có một hình là khác. Tìm hình khác biệt nhé.",
+      correctSpeak: `Đúng rồi! ${odd.vi} khác với ${filler.vi}.`,
+      hideLabels: true,
+      promptNode: (
+        <div className="glass-card rounded-3xl px-5 py-4 border-2 border-purple-200 bg-purple-50/70 text-center">
+          <p className="text-sm font-bold text-text">👀 Có 1 hình khác biệt</p>
+          <p className="text-xs font-semibold text-text-light mt-1">Các hình còn lại đều giống hệt nhau</p>
+        </div>
+      ),
+      choices,
+      correctId: `odd-${r}`,
+    });
+  }
+  return out;
+}
+
+function FindDifferentPlay(props: JuniorPlayProps) {
+  const { level } = props;
+  const rounds = useMemo(() => buildRounds(level), [level]);
+  const count = CHOICE_COUNTS[level - 1] ?? 4;
 
   return (
     <CalmChoiceGame
-      title="Tìm Món Khác Biệt"
-      emoji="🧐"
+      title={game.title}
+      emoji={game.emoji}
       rounds={rounds}
-      choiceColumns={4}
-      choiceSizeClass="w-16 h-16 sm:w-20 sm:h-20"
-      addStars={addStars}
-      completeMessage="Mắt sáng quá! Bé tìm được món khác biệt!"
+      level={level}
+      choiceColumns={count === 6 ? 3 : 4}
+      choiceSizeClass={level >= 2 ? "w-14 h-14 sm:w-16 sm:h-16" : "w-16 h-16 sm:w-20 sm:h-20"}
+      onFinish={props.onFinish}
+      onReplay={props.onReplay}
+      onNextLevel={props.onNextLevel}
+      onChangeLevel={props.onChangeLevel}
+      hasNextLevel={props.hasNextLevel}
+      completeMessage="Bé có đôi mắt tinh ghê, tìm ra hết các hình khác biệt!"
     />
+  );
+}
+
+export default function FindDifferentPage() {
+  return (
+    <JuniorGameSession game={game}>
+      {(props) => <FindDifferentPlay {...props} />}
+    </JuniorGameSession>
   );
 }

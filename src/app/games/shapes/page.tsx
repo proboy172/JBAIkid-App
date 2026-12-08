@@ -1,57 +1,86 @@
 "use client";
 
 import { useMemo } from "react";
-import { CalmChoiceGame, type ChoiceRound, type Choice } from "@/components/junior/CalmChoiceGame";
+import { CalmChoiceGame, type Choice, type ChoiceRound } from "@/components/junior/CalmChoiceGame";
+import { JuniorGameSession, getJuniorGame, type JuniorPlayProps } from "@/components/junior/JuniorGameSession";
 import { getJuniorTopicItems } from "@/data/juniorGames";
-import { useAppStore } from "@/stores/appStore";
 
 const ROUNDS = 5;
+const CHOICE_COUNTS = [4, 6, 8];
 
-function shuffle<T>(arr: T[]): T[] { return [...arr].sort(() => Math.random() - 0.5); }
+function shuffle<T>(arr: T[]): T[] {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
 
-export default function ShapesPage() {
-  const addStars = useAppStore((s) => s.addStars);
+const game = getJuniorGame("shapes");
 
-  const rounds = useMemo<ChoiceRound[]>(() => {
-    const pool = getJuniorTopicItems("shapes");
-    const order = shuffle(pool);
-    const out: ChoiceRound[] = [];
+function buildRounds(level: number): ChoiceRound[] {
+  const items = getJuniorTopicItems("shapes");
+  const choiceCount = CHOICE_COUNTS[Math.min(3, Math.max(1, level)) - 1];
+  const out: ChoiceRound[] = [];
 
-    for (let r = 0; r < ROUNDS; r++) {
-      const target = order[r % order.length];
-      const distractors = shuffle(pool.filter((p) => p.en !== target.en)).slice(0, 3);
-      const targetChoice: Choice = { id: `t${r}`, emoji: target.emoji, labelVi: target.vi, photoUrl: target.photoUrl, illustrationUrl: target.illustrationUrl };
-      const choices: Choice[] = shuffle([
-        targetChoice,
-        ...distractors.map((d, i) => ({ id: `d${r}-${i}`, emoji: d.emoji, labelVi: d.vi, photoUrl: d.photoUrl, illustrationUrl: d.illustrationUrl })),
-      ]);
+  for (let r = 0; r < ROUNDS; r++) {
+    const target = items[(r * 3 + level) % items.length];
+    const distractors = shuffle(items.filter((i) => i.en !== target.en)).slice(0, choiceCount - 1);
+    const choices: Choice[] = shuffle([
+      { id: `shape-${r}`, emoji: target.emoji, labelVi: target.vi },
+      ...distractors.map((d, i) => ({ id: `d${r}-${i}`, emoji: d.emoji, labelVi: d.vi })),
+    ]);
 
-      out.push({
-        key: `shape-${r}`,
-        promptText: `Tìm ${target.vi}.`,
-        correctSpeak: `Đúng rồi! Đây là ${target.vi}.`,
-        hideLabels: true,
-        promptNode: (
-          <div className="glass-card rounded-2xl px-4 py-2 text-sm font-bold text-text-light">
-            Tìm <span className="text-rose-500">{target.vi}</span>
-          </div>
-        ),
-        choices,
-        correctId: `t${r}`,
-      });
-    }
-    return out;
-  }, []);
+    out.push({
+      key: `shape-${level}-${r}`,
+      promptText: `Tìm ${target.vi} nhé.`,
+      correctSpeak: `Đúng rồi! Đây là ${target.vi}.`,
+      hideLabels: level >= 3,
+      promptNode: (
+        <div className="glass-card rounded-3xl px-5 py-4 border-2 border-cyan-200 bg-cyan-50/70 text-center">
+          {level === 1 ? (
+            <span className="text-6xl sm:text-7xl leading-none block" aria-hidden>
+              {target.emoji}
+            </span>
+          ) : null}
+          <p className="text-xl sm:text-2xl font-extrabold text-text mt-1" style={{ fontFamily: "var(--font-heading)" }}>
+            {target.vi}
+          </p>
+          <p className="text-xs font-semibold text-text-light mt-1">
+            {level === 1 ? "Tìm hình giống y hệt" : "Nghe tên hình rồi tìm nhé"}
+          </p>
+        </div>
+      ),
+      choices,
+      correctId: `shape-${r}`,
+    });
+  }
+  return out;
+}
+
+function ShapesPlay(props: JuniorPlayProps) {
+  const { level } = props;
+  const rounds = useMemo(() => buildRounds(level), [level]);
+  const count = CHOICE_COUNTS[level - 1] ?? 4;
 
   return (
     <CalmChoiceGame
-      title="Nhận Biết Hình Khối"
-      emoji="🔷"
+      title={game.title}
+      emoji={game.emoji}
       rounds={rounds}
-      choiceColumns={4}
-      choiceSizeClass="w-16 h-16 sm:w-20 sm:h-20"
-      addStars={addStars}
-      completeMessage="Nhận biết hình khối tuyệt vời!"
+      level={level}
+      choiceColumns={count === 6 ? 3 : 4}
+      choiceSizeClass={level >= 2 ? "w-14 h-14 sm:w-16 sm:h-16" : "w-16 h-16 sm:w-20 sm:h-20"}
+      onFinish={props.onFinish}
+      onReplay={props.onReplay}
+      onNextLevel={props.onNextLevel}
+      onChangeLevel={props.onChangeLevel}
+      hasNextLevel={props.hasNextLevel}
+      completeMessage="Bé nhận biết được nhiều hình khối quá giỏi!"
     />
+  );
+}
+
+export default function ShapesPage() {
+  return (
+    <JuniorGameSession game={game}>
+      {(props) => <ShapesPlay {...props} />}
+    </JuniorGameSession>
   );
 }
