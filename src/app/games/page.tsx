@@ -216,7 +216,7 @@ export default function JuniorPlayPage() {
         {/* Sang Góc tiếng Anh */}
         <Link href="/play" className="block mt-1" onClick={() => playSFX("tap")}>
           <div className="glass-card rounded-2xl p-4 flex items-center gap-3 border-2 border-indigo-200 hover:border-indigo-400 transition-colors">
-            <span className="text-3xl" aria-hidden>🇬🇧</span>
+            <span className="text-3xl" aria-hidden>🔤</span>
             <div className="flex-1 min-w-0">
               <p className="text-base font-extrabold text-indigo-700" style={{ fontFamily: "var(--font-heading)" }}>Góc tiếng Anh</p>
               <p className="text-xs text-text-light font-medium">Bé đã học từ rồi? Chơi quiz, lật thẻ, nối hình với các từ tiếng Anh.</p>
