@@ -1,5 +1,1297 @@
 [
   {
+    "id": "numberblocks-tens-top-ten-numberblocks-course",
+    "title": "Ten's Top Ten! | Numberblocks COURSE - Level 2, Orange (S5 E3)",
+    "channel": "Numberblocks",
+    "channelAvatar": "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=100&q=80",
+    "channelColor": "#EF4444",
+    "youtubeId": "iNNdgnAAePQ",
+    "duration": "15:00",
+    "category": "math",
+    "categoryNameVi": "Đếm số 123",
+    "categoryEmoji": "🔢",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Numberblocks: Ten's Top Ten! | Numberblocks COURSE - Level 2, Orange (S5 E3)",
+    "parentTip": "Hỏi bé số khối vuông của mỗi nhân vật để giúp bé hình thành tư duy toán học và lượng số trực quan.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "numberblocks-the-numberblocks-mini-movie-mara",
+    "title": "The Numberblocks Mini Movie Marathon | Learn to Count for Kids | Number Cartoon | Numberblocks",
+    "channel": "Numberblocks",
+    "channelAvatar": "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=100&q=80",
+    "channelColor": "#EF4444",
+    "youtubeId": "rOJbwjubQOk",
+    "duration": "15:00",
+    "category": "math",
+    "categoryNameVi": "Đếm số 123",
+    "categoryEmoji": "🔢",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Numberblocks: The Numberblocks Mini Movie Marathon | Learn to Count for Kids | Number Cartoon | Numberblocks",
+    "parentTip": "Hỏi bé số khối vuông của mỗi nhân vật để giúp bé hình thành tư duy toán học và lượng số trực quan.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "numberblocks-now-you-see-us-numberblocks-cour",
+    "title": "Now You See Us | Numberblocks COURSE - Level 2, Orange (S5 E2)",
+    "channel": "Numberblocks",
+    "channelAvatar": "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=100&q=80",
+    "channelColor": "#EF4444",
+    "youtubeId": "4LZol-EMywE",
+    "duration": "15:00",
+    "category": "math",
+    "categoryNameVi": "Đếm số 123",
+    "categoryEmoji": "🔢",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Numberblocks: Now You See Us | Numberblocks COURSE - Level 2, Orange (S5 E2)",
+    "parentTip": "Hỏi bé số khối vuông của mỗi nhân vật để giúp bé hình thành tư duy toán học và lượng số trực quan.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "alphablocks-frosty-day-reading-for-kids-lear",
+    "title": "Frosty Day Reading for Kids | Learn to Read and Spell for Kids Compilation | Alphablocks",
+    "channel": "Alphablocks",
+    "channelAvatar": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=100&q=80",
+    "channelColor": "#8B5CF6",
+    "youtubeId": "pgwYlZSHA-A",
+    "duration": "15:00",
+    "category": "phonics",
+    "categoryNameVi": "Chữ cái ABC",
+    "categoryEmoji": "🔤",
+    "recommendedAge": "4-6 tuổi",
+    "description": "Video học tập bổ ích từ kênh Alphablocks: Frosty Day Reading for Kids | Learn to Read and Spell for Kids Compilation | Alphablocks",
+    "parentTip": "Nhắc lại âm phát ra khi các chữ cái nắm tay nhau để giúp bé phát triển ngữ âm tiếng Anh tự nhiên.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "alphablocks-how-to-spell-christmas-themed-wo",
+    "title": "How to Spell Christmas Themed Words! | Learn to Read and Spell for Kids Compilation | Alphablocks",
+    "channel": "Alphablocks",
+    "channelAvatar": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=100&q=80",
+    "channelColor": "#8B5CF6",
+    "youtubeId": "2X7K01GSN6A",
+    "duration": "15:00",
+    "category": "phonics",
+    "categoryNameVi": "Chữ cái ABC",
+    "categoryEmoji": "🔤",
+    "recommendedAge": "4-6 tuổi",
+    "description": "Video học tập bổ ích từ kênh Alphablocks: How to Spell Christmas Themed Words! | Learn to Read and Spell for Kids Compilation | Alphablocks",
+    "parentTip": "Nhắc lại âm phát ra khi các chữ cái nắm tay nhau để giúp bé phát triển ngữ âm tiếng Anh tự nhiên.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "alphablocks-alphablock-f-and-the-frosty-snow",
+    "title": "Alphablock F and the Frosty Snowman | Learn to Read and Spell for Kids Compilation | Alphablocks",
+    "channel": "Alphablocks",
+    "channelAvatar": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=100&q=80",
+    "channelColor": "#8B5CF6",
+    "youtubeId": "jxNe2VYqfeQ",
+    "duration": "15:00",
+    "category": "phonics",
+    "categoryNameVi": "Chữ cái ABC",
+    "categoryEmoji": "🔤",
+    "recommendedAge": "4-6 tuổi",
+    "description": "Video học tập bổ ích từ kênh Alphablocks: Alphablock F and the Frosty Snowman | Learn to Read and Spell for Kids Compilation | Alphablocks",
+    "parentTip": "Nhắc lại âm phát ra khi các chữ cái nắm tay nhau để giúp bé phát triển ngữ âm tiếng Anh tự nhiên.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "caities-classroom-breakdancing-santa-was-the-highl",
+    "title": "Breakdancing Santa was the highlight of this shoot! #behindthescenes #christmasparty #breakdancing",
+    "channel": "Caitie's Classroom",
+    "channelAvatar": "https://images.unsplash.com/photo-1567057420215-0afa9cf72a5a?w=100&q=80",
+    "channelColor": "#10B981",
+    "youtubeId": "YYBoXmV_NkU",
+    "duration": "15:00",
+    "category": "science",
+    "categoryNameVi": "Khoa học nhí",
+    "categoryEmoji": "🔬",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Caitie's Classroom: Breakdancing Santa was the highlight of this shoot! #behindthescenes #christmasparty #breakdancing",
+    "parentTip": "Cùng bé quan sát các thí nghiệm và hoạt động thủ công của cô Caitie để kích thích trí tò mò sáng tạo.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "caities-classroom-its-dale-with-the-mail-supersimp",
+    "title": "It's Dale with the Mail! 🐦 ✉️  #supersimpleplay #dalethemailbird #holidaymail",
+    "channel": "Caitie's Classroom",
+    "channelAvatar": "https://images.unsplash.com/photo-1567057420215-0afa9cf72a5a?w=100&q=80",
+    "channelColor": "#10B981",
+    "youtubeId": "afhy6wlKSZM",
+    "duration": "15:00",
+    "category": "science",
+    "categoryNameVi": "Khoa học nhí",
+    "categoryEmoji": "🔬",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Caitie's Classroom: It's Dale with the Mail! 🐦 ✉️  #supersimpleplay #dalethemailbird #holidaymail",
+    "parentTip": "Cùng bé quan sát các thí nghiệm và hoạt động thủ công của cô Caitie để kích thích trí tò mò sáng tạo.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "caities-classroom-its-time-to-party-christmasparty",
+    "title": "It's time to party! #christmasparty #supersimpleplay",
+    "channel": "Caitie's Classroom",
+    "channelAvatar": "https://images.unsplash.com/photo-1567057420215-0afa9cf72a5a?w=100&q=80",
+    "channelColor": "#10B981",
+    "youtubeId": "R8Zs5vibvXs",
+    "duration": "15:00",
+    "category": "science",
+    "categoryNameVi": "Khoa học nhí",
+    "categoryEmoji": "🔬",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Caitie's Classroom: It's time to party! #christmasparty #supersimpleplay",
+    "parentTip": "Cùng bé quan sát các thí nghiệm và hoạt động thủ công của cô Caitie để kích thích trí tò mò sáng tạo.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "scishow-kids-thank-you-teachers-scishow-kids",
+    "title": "Thank You Teachers! | SciShow Kids",
+    "channel": "SciShow Kids",
+    "channelAvatar": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=100&q=80",
+    "channelColor": "#14B8A6",
+    "youtubeId": "GJuO4MzYrtI",
+    "duration": "15:00",
+    "category": "science",
+    "categoryNameVi": "Khoa học nhí",
+    "categoryEmoji": "🔬",
+    "recommendedAge": "4-6 tuổi",
+    "description": "Video học tập bổ ích từ kênh SciShow Kids: Thank You Teachers! | SciShow Kids",
+    "parentTip": "Thảo luận với bé về các hiện tượng tự nhiên sau video để phát triển tư duy phản biện khoa học.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "geckos-garage-can-gecko-and-grandma-save-chris",
+    "title": "Can Gecko and Grandma Save Christmas? | Gecko's Garage 🚚 | Cartoons For Kids | Toddler Fun Learning",
+    "channel": "Gecko's Garage",
+    "channelAvatar": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=100&q=80",
+    "channelColor": "#F97316",
+    "youtubeId": "l_maQpCVIiM",
+    "duration": "15:00",
+    "category": "vehicles",
+    "categoryNameVi": "Xe & Cứu hộ",
+    "categoryEmoji": "🚗",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Gecko's Garage: Can Gecko and Grandma Save Christmas? | Gecko's Garage 🚚 | Cartoons For Kids | Toddler Fun Learning",
+    "parentTip": "Hỏi bé về tên các bộ phận của xe cộ và màu sắc xe cứu hoả, xe cảnh sát xuất hiện trong gara.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "geckos-garage-star-on-the-christmas-tree",
+    "title": "Star on the Christmas Tree! 🤩⭐",
+    "channel": "Gecko's Garage",
+    "channelAvatar": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=100&q=80",
+    "channelColor": "#F97316",
+    "youtubeId": "JI567VHl5_s",
+    "duration": "15:00",
+    "category": "vehicles",
+    "categoryNameVi": "Xe & Cứu hộ",
+    "categoryEmoji": "🚗",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Gecko's Garage: Star on the Christmas Tree! 🤩⭐",
+    "parentTip": "Hỏi bé về tên các bộ phận của xe cộ và màu sắc xe cứu hoả, xe cảnh sát xuất hiện trong gara.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "geckos-garage-tilly-the-snowball-geckos-garage",
+    "title": "Tilly the Snowball | Gecko's Garage 🚚 | Cartoons For Kids | Toddler Fun Learning",
+    "channel": "Gecko's Garage",
+    "channelAvatar": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=100&q=80",
+    "channelColor": "#F97316",
+    "youtubeId": "0tgjMpD5oOw",
+    "duration": "15:00",
+    "category": "vehicles",
+    "categoryNameVi": "Xe & Cứu hộ",
+    "categoryEmoji": "🚗",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Gecko's Garage: Tilly the Snowball | Gecko's Garage 🚚 | Cartoons For Kids | Toddler Fun Learning",
+    "parentTip": "Hỏi bé về tên các bộ phận của xe cộ và màu sắc xe cứu hoả, xe cảnh sát xuất hiện trong gara.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "steve-maggie-giant-halloween-pumpkin-with-ste",
+    "title": "Giant Halloween Pumpkin with Steve and Maggie | Haunted Castle | Wheels on the Bus & Finger Family",
+    "channel": "Steve & Maggie",
+    "channelAvatar": "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=100&q=80",
+    "channelColor": "#6366F1",
+    "youtubeId": "VBr3Cod3-SE",
+    "duration": "15:00",
+    "category": "speech",
+    "categoryNameVi": "Bé tập nói",
+    "categoryEmoji": "🗣️",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Steve & Maggie: Giant Halloween Pumpkin with Steve and Maggie | Haunted Castle | Wheels on the Bus & Finger Family",
+    "parentTip": "Tương tác và lặp lại các câu thoại hài hước của thầy Steve và chú chim Maggie để tạo phản xạ giao tiếp.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "steve-maggie-haunted-house-magic-adventure-wi",
+    "title": "Haunted House Magic Adventure with Steve and Maggie | Halloween Wheels on the Bus & Finger Family",
+    "channel": "Steve & Maggie",
+    "channelAvatar": "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=100&q=80",
+    "channelColor": "#6366F1",
+    "youtubeId": "W2QNVR9zAzg",
+    "duration": "15:00",
+    "category": "speech",
+    "categoryNameVi": "Bé tập nói",
+    "categoryEmoji": "🗣️",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Steve & Maggie: Haunted House Magic Adventure with Steve and Maggie | Halloween Wheels on the Bus & Finger Family",
+    "parentTip": "Tương tác và lặp lại các câu thoại hài hước của thầy Steve và chú chim Maggie để tạo phản xạ giao tiếp.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "steve-maggie-something-big-is-coming-huge-new",
+    "title": "🎉 Something BIG is coming... HUGE NEWS! Steve and Maggie are coming to Netflix UK! 🇬🇧✨",
+    "channel": "Steve & Maggie",
+    "channelAvatar": "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=100&q=80",
+    "channelColor": "#6366F1",
+    "youtubeId": "VRQ4JkJG_OA",
+    "duration": "15:00",
+    "category": "speech",
+    "categoryNameVi": "Bé tập nói",
+    "categoryEmoji": "🗣️",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Steve & Maggie: 🎉 Something BIG is coming... HUGE NEWS! Steve and Maggie are coming to Netflix UK! 🇬🇧✨",
+    "parentTip": "Tương tác và lặp lại các câu thoại hài hước của thầy Steve và chú chim Maggie để tạo phản xạ giao tiếp.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "oxford-phonics-oxford-phonics-world-student-boo-468",
+    "title": "Oxford Phonics World student book level 5 - Letter Combinations - disc 2 - review 3 - song",
+    "channel": "Oxford Phonics",
+    "channelAvatar": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=100&q=80",
+    "channelColor": "#06B6D4",
+    "youtubeId": "_JR5ngWKpxM",
+    "duration": "15:00",
+    "category": "phonics",
+    "categoryNameVi": "Chữ cái ABC",
+    "categoryEmoji": "🔤",
+    "recommendedAge": "4-6 tuổi",
+    "description": "Video học tập bổ ích từ kênh Oxford Phonics: Oxford Phonics World student book level 5 - Letter Combinations - disc 2 - review 3 - song",
+    "parentTip": "Luyện phát âm chuẩn âm đơn và âm ghép theo từng bài học ngữ âm Oxford chuẩn quốc tế.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "oxford-phonics-oxford-phonics-world-student-boo-925",
+    "title": "Oxford Phonics World student book level 5 - Letter Combinations - disc 2 - Unit 6 - story",
+    "channel": "Oxford Phonics",
+    "channelAvatar": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=100&q=80",
+    "channelColor": "#06B6D4",
+    "youtubeId": "ftpXx3HoVzU",
+    "duration": "15:00",
+    "category": "phonics",
+    "categoryNameVi": "Chữ cái ABC",
+    "categoryEmoji": "🔤",
+    "recommendedAge": "4-6 tuổi",
+    "description": "Video học tập bổ ích từ kênh Oxford Phonics: Oxford Phonics World student book level 5 - Letter Combinations - disc 2 - Unit 6 - story",
+    "parentTip": "Luyện phát âm chuẩn âm đơn và âm ghép theo từng bài học ngữ âm Oxford chuẩn quốc tế.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "wild-safari-27-minutes-of-cute-penguin-momen",
+    "title": "27 Minutes Of Cute Penguin Moments 🐧 | BBC Earth Kids",
+    "channel": "Wild Safari",
+    "channelAvatar": "https://images.unsplash.com/photo-1534188753412-3e26d0d618d6?w=100&q=80",
+    "channelColor": "#D97706",
+    "youtubeId": "eklKUHyI9gI",
+    "duration": "15:00",
+    "category": "safari",
+    "categoryNameVi": "Động vật 4K",
+    "categoryEmoji": "🦁",
+    "recommendedAge": "Mọi lứa tuổi",
+    "description": "Video học tập bổ ích từ kênh Wild Safari: 27 Minutes Of Cute Penguin Moments 🐧 | BBC Earth Kids",
+    "parentTip": "Cùng bé nhận diện tiếng kêu và tập tính của muôn loài động vật hoang dã ngoài đời thực.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "wild-safari-one-of-natures-rarest-sights-gen",
+    "title": "One of nature’s rarest sights 🤍 🐧#GentooPenguin #WhitePenguin #RareMutation",
+    "channel": "Wild Safari",
+    "channelAvatar": "https://images.unsplash.com/photo-1534188753412-3e26d0d618d6?w=100&q=80",
+    "channelColor": "#D97706",
+    "youtubeId": "rplWBIQw8WA",
+    "duration": "15:00",
+    "category": "safari",
+    "categoryNameVi": "Động vật 4K",
+    "categoryEmoji": "🦁",
+    "recommendedAge": "Mọi lứa tuổi",
+    "description": "Video học tập bổ ích từ kênh Wild Safari: One of nature’s rarest sights 🤍 🐧#GentooPenguin #WhitePenguin #RareMutation",
+    "parentTip": "Cùng bé nhận diện tiếng kêu và tập tính của muôn loài động vật hoang dã ngoài đời thực.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "art-for-kids-hub-having-fun-using-sora-to-bring-m",
+    "title": "Having fun using Sora to bring my drawings to life! Have you tried it yet? #arthubplus",
+    "channel": "Art for Kids Hub",
+    "channelAvatar": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=100&q=80",
+    "channelColor": "#E11D48",
+    "youtubeId": "xssXa8j2R7Q",
+    "duration": "15:00",
+    "category": "art",
+    "categoryNameVi": "Bé vẽ sáng tạo",
+    "categoryEmoji": "🎨",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Art for Kids Hub: Having fun using Sora to bring my drawings to life! Have you tried it yet? #arthubplus",
+    "parentTip": "Chuẩn bị sẵn giấy và bút màu cho bé vẽ từng nét cùng bố con Rob, rèn luyện sự khéo léo của đôi tay.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "art-for-kids-hub-have-you-used-sora-to-bring-your",
+    "title": "Have you used Sora to bring your drawings to life yet? #arthubplus",
+    "channel": "Art for Kids Hub",
+    "channelAvatar": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=100&q=80",
+    "channelColor": "#E11D48",
+    "youtubeId": "ZoSXO9qcWkA",
+    "duration": "15:00",
+    "category": "art",
+    "categoryNameVi": "Bé vẽ sáng tạo",
+    "categoryEmoji": "🎨",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Art for Kids Hub: Have you used Sora to bring your drawings to life yet? #arthubplus",
+    "parentTip": "Chuẩn bị sẵn giấy và bút màu cho bé vẽ từng nét cùng bố con Rob, rèn luyện sự khéo léo của đôi tay.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "art-for-kids-hub-i-wish-my-drawings-would-come-to",
+    "title": "I wish my drawings would come to life!",
+    "channel": "Art for Kids Hub",
+    "channelAvatar": "https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=100&q=80",
+    "channelColor": "#E11D48",
+    "youtubeId": "NTzTHRPPDTw",
+    "duration": "15:00",
+    "category": "art",
+    "categoryNameVi": "Bé vẽ sáng tạo",
+    "categoryEmoji": "🎨",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Art for Kids Hub: I wish my drawings would come to life!",
+    "parentTip": "Chuẩn bị sẵn giấy và bút màu cho bé vẽ từng nét cùng bố con Rob, rèn luyện sự khéo léo của đôi tay.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "cosmic-kids-yoga-kids-yoga-live-fun-yoga-adventur-958",
+    "title": "Kids Yoga LIVE 🌟 | Fun Yoga Adventures & Movement for Kids",
+    "channel": "Cosmic Kids Yoga",
+    "channelAvatar": "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=100&q=80",
+    "channelColor": "#8B5CF6",
+    "youtubeId": "yF3eH54lnY4",
+    "duration": "15:00",
+    "category": "yoga",
+    "categoryNameVi": "Yoga & Cảm xúc",
+    "categoryEmoji": "🧘‍♀️",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Cosmic Kids Yoga: Kids Yoga LIVE 🌟 | Fun Yoga Adventures & Movement for Kids",
+    "parentTip": "Trải thảm và cùng bé tập các tư thế yoga ngộ nghĩnh, học cách hít thở sâu để giữ bình tĩnh và vui vẻ.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "cosmic-kids-yoga-kids-yoga-live-fun-yoga-adventur-587",
+    "title": "Kids Yoga LIVE 🌟 | Fun Yoga Adventures & Movement for Kids",
+    "channel": "Cosmic Kids Yoga",
+    "channelAvatar": "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=100&q=80",
+    "channelColor": "#8B5CF6",
+    "youtubeId": "Q_JMoGRF9u0",
+    "duration": "15:00",
+    "category": "yoga",
+    "categoryNameVi": "Yoga & Cảm xúc",
+    "categoryEmoji": "🧘‍♀️",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Cosmic Kids Yoga: Kids Yoga LIVE 🌟 | Fun Yoga Adventures & Movement for Kids",
+    "parentTip": "Trải thảm và cùng bé tập các tư thế yoga ngộ nghĩnh, học cách hít thở sâu để giữ bình tĩnh và vui vẻ.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "cosmic-kids-yoga-kids-yoga-live-fun-yoga-adventur-987",
+    "title": "Kids Yoga LIVE 🌟 | Fun Yoga Adventures & Movement for Kids",
+    "channel": "Cosmic Kids Yoga",
+    "channelAvatar": "https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=100&q=80",
+    "channelColor": "#8B5CF6",
+    "youtubeId": "RdDDsBcixyA",
+    "duration": "15:00",
+    "category": "yoga",
+    "categoryNameVi": "Yoga & Cảm xúc",
+    "categoryEmoji": "🧘‍♀️",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh Cosmic Kids Yoga: Kids Yoga LIVE 🌟 | Fun Yoga Adventures & Movement for Kids",
+    "parentTip": "Trải thảm và cùng bé tập các tư thế yoga ngộ nghĩnh, học cách hít thở sâu để giữ bình tĩnh và vui vẻ.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "storyline-online-how-michael-caines-book-guided-h",
+    "title": "How Michael Caine’s Book Guided Hannah Einbinder on ‘Hacks’",
+    "channel": "Storyline Online",
+    "channelAvatar": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=100&q=80",
+    "channelColor": "#0284C7",
+    "youtubeId": "iMFO1CGLTT8",
+    "duration": "15:00",
+    "category": "story",
+    "categoryNameVi": "Đọc truyện nhí",
+    "categoryEmoji": "📚",
+    "recommendedAge": "4-6 tuổi",
+    "description": "Video học tập bổ ích từ kênh Storyline Online: How Michael Caine’s Book Guided Hannah Einbinder on ‘Hacks’",
+    "parentTip": "Lắng nghe nghệ sĩ diễn đọc truyện tranh kinh điển, giúp bé mở rộng vốn từ tiếng Anh và phát triển trí tưởng tượng.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "storyline-online-skyler-gisondo-for-primetime-con",
+    "title": "Skyler Gisondo for ‘Primetime’ | Conversations at the SAG-AFTRA Foundation",
+    "channel": "Storyline Online",
+    "channelAvatar": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=100&q=80",
+    "channelColor": "#0284C7",
+    "youtubeId": "W7cfotrGI0U",
+    "duration": "15:00",
+    "category": "story",
+    "categoryNameVi": "Đọc truyện nhí",
+    "categoryEmoji": "📚",
+    "recommendedAge": "4-6 tuổi",
+    "description": "Video học tập bổ ích từ kênh Storyline Online: Skyler Gisondo for ‘Primetime’ | Conversations at the SAG-AFTRA Foundation",
+    "parentTip": "Lắng nghe nghệ sĩ diễn đọc truyện tranh kinh điển, giúp bé mở rộng vốn từ tiếng Anh và phát triển trí tưởng tượng.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "storyline-online-hannah-einbinder-for-hacks-conve",
+    "title": "Hannah Einbinder for ‘Hacks’ | Conversations at the SAG-AFTRA Foundation",
+    "channel": "Storyline Online",
+    "channelAvatar": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=100&q=80",
+    "channelColor": "#0284C7",
+    "youtubeId": "lyPVNDi_H1E",
+    "duration": "15:00",
+    "category": "story",
+    "categoryNameVi": "Đọc truyện nhí",
+    "categoryEmoji": "📚",
+    "recommendedAge": "4-6 tuổi",
+    "description": "Video học tập bổ ích từ kênh Storyline Online: Hannah Einbinder for ‘Hacks’ | Conversations at the SAG-AFTRA Foundation",
+    "parentTip": "Lắng nghe nghệ sĩ diễn đọc truyện tranh kinh điển, giúp bé mở rộng vốn từ tiếng Anh và phát triển trí tưởng tượng.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "pbs-kids-guess-the-osgu-lian-who-could-it",
+    "title": "Guess the OSGU-lian! Who Could It Be? 🧙✨ | Odd Squad Gaming Unit | PBS KIDS Games",
+    "channel": "PBS KIDS",
+    "channelAvatar": "https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?w=100&q=80",
+    "channelColor": "#16A34A",
+    "youtubeId": "OxzhkwoDpfE",
+    "duration": "15:00",
+    "category": "lifeskills",
+    "categoryNameVi": "Kỹ năng & Cư xử",
+    "categoryEmoji": "🤝",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh PBS KIDS: Guess the OSGU-lian! Who Could It Be? 🧙✨ | Odd Squad Gaming Unit | PBS KIDS Games",
+    "parentTip": "Trò chuyện cùng bé về bài học chia sẻ, lòng biết ơn và cách ứng xử tử tế với bạn bè xung quanh.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "pbs-kids-flex-specs-activate-can-you-solv",
+    "title": "Flex Specs, Activate! ❄️ Can You Solve this I Spy? | Weather Hunters | PBS KIDS Games",
+    "channel": "PBS KIDS",
+    "channelAvatar": "https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?w=100&q=80",
+    "channelColor": "#16A34A",
+    "youtubeId": "SwtEKrIv7p0",
+    "duration": "15:00",
+    "category": "lifeskills",
+    "categoryNameVi": "Kỹ năng & Cư xử",
+    "categoryEmoji": "🤝",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh PBS KIDS: Flex Specs, Activate! ❄️ Can You Solve this I Spy? | Weather Hunters | PBS KIDS Games",
+    "parentTip": "Trò chuyện cùng bé về bài học chia sẻ, lòng biết ơn và cách ứng xử tử tế với bạn bè xung quanh.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "pbs-kids-can-you-find-martin-wild-kratts-",
+    "title": "Can You Find Martin? ❄️ | Wild Kratts | PBS KIDS Games",
+    "channel": "PBS KIDS",
+    "channelAvatar": "https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?w=100&q=80",
+    "channelColor": "#16A34A",
+    "youtubeId": "h3W6lj8gmNg",
+    "duration": "15:00",
+    "category": "lifeskills",
+    "categoryNameVi": "Kỹ năng & Cư xử",
+    "categoryEmoji": "🤝",
+    "recommendedAge": "3-5 tuổi",
+    "description": "Video học tập bổ ích từ kênh PBS KIDS: Can You Find Martin? ❄️ | Wild Kratts | PBS KIDS Games",
+    "parentTip": "Trò chuyện cùng bé về bài học chia sẻ, lòng biết ơn và cách ứng xử tử tế với bạn bè xung quanh.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "sesame-street-the-snackdown-with-john-cena-and",
+    "title": "The SnackDown with John Cena and Cookie Monster #sesameworkshop",
+    "channel": "Sesame Street",
+    "channelAvatar": "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=100&q=80",
+    "channelColor": "#EAB308",
+    "youtubeId": "BQWBJGEIap0",
+    "duration": "15:00",
+    "category": "habits",
+    "categoryNameVi": "Thói quen tốt",
+    "categoryEmoji": "🌟",
+    "recommendedAge": "0-3 tuổi",
+    "description": "Video học tập bổ ích từ kênh Sesame Street: The SnackDown with John Cena and Cookie Monster #sesameworkshop",
+    "parentTip": "Hát theo Elmo và các bạn để bé rèn luyện các thói quen tốt như đánh răng, rửa tay và đi ngủ đúng giờ.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "sesame-street-elmos-halloween-costume-sesamest",
+    "title": "Elmo's Halloween Costume #sesamestreet",
+    "channel": "Sesame Street",
+    "channelAvatar": "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=100&q=80",
+    "channelColor": "#EAB308",
+    "youtubeId": "KIxMEFSjpFk",
+    "duration": "15:00",
+    "category": "habits",
+    "categoryNameVi": "Thói quen tốt",
+    "categoryEmoji": "🌟",
+    "recommendedAge": "0-3 tuổi",
+    "description": "Video học tập bổ ích từ kênh Sesame Street: Elmo's Halloween Costume #sesamestreet",
+    "parentTip": "Hát theo Elmo và các bạn để bé rèn luyện các thói quen tốt như đánh răng, rửa tay và đi ngủ đúng giờ.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "sesame-street-youre-doing-amazing-emergencies",
+    "title": "You’re Doing Amazing | Emergencies",
+    "channel": "Sesame Street",
+    "channelAvatar": "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=100&q=80",
+    "channelColor": "#EAB308",
+    "youtubeId": "d3SzhRrPGwk",
+    "duration": "15:00",
+    "category": "habits",
+    "categoryNameVi": "Thói quen tốt",
+    "categoryEmoji": "🌟",
+    "recommendedAge": "0-3 tuổi",
+    "description": "Video học tập bổ ích từ kênh Sesame Street: You’re Doing Amazing | Emergencies",
+    "parentTip": "Hát theo Elmo và các bạn để bé rèn luyện các thói quen tốt như đánh răng, rửa tay và đi ngủ đúng giờ.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "nat-geo-kids-coach-crab-trains-this-sea-turtl",
+    "title": "Coach Crab trains this Sea Turtle for the big race to the ocean! | Animal LOL | Nat Geo Kids",
+    "channel": "Nat Geo Kids",
+    "channelAvatar": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=100&q=80",
+    "channelColor": "#F59E0B",
+    "youtubeId": "KDVZLj_O_uM",
+    "duration": "15:00",
+    "category": "world",
+    "categoryNameVi": "Khám phá thế giới",
+    "categoryEmoji": "🌍",
+    "recommendedAge": "4-6 tuổi",
+    "description": "Video học tập bổ ích từ kênh Nat Geo Kids: Coach Crab trains this Sea Turtle for the big race to the ocean! | Animal LOL | Nat Geo Kids",
+    "parentTip": "Khám phá thế giới động vật kỳ thú và môi trường tự nhiên sinh động cùng các nhà thám hiểm nhí National Geographic.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
+    "id": "nat-geo-kids-the-most-epic-bloopers-from-weir",
+    "title": "The Most Epic Bloopers from Weird But True! | Weirdest, Bestest, Truest | Nat Geo Kids",
+    "channel": "Nat Geo Kids",
+    "channelAvatar": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=100&q=80",
+    "channelColor": "#F59E0B",
+    "youtubeId": "bVmR992NFSM",
+    "duration": "15:00",
+    "category": "world",
+    "categoryNameVi": "Khám phá thế giới",
+    "categoryEmoji": "🌍",
+    "recommendedAge": "4-6 tuổi",
+    "description": "Video học tập bổ ích từ kênh Nat Geo Kids: The Most Epic Bloopers from Weird But True! | Weirdest, Bestest, Truest | Nat Geo Kids",
+    "parentTip": "Khám phá thế giới động vật kỳ thú và môi trường tự nhiên sinh động cùng các nhà thám hiểm nhí National Geographic.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
+    "id": "nat-geo-kids-these-creepy-crawlers-glow-in-th",
+    "title": "These creepy crawlers glow in the dark! | Moment of WOW! | Nat Geo Kids",
+    "channel": "Nat Geo Kids",
+    "channelAvatar": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=100&q=80",
+    "channelColor": "#F59E0B",
+    "youtubeId": "1ZlRZaK0aB8",
+    "duration": "15:00",
+    "category": "world",
+    "categoryNameVi": "Khám phá thế giới",
+    "categoryEmoji": "🌍",
+    "recommendedAge": "4-6 tuổi",
+    "description": "Video học tập bổ ích từ kênh Nat Geo Kids: These creepy crawlers glow in the dark! | Moment of WOW! | Nat Geo Kids",
+    "parentTip": "Khám phá thế giới động vật kỳ thú và môi trường tự nhiên sinh động cùng các nhà thám hiểm nhí National Geographic.",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": false,
+    "isNew": true
+  },
+  {
     "id": "danny-go-20-min-energy-burn-upbeat-exerci",
     "title": "20-min Energy BURN! 🔥🔥 Upbeat Exercise Compilation | Danny Go! Dance Songs for Kids",
     "channel": "Danny Go!",
@@ -31,7 +1323,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "numberblocks-number-quests-for-the-christmas-",
@@ -65,7 +1357,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "numberblocks-happy-hanukkah-from-the-numberbl",
@@ -99,7 +1391,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "numberblocks-how-to-count-to-50-for-kids-lear",
@@ -133,7 +1425,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "alphablocks-christmas-spelling-songs-to-help",
@@ -167,7 +1459,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "alphablocks-a-happy-hanukkah-from-the-alphab",
@@ -201,7 +1493,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "alphablocks-lets-make-christmas-gifts-learn-",
@@ -235,7 +1527,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "ms-rachel-best-baby-songs-with-ms-rachel--",
@@ -269,7 +1561,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "caities-classroom-christmas-in-caities-classroom-1",
@@ -303,7 +1595,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "caities-classroom-caitie-tobee-at-the-santa-clause",
@@ -337,7 +1629,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "caities-classroom-lets-visit-a-winter-village-chri",
@@ -371,7 +1663,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "super-simple-top-20-kids-christmas-songs-happ",
@@ -405,7 +1697,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "super-simple-we-are-elves-noodleandpals-make-",
@@ -439,7 +1731,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "super-simple-scrubbity-rubbity-doo-wash-your-",
@@ -473,7 +1765,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "geckos-garage-christmas-party-geckos-garage-ca",
@@ -507,7 +1799,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "geckos-garage-wheels-on-the-school-bus-geckos-",
@@ -541,7 +1833,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "geckos-garage-bobby-the-bus-is-stuck-in-the-sn",
@@ -575,7 +1867,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "steve-maggie-toy-town-troubles-more-with-stev",
@@ -609,7 +1901,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "steve-maggie-hide-and-seek-at-the-playground-",
@@ -643,7 +1935,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "steve-maggie-magic-pirate-ship-adventure-with",
@@ -677,7 +1969,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "oxford-phonics-oxford-phonics-world-student-boo-955",
@@ -711,7 +2003,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "oxford-phonics-oxford-phonics-world-student-boo-726",
@@ -745,7 +2037,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "oxford-phonics-oxford-phonics-world-student-boo-892",
@@ -779,7 +2071,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "wild-safari-walrus-learn-with-steve-backshal",
@@ -813,7 +2105,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "wild-safari-learn-about-wolves-learn-about-n",
@@ -847,7 +2139,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "wild-safari-some-of-mexicos-most-fascinating",
@@ -881,7 +2173,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "art-for-kids-hub-how-to-draw-a-funny-hot-dog-mumm",
@@ -915,7 +2207,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "art-for-kids-hub-how-to-draw-a-funny-zombie-centi",
@@ -949,7 +2241,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "art-for-kids-hub-how-to-draw-a-scarecrow-with-a-p",
@@ -983,7 +2275,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "cosmic-kids-yoga-kids-yoga-live-fun-yoga-adventur-686",
@@ -1017,7 +2309,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "cosmic-kids-yoga-kids-yoga-live-fun-yoga-adventur-688",
@@ -1051,7 +2343,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "cosmic-kids-yoga-kids-yoga-live-fun-yoga-adventur-274",
@@ -1085,7 +2377,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "storyline-online-carmen-cuba-colleen-camp-saturn-",
@@ -1119,7 +2411,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "storyline-online-dolly-alderton-emma-corrin-jack-",
@@ -1153,7 +2445,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "storyline-online-jessica-lange-for-long-days-jour",
@@ -1187,7 +2479,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "pbs-kids-aim-to-aim-odd-squad-gaming-unit",
@@ -1221,7 +2513,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "pbs-kids-the-coziest-pbs-kids-games-2-hou",
@@ -1255,7 +2547,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "pbs-kids-odd-squad-elevator-antics-again-",
@@ -1289,7 +2581,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "sesame-street-invest-in-childhood-sesame-works",
@@ -1323,7 +2615,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "sesame-street-we-cant-do-it-alone-featuring-br",
@@ -1357,7 +2649,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "nat-geo-kids-funniest-pets-and-wildlife-afv-a",
@@ -1391,7 +2683,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "nat-geo-kids-wildest-animals-of-americas-nati",
@@ -1425,7 +2717,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "nat-geo-kids-super-animals-full-episode-compi",
@@ -1459,7 +2751,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "art-for-kids-hub-how-to-draw-a-fall-mushroom",
