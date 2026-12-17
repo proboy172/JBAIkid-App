@@ -1,5 +1,39 @@
 [
   {
+    "id": "ms-rachel-toddler-learning-video-with-ms-r",
+    "title": "Toddler Learning Video with Ms Rachel - Educational Videos for Toddlers - Farm Animals & Colors",
+    "channel": "Ms Rachel",
+    "channelAvatar": "https://images.unsplash.com/photo-1577896851231-70ef18881754?w=100&q=80",
+    "channelColor": "#EC4899",
+    "youtubeId": "OUkVaHNzNwY",
+    "duration": "15:00",
+    "category": "speech",
+    "categoryNameVi": "Bé tập nói",
+    "categoryEmoji": "🗣️",
+    "recommendedAge": "0-3 tuổi",
+    "description": "Video học tập bổ ích từ kênh Ms Rachel: Toddler Learning Video with Ms Rachel - Educational Videos for Toddlers - Farm Animals & Colors",
+    "parentTip": "Ngồi ngang tầm mắt bé, lặp lại các từ Ms Rachel nhấn mạnh và kết hợp cử chỉ bàn tay (Baby Signs).",
+    "keyVocab": [
+      {
+        "en": "Learn",
+        "vi": "Học tập",
+        "emoji": "📚"
+      },
+      {
+        "en": "Listen",
+        "vi": "Lắng nghe",
+        "emoji": "👂"
+      },
+      {
+        "en": "Happy",
+        "vi": "Vui vẻ",
+        "emoji": "😊"
+      }
+    ],
+    "isFeatured": true,
+    "isNew": true
+  },
+  {
     "id": "numberblocks-tens-top-ten-numberblocks-course",
     "title": "Ten's Top Ten! | Numberblocks COURSE - Level 2, Orange (S5 E3)",
     "channel": "Numberblocks",
@@ -31,7 +65,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "numberblocks-the-numberblocks-mini-movie-mara",
@@ -65,7 +99,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "numberblocks-now-you-see-us-numberblocks-cour",
@@ -99,7 +133,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "alphablocks-frosty-day-reading-for-kids-lear",
@@ -133,7 +167,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "alphablocks-how-to-spell-christmas-themed-wo",
@@ -167,7 +201,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "alphablocks-alphablock-f-and-the-frosty-snow",
@@ -201,7 +235,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "caities-classroom-breakdancing-santa-was-the-highl",
@@ -235,7 +269,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "caities-classroom-its-dale-with-the-mail-supersimp",
@@ -269,7 +303,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "caities-classroom-its-time-to-party-christmasparty",
@@ -303,7 +337,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "scishow-kids-thank-you-teachers-scishow-kids",
@@ -337,7 +371,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "geckos-garage-can-gecko-and-grandma-save-chris",
@@ -371,7 +405,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "geckos-garage-star-on-the-christmas-tree",
@@ -405,7 +439,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "geckos-garage-tilly-the-snowball-geckos-garage",
@@ -439,7 +473,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "steve-maggie-giant-halloween-pumpkin-with-ste",
@@ -473,7 +507,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "steve-maggie-haunted-house-magic-adventure-wi",
@@ -507,7 +541,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "steve-maggie-something-big-is-coming-huge-new",
@@ -541,7 +575,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "oxford-phonics-oxford-phonics-world-student-boo-468",
@@ -575,7 +609,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "oxford-phonics-oxford-phonics-world-student-boo-925",
@@ -609,7 +643,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "wild-safari-27-minutes-of-cute-penguin-momen",
@@ -643,7 +677,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "wild-safari-one-of-natures-rarest-sights-gen",
@@ -677,7 +711,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "art-for-kids-hub-having-fun-using-sora-to-bring-m",
@@ -711,7 +745,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "art-for-kids-hub-have-you-used-sora-to-bring-your",
@@ -745,7 +779,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "art-for-kids-hub-i-wish-my-drawings-would-come-to",
@@ -779,7 +813,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "cosmic-kids-yoga-kids-yoga-live-fun-yoga-adventur-958",
@@ -813,7 +847,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "cosmic-kids-yoga-kids-yoga-live-fun-yoga-adventur-587",
@@ -847,7 +881,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "cosmic-kids-yoga-kids-yoga-live-fun-yoga-adventur-987",
@@ -881,7 +915,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "storyline-online-how-michael-caines-book-guided-h",
@@ -915,7 +949,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "storyline-online-skyler-gisondo-for-primetime-con",
@@ -949,7 +983,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "storyline-online-hannah-einbinder-for-hacks-conve",
@@ -983,7 +1017,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "pbs-kids-guess-the-osgu-lian-who-could-it",
@@ -1017,7 +1051,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "pbs-kids-flex-specs-activate-can-you-solv",
@@ -1051,7 +1085,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "pbs-kids-can-you-find-martin-wild-kratts-",
@@ -1085,7 +1119,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "sesame-street-the-snackdown-with-john-cena-and",
@@ -1119,7 +1153,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "sesame-street-elmos-halloween-costume-sesamest",
@@ -1153,7 +1187,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "sesame-street-youre-doing-amazing-emergencies",
@@ -1187,7 +1221,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "nat-geo-kids-coach-crab-trains-this-sea-turtl",
@@ -1221,7 +1255,7 @@
       }
     ],
     "isFeatured": true,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "nat-geo-kids-the-most-epic-bloopers-from-weir",
@@ -1255,7 +1289,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "nat-geo-kids-these-creepy-crawlers-glow-in-th",
@@ -1289,7 +1323,7 @@
       }
     ],
     "isFeatured": false,
-    "isNew": true
+    "isNew": false
   },
   {
     "id": "danny-go-20-min-energy-burn-upbeat-exerci",
