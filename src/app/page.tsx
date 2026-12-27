@@ -91,6 +91,18 @@ const modes = [
     delay: 0.22,
   },
   {
+    id: "baoyen",
+    href: "/review/bao-yen",
+    emoji: "🐻",
+    title: "Bảo Yến Ôn Tập",
+    titleEn: "Bảo Yến's Review",
+    subtitle: "Animals • 35 từ, chant, 2 truyện & game cô giao",
+    subtitleEn: "Animals • 35 words, chant, 2 stories & games",
+    gradientClass: "gradient-baoyen",
+    shadow: "0 8px 20px -4px rgba(139, 92, 246, 0.45), 0 4px 0 #6D28D9",
+    delay: 0.24,
+  },
+  {
     id: "parent",
     href: "/parent",
     emoji: "👨‍👩‍👧",
@@ -347,6 +359,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 w-full">
           {modes.map((mode, idx) => {
             const isReview = mode.id === "review";
+            const isWideCard = mode.id === "parent" || mode.id === "baoyen";
             const showReviewBadge = isReview && isMounted && dueCount > 0;
             const currentSubtitle = showReviewBadge
               ? (immersionMode ? "words to review today!" : "từ cần ôn hôm nay!")
@@ -367,7 +380,7 @@ export default function HomePage() {
                     playSFX("tap");
                   }
                 }}
-                className={mode.id === "parent" ? "w-full sm:col-span-2" : "w-full"}
+                className={isWideCard ? "w-full sm:col-span-2" : "w-full"}
               >
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
