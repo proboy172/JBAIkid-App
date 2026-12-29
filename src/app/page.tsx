@@ -415,7 +415,7 @@ export default function HomePage() {
                     Buổi học hôm nay
                   </div>
                   <div className="text-sm text-white/95 font-medium wrap-safe">
-                    8–10 phút • 3 từ mới • ôn từ cũ
+                    ~3–5 phút • 3 từ mới • ôn từ cũ
                   </div>
                 </div>
                 <span className="text-sm font-black bg-white/20 px-2.5 py-1 rounded-full shrink-0">

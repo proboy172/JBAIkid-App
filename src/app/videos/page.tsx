@@ -652,11 +652,11 @@ function VideosContent() {
         <BackButton label="Home" />
 
         {/* Badge video an toàn, không dùng nhãn hiệu */}
-        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-sm font-black shadow-md shadow-red-500/20 tracking-wide select-none">
-          <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center shadow-xs">
+        <div className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-red-600 text-white text-xs sm:text-sm font-black shadow-md shadow-red-500/20 tracking-wide select-none shrink-0 whitespace-nowrap">
+          <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center shadow-xs shrink-0">
             <Play size={11} className="text-red-600 fill-red-600 ml-0.5" />
           </div>
-          <span className="font-extrabold text-sm tracking-tight">Video an toàn cho bé</span>
+          <span className="font-extrabold text-xs sm:text-sm tracking-tight">Video an toàn<span className="hidden sm:inline"> cho bé</span></span>
         </div>
 
         {/* Desktop / Tablet Search Input with Voice Search */}

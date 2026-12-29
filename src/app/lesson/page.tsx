@@ -384,7 +384,7 @@ export default function LessonPage() {
         <div className="flex-1">
           <div className="flex items-center justify-between gap-2 mb-1">
             <span className="text-sm font-black uppercase tracking-wider text-slate-500">
-              Buổi học ngắn ~3–5 phút
+              Buổi học ~3–5 phút
             </span>
             <span className="text-sm font-bold text-slate-500">
               {phase === "done" ? "Hoàn thành" : `${completedSteps}/${totalSteps || 1}`}
