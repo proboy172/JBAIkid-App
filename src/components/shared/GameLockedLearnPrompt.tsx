@@ -32,13 +32,13 @@ export default function GameLockedLearnPrompt({
       </div>
 
       {/* Main Content: Fits in 1 frame in portrait & landscape */}
-      <div className="flex-1 flex flex-col landscape:flex-row items-center justify-center px-4 py-2 relative z-10 overflow-hidden w-full max-w-2xl mx-auto gap-3 sm:gap-6">
+      <div className="flex-1 flex flex-col landscape:flex-row items-center justify-center px-4 py-2 relative z-10 overflow-hidden w-full max-w-4xl mx-auto gap-3 sm:gap-6">
         
         {/* Mascot / Icon Card */}
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          className="text-center shrink-0"
+          className="text-center w-full max-w-xs landscape:max-w-[46%] min-w-0"
         >
           <div className="relative inline-block mb-1 sm:mb-2">
             <Mascot mood="wave" size={76} />
@@ -54,7 +54,7 @@ export default function GameLockedLearnPrompt({
             Học bài trước khi chơi nhé!
           </h1>
           <p className="text-xs sm:text-sm text-text-light mt-1 max-w-xs mx-auto leading-relaxed">
-            Trò chơi <span className="font-bold text-primary">{gameTitle}</span> chỉ hiện những từ vựng bé đã học xong để bé ôn tập tốt nhất.
+            Trò chơi <span className="font-bold text-primary">{gameTitle}</span> ưu tiên những từ vựng bé đã học để bé ôn tập tốt nhất.
           </p>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold mt-2">
@@ -67,7 +67,7 @@ export default function GameLockedLearnPrompt({
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.15 }}
-          className="w-full max-w-sm glass-card p-3 sm:p-5 rounded-3xl border-2 border-primary/20 shadow-xl flex flex-col items-center shrink-0"
+          className="w-full max-w-sm landscape:max-w-[46%] min-w-0 glass-card p-3 sm:p-5 rounded-3xl border-2 border-primary/20 shadow-xl flex flex-col items-center"
         >
           <div className="flex items-center gap-1 text-sm font-bold text-primary mb-1 uppercase tracking-wider">
             <Sparkles size={14} />
