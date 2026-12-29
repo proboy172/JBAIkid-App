@@ -26,6 +26,8 @@ function unlockSafariSpeech() {
 export function useSpeech() {
   const synthRef = useRef<SpeechSynthesis | null>(null);
   const currentUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  // Khi một câu mới bắt đầu (hoặc bị hủy), resolve câu trước để chuỗi phát âm không bị treo.
+  const currentSettleRef = useRef<((cancelled: boolean) => void) | null>(null);
   const [voicesLoaded, setVoicesLoaded] = useState(false);
 
   useEffect(() => {
@@ -71,59 +73,94 @@ export function useSpeech() {
     };
   }, []);
 
-  const speak = useCallback((text: string, lang: "en-US" | "vi-VN" = "en-US", customRate?: number) => {
-    if (typeof window === "undefined") return;
-    if (!synthRef.current) synthRef.current = window.speechSynthesis;
-    const synth = synthRef.current;
-    if (!synth) return;
+  /**
+   * Đọc văn bản bằng giọng nói. Trả về Promise.resolve khi đọc xong (hoặc khi bị câu mới hủy),
+   * và gọi onEnd khi đọc xong tự nhiên — giúp phát từng âm tiết liên tiếp không bị cắt ngang.
+   * Giữ nguyên chữ ký cũ để mọi nơi gọi speak(text, lang, rate) vẫn hoạt động.
+   */
+  const speak = useCallback(
+    (
+      text: string,
+      lang: "en-US" | "vi-VN" = "en-US",
+      customRate?: number,
+      onEnd?: () => void
+    ): Promise<void> => {
+      return new Promise((resolve) => {
+        if (typeof window === "undefined") {
+          onEnd?.();
+          resolve();
+          return;
+        }
+        if (!synthRef.current) synthRef.current = window.speechSynthesis;
+        const synth = synthRef.current;
+        if (!synth) {
+          onEnd?.();
+          resolve();
+          return;
+        }
 
-    // Safari Fix: Resume synth if paused or stuck
-    if (synth.paused) {
-      try {
-        synth.resume();
-      } catch (e) {}
-    }
+        // Safari Fix: Resume synth if paused or stuck
+        if (synth.paused) {
+          try {
+            synth.resume();
+          } catch (e) {}
+        }
 
-    // Force voice refresh if none loaded
-    let voices = synth.getVoices();
-    if (!voices || voices.length === 0) {
-      try {
-        voices = synth.getVoices();
-      } catch (e) {}
-    }
+        // Force voice refresh if none loaded
+        let voices = synth.getVoices();
+        if (!voices || voices.length === 0) {
+          try {
+            voices = synth.getVoices();
+          } catch (e) {}
+        }
 
-    // Cancel current speech safely
-    try {
-      synth.cancel();
-    } catch (e) {}
+        // Giải phóng câu trước trước khi hủy để các lệnh await không bị treo
+        const settlePrevious = currentSettleRef.current;
+        currentSettleRef.current = null;
+        if (settlePrevious) settlePrevious(true);
 
-    // Cleanup previous utterance reference
-    if (currentUtteranceRef.current) {
-      activeUtterances.delete(currentUtteranceRef.current);
-      currentUtteranceRef.current = null;
-    }
+        // Cancel current speech safely
+        try {
+          synth.cancel();
+        } catch (e) {}
 
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = lang;
-    utterance.rate = customRate !== undefined ? customRate : (lang === "en-US" ? 0.82 : 0.72);
-    utterance.pitch = 1.05;
+        // Cleanup previous utterance reference
+        if (currentUtteranceRef.current) {
+          activeUtterances.delete(currentUtteranceRef.current);
+          currentUtteranceRef.current = null;
+        }
 
-    // Safari WebKit Fix: Keep strong reference in Set to prevent Garbage Collection mid-speech
-    activeUtterances.add(utterance);
-    currentUtteranceRef.current = utterance;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = lang;
+        utterance.rate = customRate !== undefined ? customRate : (lang === "en-US" ? 0.82 : 0.72);
+        utterance.pitch = 1.05;
 
-    const cleanup = () => {
-      activeUtterances.delete(utterance);
-      if (currentUtteranceRef.current === utterance) {
-        currentUtteranceRef.current = null;
-      }
-    };
+        // Safari WebKit Fix: Keep strong reference in Set to prevent Garbage Collection mid-speech
+        activeUtterances.add(utterance);
+        currentUtteranceRef.current = utterance;
 
-    utterance.onend = cleanup;
-    utterance.onerror = (e) => {
-      console.warn("SpeechSynthesis error:", e);
-      cleanup();
-    };
+        let settled = false;
+        let safetyTimer: ReturnType<typeof setTimeout> | null = null;
+        const cleanup = (cancelled: boolean) => {
+          if (settled) return;
+          settled = true;
+          if (safetyTimer) clearTimeout(safetyTimer);
+          activeUtterances.delete(utterance);
+          if (currentUtteranceRef.current === utterance) {
+            currentUtteranceRef.current = null;
+            currentSettleRef.current = null;
+          }
+          if (!cancelled) onEnd?.();
+          resolve();
+        };
+
+        currentSettleRef.current = cleanup;
+
+        utterance.onend = () => cleanup(false);
+        utterance.onerror = (e) => {
+          console.warn("SpeechSynthesis error:", e);
+          cleanup(false);
+        };
 
     // Voice selection with Safari (Apple Siri / Linh / Mai / Samantha / Alex) priority
     let match: SpeechSynthesisVoice | undefined;
@@ -179,12 +216,18 @@ export function useSpeech() {
       utterance.voice = match;
     }
 
-    try {
-      synth.speak(utterance);
-    } catch (e) {
-      cleanup();
-    }
-  }, []);
+        try {
+          synth.speak(utterance);
+          // Phòng trường hợp trình duyệt không bắn onend (lỗi phổ biến của SpeechSynthesis)
+          const estimatedMs = Math.min(12000, Math.max(1200, (text.length * 260) / utterance.rate));
+          safetyTimer = setTimeout(() => cleanup(false), estimatedMs);
+        } catch (e) {
+          cleanup(false);
+        }
+      });
+    },
+    []
+  );
 
   return { speak, voicesLoaded };
 }

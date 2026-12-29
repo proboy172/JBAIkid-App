@@ -215,7 +215,7 @@ export function CalmColorHuntGame({
             <p className="text-sm sm:text-base font-extrabold" style={{ fontFamily: "var(--font-heading)" }}>
               Tìm tất cả hình {round.targetVi.toLowerCase()}
             </p>
-            <p className="text-[11px] font-bold text-text-light">
+            <p className="text-sm font-bold text-text-light">
               Đã tìm {found.length}/{round.targetCount} hình
             </p>
           </div>

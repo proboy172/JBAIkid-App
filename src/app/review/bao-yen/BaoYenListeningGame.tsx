@@ -31,7 +31,7 @@ export default function BaoYenListeningGame({
 }: BaoYenListeningGameProps) {
   const { speak } = useSpeech();
   const { pieces, fire } = useConfetti();
-  const addStars = useAppStore((state) => state.addStars);
+  const awardDailyStars = useAppStore((state) => state.awardDailyStars);
 
   const [phase, setPhase] = useState<GamePhase>("idle");
   const [questions, setQuestions] = useState<BaoYenListeningQuestion[]>([]);
@@ -83,7 +83,7 @@ export default function BaoYenListeningGame({
     if (optionId === currentQuestion.target.id) {
       lockedRef.current = true;
       playSFX("correct");
-      addStars(1);
+      awardDailyStars(`baoyen:listen:${currentQuestion.target.id}`, 1);
       setScore((previous) => previous + 1);
       setCorrectId(optionId);
       onPracticeWord(optionId);
@@ -147,11 +147,11 @@ export default function BaoYenListeningGame({
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-violet-700 bg-violet-100 px-2 py-0.5 rounded-full">
+              <span className="text-sm sm:text-sm font-extrabold uppercase tracking-wide text-violet-700 bg-violet-100 px-2 py-0.5 rounded-full">
                 🎮 Chơi nhanh trên JBAIkid
               </span>
               {bestScore > 0 && (
-                <span className="text-[10px] sm:text-[11px] font-extrabold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">
+                <span className="text-sm sm:text-sm font-extrabold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">
                   🏆 Lần tốt nhất: {bestScore}/{BAO_YEN_LISTENING_ROUNDS}
                 </span>
               )}
@@ -180,7 +180,7 @@ export default function BaoYenListeningGame({
                 <Play size={16} fill="currentColor" aria-hidden /> Bắt đầu chơi
               </motion.button>
               {plays > 0 && (
-                <span className="text-[11px] sm:text-xs text-slate-500 font-bold">
+                <span className="text-sm sm:text-xs text-slate-500 font-bold">
                   Bé đã chơi {plays} lần
                 </span>
               )}
@@ -342,7 +342,7 @@ export default function BaoYenListeningGame({
                 <motion.span
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-emerald-500 text-white text-[11px] sm:text-xs font-extrabold px-2.5 py-1 rounded-full shadow whitespace-nowrap"
+                  className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-emerald-500 text-white text-sm sm:text-xs font-extrabold px-2.5 py-1 rounded-full shadow whitespace-nowrap"
                 >
                   ✓ {currentQuestion.target.en}
                 </motion.span>

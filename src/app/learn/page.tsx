@@ -12,13 +12,14 @@ import { playSFX } from "@/utils/soundEffects";
 import { MapPin, Grid, Lock, Star } from "lucide-react";
 
 export default function LearnPage() {
-  const { learnedWords, totalStars } = useAppStore();
+  const { learnedWords, totalStars, lifetimeStars } = useAppStore();
+  const unlockStars = lifetimeStars ?? totalStars;
   const [viewMode, setViewMode] = useState<"map" | "grid">("map");
 
   // Determine which topic is currently active (first unlocked topic not yet completed)
   let activeTopicId: string | null = null;
   for (const level of curriculum) {
-    if (totalStars >= level.requiredStars) {
+    if (unlockStars >= level.requiredStars) {
       for (const topic of level.topics) {
         const learned = (learnedWords[topic.id] || []).length;
         if (learned < topic.items.length) {
@@ -34,7 +35,7 @@ export default function LearnPage() {
     <div className="min-h-dvh flex flex-col">
       {/* Top Bar */}
       <div className="pt-10 pb-3 px-5 relative z-10 flex items-center justify-between">
-        <BackButton label="Home" />
+        <BackButton label="Trang chủ" />
 
         <div className="flex items-center gap-2">
           {/* Mode Switcher */}
@@ -44,13 +45,13 @@ export default function LearnPage() {
                 playSFX("tap");
                 setViewMode("map");
               }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+              className={`px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition-all ${
                 viewMode === "map"
                   ? "bg-primary text-white shadow-md"
                   : "text-text-light hover:text-text hover:bg-white/40"
               }`}
             >
-              <MapPin size={13} />
+              <MapPin size={16} />
               <span>Bản đồ</span>
             </button>
             <button
@@ -58,13 +59,13 @@ export default function LearnPage() {
                 playSFX("tap");
                 setViewMode("grid");
               }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+              className={`px-3 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5 transition-all ${
                 viewMode === "grid"
                   ? "bg-primary text-white shadow-md"
                   : "text-text-light hover:text-text hover:bg-white/40"
               }`}
             >
-              <Grid size={13} />
+              <Grid size={16} />
               <span>Lưới</span>
             </button>
           </div>
@@ -91,14 +92,14 @@ export default function LearnPage() {
         >
           {viewMode === "map" ? "🗺️ Bản Đồ Thám Hiểm" : "📚 Lộ Trình Học"}
         </h1>
-        <p className="text-xs sm:text-sm text-text-light mt-0.5">
+        <p className="text-sm sm:text-sm text-text-light mt-0.5">
           {viewMode === "map"
-            ? "Chinh phục từng trạm dừng để mở khoá thế giới mới!"
+            ? "Học từng chủ đề để tích sao mở thế giới mới!"
             : "Học từ vựng theo từng cấp độ nhé!"}
         </p>
       </motion.div>
 
-      {/* Guided 10-minute lesson */}
+      {/* Guided short lesson */}
       <div className="px-4 sm:px-5 relative z-10 mb-3">
         <Link
           href="/lesson"
@@ -110,13 +111,13 @@ export default function LearnPage() {
           </span>
           <span className="flex-1 min-w-0 text-left">
             <span className="block text-sm font-black leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
-              Buổi học 10 phút
+              Buổi học ngắn ~3–5 phút
             </span>
-            <span className="block text-[11px] text-white/90">
+            <span className="block text-sm text-white/90">
               3 từ mới • ôn từ cũ, không áp lực thời gian
             </span>
           </span>
-          <span className="text-xs font-black bg-white/20 px-2.5 py-1.5 rounded-full shrink-0">
+          <span className="text-sm font-black bg-white/20 px-2.5 py-1.5 rounded-full shrink-0">
             Bắt đầu ›
           </span>
         </Link>
@@ -128,7 +129,7 @@ export default function LearnPage() {
           /* ================= ADVENTURE MAP VIEW ================= */
           <div className="max-w-md mx-auto flex flex-col items-center gap-6 sm:gap-8 w-full py-2">
             {curriculum.map((level, levelIdx) => {
-              const isUnlocked = totalStars >= level.requiredStars;
+              const isUnlocked = unlockStars >= level.requiredStars;
               const biomeEmojis = ["🏝️", "🌲", "🏰"];
               const biomeColors = ["from-sky-400 to-indigo-500", "from-emerald-400 to-teal-600", "from-purple-400 to-pink-500"];
 
@@ -140,19 +141,19 @@ export default function LearnPage() {
                       className={`w-full bg-gradient-to-r ${biomeColors[levelIdx % biomeColors.length]} text-white p-3 sm:p-4 rounded-2xl sm:rounded-3xl shadow-lg flex items-center justify-between relative overflow-hidden`}
                     >
                       <div className="relative z-10">
-                        <span className="text-[10px] sm:text-xs uppercase tracking-widest font-extrabold opacity-80">
+                        <span className="text-sm sm:text-sm uppercase tracking-widest font-extrabold opacity-80">
                           Thế giới {levelIdx + 1}
                         </span>
                         <h2 className="text-base sm:text-lg font-bold" style={{ fontFamily: "var(--font-heading)" }}>
                           {level.name}
                         </h2>
-                        <p className="text-[10px] sm:text-[11px] opacity-90 mt-0.5">{level.description}</p>
+                        <p className="text-sm sm:text-sm opacity-90 mt-0.5">{level.description}</p>
                       </div>
                       <span className="text-3xl sm:text-4xl relative z-10">{biomeEmojis[levelIdx % biomeEmojis.length]}</span>
                       {!isUnlocked && (
                         <div className="absolute inset-0 bg-slate-900/80 backdrop-blur-[2px] z-20 flex items-center justify-center gap-2">
                           <Lock size={16} className="text-amber-300" />
-                          <span className="text-xs font-bold text-amber-200">
+                          <span className="text-sm font-bold text-amber-200">
                             Cần {level.requiredStars} ⭐ để mở
                           </span>
                         </div>
@@ -211,7 +212,7 @@ export default function LearnPage() {
 
                               {/* Station Label */}
                               <span
-                                className="text-[10px] sm:text-[11px] font-black truncate max-w-[72px] text-center"
+                                className="text-sm sm:text-sm font-black truncate max-w-[72px] text-center"
                                 style={{ fontFamily: "var(--font-heading)" }}
                               >
                                 {topic.nameVi}
@@ -221,12 +222,12 @@ export default function LearnPage() {
                               {isUnlocked && (
                                 <div className="absolute -bottom-2 bg-white/90 px-1.5 py-0.5 rounded-full border border-gray-200 shadow-sm flex items-center gap-1">
                                   {isComplete ? (
-                                    <span className="text-[9px] font-bold text-amber-600 flex items-center gap-0.5">
+                                    <span className="text-sm font-bold text-amber-600 flex items-center gap-0.5">
                                       <Star size={9} fill="#D97706" /> 100%
                                     </span>
                                   ) : (
                                     <span
-                                      className="text-[9px] font-bold"
+                                      className="text-sm font-bold"
                                       style={{ color: topic.color }}
                                     >
                                       {learned}/{total}
@@ -246,7 +247,7 @@ export default function LearnPage() {
                                   xOffset > 0 ? "-left-28 sm:-left-32" : "-right-28 sm:-right-32"
                                 } flex items-center gap-2`}
                               >
-                                <div className="bg-white/95 px-3 py-1.5 rounded-2xl border border-primary/30 shadow-lg text-[11px] font-bold text-primary whitespace-nowrap">
+                                <div className="bg-white/95 px-3 py-1.5 rounded-2xl border border-primary/30 shadow-lg text-sm font-bold text-primary whitespace-nowrap">
                                   Học bài này nè! ✨
                                 </div>
                                 <Mascot mood="wave" size={50} />
@@ -265,7 +266,7 @@ export default function LearnPage() {
           /* ================= GRID VIEW ================= */
           <div className="max-w-4xl mx-auto flex flex-col gap-8 w-full">
             {curriculum.map((level, i) => {
-              const isUnlocked = totalStars >= level.requiredStars;
+              const isUnlocked = unlockStars >= level.requiredStars;
 
               return (
                 <div key={level.id} className="relative">
@@ -283,7 +284,7 @@ export default function LearnPage() {
                         <span className="text-sm ml-auto opacity-70">🔒 Cần {level.requiredStars} ⭐</span>
                       )}
                     </h2>
-                    <p className="text-xs text-text-light mt-1">{level.description}</p>
+                    <p className="text-sm text-text-light mt-1">{level.description}</p>
                   </div>
 
                   {/* Level Topics */}
@@ -292,8 +293,8 @@ export default function LearnPage() {
                       <div className="absolute inset-0 z-20 rounded-3xl bg-white/40 backdrop-blur-[2px] flex items-center justify-center">
                         <div className="glass-card p-3 text-center shadow-lg">
                           <span className="text-3xl block mb-1">🔒</span>
-                          <p className="text-xs font-bold text-text-light">
-                            Cần thêm {level.requiredStars - totalStars} sao để mở
+                          <p className="text-sm font-bold text-text-light">
+                            Cần thêm {Math.max(0, level.requiredStars - unlockStars)} sao để mở
                           </p>
                         </div>
                       </div>
@@ -328,11 +329,11 @@ export default function LearnPage() {
                               <h3 className="font-bold text-sm" style={{ fontFamily: "var(--font-heading)" }}>
                                 {topic.nameVi}
                               </h3>
-                              <p className="text-xs text-text-light">{topic.nameEn}</p>
+                              <p className="text-sm text-text-light">{topic.nameEn}</p>
                             </div>
 
                             <div className="w-full mt-auto pt-2">
-                              <div className="flex justify-between text-[10px] font-bold text-text-light mb-1">
+                              <div className="flex justify-between text-sm font-bold text-text-light mb-1">
                                 <span>Tiến độ</span>
                                 <span style={{ color: topic.color }}>
                                   {learned}/{total}

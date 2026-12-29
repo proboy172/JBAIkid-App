@@ -327,7 +327,8 @@
         ]
       }
     ],
-    "aiSynced": true
+    "aiSynced": true,
+    "theme": "family"
   },
   {
     "id": "con-co-be-be",
@@ -517,7 +518,8 @@
         ]
       }
     ],
-    "aiSynced": true
+    "aiSynced": true,
+    "theme": "animals"
   },
   {
     "id": "bong-bong-bang-bang",
@@ -775,7 +777,8 @@
         ]
       }
     ],
-    "aiSynced": true
+    "aiSynced": true,
+    "theme": "folk"
   },
   {
     "id": "chau-len-ba",
@@ -1165,7 +1168,8 @@
         ]
       }
     ],
-    "aiSynced": true
+    "aiSynced": true,
+    "theme": "family"
   },
   {
     "id": "rua-mat-nhu-meo",
@@ -1447,7 +1451,8 @@
         ]
       }
     ],
-    "aiSynced": true
+    "aiSynced": true,
+    "theme": "animals"
   },
   {
     "id": "chu-ech-con",
@@ -1757,7 +1762,8 @@
         ]
       }
     ],
-    "aiSynced": true
+    "aiSynced": true,
+    "theme": "animals"
   },
   {
     "id": "hai-con-than-lan",
@@ -1991,7 +1997,8 @@
         ]
       }
     ],
-    "aiSynced": true
+    "aiSynced": true,
+    "theme": "animals"
   },
   {
     "id": "mot-con-vit",
@@ -2157,7 +2164,8 @@
         ]
       }
     ],
-    "aiSynced": true
+    "aiSynced": true,
+    "theme": "animals"
   },
   {
     "id": "ba-ba-di-ban",
@@ -2439,7 +2447,8 @@
         ]
       }
     ],
-    "aiSynced": true
+    "aiSynced": true,
+    "theme": "animals"
   },
   {
     "id": "dan-ga-trong-san",
@@ -2785,7 +2794,8 @@
         ]
       }
     ],
-    "aiSynced": true
+    "aiSynced": true,
+    "theme": "animals"
   },
   {
     "id": "bac-kim-thang",
@@ -3147,7 +3157,8 @@
         ]
       }
     ],
-    "aiSynced": true
+    "aiSynced": true,
+    "theme": "folk"
   },
   {
     "id": "chi-ong-nau",
@@ -3467,7 +3478,8 @@
         ]
       }
     ],
-    "aiSynced": true
+    "aiSynced": true,
+    "theme": "animals"
   },
   {
     "id": "qua-gi",
@@ -3725,7 +3737,8 @@
         ]
       }
     ],
-    "aiSynced": true
+    "aiSynced": true,
+    "theme": "folk"
   },
   {
     "id": "trai-dat-nay",
@@ -4091,7 +4104,8 @@
         ]
       }
     ],
-    "aiSynced": true
+    "aiSynced": true,
+    "theme": "folk"
   },
   {
     "id": "me-oi-tai-sao",
@@ -4253,7 +4267,8 @@
         ]
       }
     ],
-    "aiSynced": true
+    "aiSynced": true,
+    "theme": "family"
   },
   {
     "id": "co-la",
@@ -4430,7 +4445,8 @@
         "emoji": "🌱",
         "phonetic": "/ɡriːn/"
       }
-    ]
+    ],
+    "theme": "animals"
   },
   {
     "id": "em-yeu-cay-xanh",
@@ -4603,7 +4619,8 @@
         "emoji": "🌱",
         "phonetic": "/plænt/"
       }
-    ]
+    ],
+    "theme": "nature"
   },
   {
     "id": "vao-rung-hoa",
@@ -4734,7 +4751,8 @@
         "emoji": "🚶",
         "phonetic": "/wɑːk/"
       }
-    ]
+    ],
+    "theme": "nature"
   },
   {
     "id": "bong-hoa-mung-co",
@@ -4851,7 +4869,8 @@
         "emoji": "❤️",
         "phonetic": "/lʌv/"
       }
-    ]
+    ],
+    "theme": "nature"
   },
   {
     "id": "chim-non-le-phep",
@@ -4960,7 +4979,8 @@
         "emoji": "👋",
         "phonetic": "/həˈloʊ/"
       }
-    ]
+    ],
+    "theme": "animals"
   },
   {
     "id": "vi-sao-chim-hay-hot",
@@ -5073,7 +5093,8 @@
         "emoji": "🎉",
         "phonetic": "/dʒɔɪ/"
       }
-    ]
+    ],
+    "theme": "animals"
   },
   {
     "id": "co-peep-nho-de-thuong",
@@ -5182,7 +5203,8 @@
         "emoji": "⚪",
         "phonetic": "/waɪt/"
       }
-    ]
+    ],
+    "theme": "animals"
   },
   {
     "id": "co-giao-em",
@@ -5321,7 +5343,8 @@
         "emoji": "🌸",
         "phonetic": "/ˈdʒen.t̬əl/"
       }
-    ]
+    ],
+    "theme": "school"
   },
   {
     "id": "bai-hat-ve-me",
@@ -5442,7 +5465,8 @@
         "emoji": "❤️",
         "phonetic": "/lʌv/"
       }
-    ]
+    ],
+    "theme": "family"
   },
   {
     "id": "vui-xuan-song",
@@ -5559,7 +5583,8 @@
         "emoji": "🎊",
         "phonetic": "/ˌnuː ˈjɪr/"
       }
-    ]
+    ],
+    "theme": "folk"
   },
   {
     "id": "mua-cay-du-tinh-ban",
@@ -5676,7 +5701,8 @@
         "emoji": "🤝",
         "phonetic": "/frend/"
       }
-    ]
+    ],
+    "theme": "folk"
   },
   {
     "id": "that-dang-che",
@@ -5781,7 +5807,8 @@
         "emoji": "👍",
         "phonetic": "/ɡʊd/"
       }
-    ]
+    ],
+    "theme": "folk"
   },
   {
     "id": "em-la-hoa-hong-nho",
@@ -5920,7 +5947,8 @@
         "emoji": "📖",
         "phonetic": "/lɝːn/"
       }
-    ]
+    ],
+    "theme": "folk"
   },
   {
     "id": "em-di-qua-cau-cay",
@@ -6037,7 +6065,8 @@
         "emoji": "⚠️",
         "phonetic": "/ˈker.fəl/"
       }
-    ]
+    ],
+    "theme": "folk"
   },
   {
     "id": "tam-biet-bup-be-than-yeu",
@@ -6184,7 +6213,8 @@
         "emoji": "🎒",
         "phonetic": "/ɡreɪd wʌn/"
       }
-    ]
+    ],
+    "theme": "family"
   },
   {
     "id": "gia-dinh-nho-hanh-phuc-to",
@@ -6305,7 +6335,8 @@
         "emoji": "❤️",
         "phonetic": "/ˈhæp.i/"
       }
-    ]
+    ],
+    "theme": "family"
   },
   {
     "id": "trong-com",
@@ -6464,7 +6495,8 @@
         "emoji": "👏",
         "phonetic": "/klæp/"
       }
-    ]
+    ],
+    "theme": "folk"
   },
   {
     "id": "chiec-quat-mo-ra-pho",
@@ -6599,7 +6631,8 @@
         "emoji": "📖",
         "phonetic": "/ˈstɔːr.i/"
       }
-    ]
+    ],
+    "theme": "folk"
   },
   {
     "id": "ruoc-den-thang-tam",
@@ -6772,7 +6805,8 @@
         "emoji": "💃",
         "phonetic": "/dæns/"
       }
-    ]
+    ],
+    "theme": "folk"
   },
   {
     "id": "mai-truong-men-thuong",
@@ -6893,6 +6927,7 @@
         "emoji": "💖",
         "phonetic": "/hɑːrt/"
       }
-    ]
+    ],
+    "theme": "school"
   }
 ]

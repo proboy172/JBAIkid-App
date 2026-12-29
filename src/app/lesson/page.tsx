@@ -93,9 +93,10 @@ function SpeakerButton({
 export default function LessonPage() {
   const {
     markWordLearned,
-    addStars,
+    awardDailyStars,
     reviewWord,
     recordSession,
+    lifetimeStars,
   } = useAppStore();
   const { speak } = useSpeech();
   const { pieces, fire } = useConfetti();
@@ -103,6 +104,7 @@ export default function LessonPage() {
   const [mounted, setMounted] = useState(false);
   const [plan, setPlan] = useState<LessonPlan | null>(null);
   const finishedRef = useRef(false);
+  const reviewOnlyRef = useRef(false);
   const timersRef = useRef<number[]>([]);
 
   const [phase, setPhase] = useState<Phase>("intro");
@@ -147,7 +149,7 @@ export default function LessonPage() {
       buildLessonPlan({
         learnedWords: state.learnedWords,
         dueCards: state.getDueWords(),
-        totalStars: state.totalStars,
+        lifetimeStars: state.lifetimeStars ?? state.totalStars,
         newWordCount: 3,
         reviewCount: 3,
       })
@@ -196,14 +198,16 @@ export default function LessonPage() {
   const finish = useCallback(() => {
     if (finishedRef.current) return;
     finishedRef.current = true;
-    recordSession();
-    addStars(2);
-    setEarnedStars((value) => value + 2);
+    if (!reviewOnlyRef.current) {
+      recordSession();
+      const bonus = awardDailyStars("lesson:done", 2);
+      setEarnedStars((value) => value + bonus);
+    }
     setPhase("done");
     playSFX("cheer");
-    fire();
+    if (!reviewOnlyRef.current) fire();
     speak("Con học giỏi quá! Hôm nay mình đã học xong rồi. Nghỉ mắt một chút nhé!", "vi-VN");
-  }, [addStars, fire, recordSession, speak]);
+  }, [awardDailyStars, fire, recordSession, speak]);
 
   const start = () => {
     playSFX("tap");
@@ -247,8 +251,13 @@ export default function LessonPage() {
       setSolved(true);
       setFeedback("correct");
       playSFX("correct");
-      addStars(1);
-      setEarnedStars((value) => value + 1);
+      const gained = reviewOnlyRef.current
+        ? 0
+        : awardDailyStars(
+            `lesson:answer:${currentQuestion.topicId}:${currentQuestion.item.en}`,
+            1
+          );
+      setEarnedStars((value) => value + gained);
 
       if (phase === "game") {
         markWordLearned(currentQuestion.topicId, currentQuestion.item.en);
@@ -258,7 +267,11 @@ export default function LessonPage() {
             : [...words, currentQuestion.item.en]
         );
       } else if (phase === "review") {
-        reviewWord(currentQuestion.item.en, attempts === 0 ? 4 : 3);
+        reviewWord(
+          currentQuestion.item.en,
+          attempts === 0 ? 4 : 3,
+          currentQuestion.topicId
+        );
         setReviewedCount((value) => value + 1);
       }
 
@@ -370,10 +383,10 @@ export default function LessonPage() {
         </Link>
         <div className="flex-1">
           <div className="flex items-center justify-between gap-2 mb-1">
-            <span className="text-[11px] font-black uppercase tracking-wider text-slate-500">
-              Buổi học 8–10 phút
+            <span className="text-sm font-black uppercase tracking-wider text-slate-500">
+              Buổi học ngắn ~3–5 phút
             </span>
-            <span className="text-[11px] font-bold text-slate-500">
+            <span className="text-sm font-bold text-slate-500">
               {phase === "done" ? "Hoàn thành" : `${completedSteps}/${totalSteps || 1}`}
             </span>
           </div>
@@ -403,7 +416,9 @@ export default function LessonPage() {
             >
               <Mascot
                 mood="wave"
-                message={`Hôm nay mình học ${plan.newWords.length} từ mới${plan.reviewWords.length > 0 ? ` và ôn ${plan.reviewWords.length} từ cũ` : ""} nhé!${plan.targetTopic ? ` Chủ đề: ${plan.targetTopic.emoji} ${plan.targetTopic.nameVi}.` : ""}`}
+                message={plan.newWords.length > 0
+                  ? `Hôm nay mình học ${plan.newWords.length} từ mới${plan.reviewWords.length > 0 ? ` và ôn ${plan.reviewWords.length} từ cũ` : ""} nhé!${plan.targetTopic ? ` Chủ đề: ${plan.targetTopic.emoji} ${plan.targetTopic.nameVi}.` : ""}`
+                  : `Hôm nay mình ôn ${plan.reviewWords.length} từ cũ nhé!${plan.targetTopic ? ` Chủ đề: ${plan.targetTopic.emoji} ${plan.targetTopic.nameVi}.` : ""}`}
                 size={104}
               />
               <h1
@@ -413,10 +428,11 @@ export default function LessonPage() {
                 Buổi học hôm nay
               </h1>
               <div className="w-full max-w-md rounded-2xl bg-white/80 border border-white p-4 text-left">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-bold text-slate-600">
-                  <div className="rounded-xl bg-emerald-50 px-3 py-2">🖼️ Nhìn & nghe</div>
-                  <div className="rounded-xl bg-sky-50 px-3 py-2">🗣️ Nói theo</div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold text-slate-600">
+                  <div className="rounded-xl bg-emerald-50 px-3 py-2">🖼️ Nhìn hình</div>
+                  <div className="rounded-xl bg-sky-50 px-3 py-2">🔊 Nghe phát âm</div>
                   <div className="rounded-xl bg-amber-50 px-3 py-2">🎯 Chọn hình</div>
+                  <div className="rounded-xl bg-violet-50 px-3 py-2">🧠 Ôn từ cũ</div>
                 </div>
                 <p className="mt-3 text-xs leading-relaxed text-slate-500">
                   Con được nghỉ hoặc thoát bất cứ lúc nào. Sai không bị phạt, cô sẽ gợi ý nhẹ nhàng.
@@ -429,8 +445,8 @@ export default function LessonPage() {
               >
                 Bắt đầu học ›
               </button>
-              <p className="text-[11px] text-slate-400">
-                Khoảng 8–10 phút • Không có đồng hồ đếm ngược
+              <p className="text-sm text-slate-400">
+                Khoảng 3–5 phút • Không có đồng hồ đếm ngược
               </p>
             </motion.section>
           )}
@@ -449,7 +465,7 @@ export default function LessonPage() {
                   eager
                   className="w-full h-[38vh] max-h-[340px] min-h-[210px] object-contain bg-white"
                 />
-                <div className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-black text-slate-600 shadow-sm">
+                <div className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-sm font-black text-slate-600 shadow-sm">
                   {currentTeach.topicEmoji} {currentTeach.topicNameVi}
                 </div>
               </div>
@@ -510,7 +526,7 @@ export default function LessonPage() {
               className="glass-card p-4 sm:p-6"
             >
               <div className="text-center mb-3">
-                <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">
+                <p className="text-sm font-black uppercase tracking-wider text-slate-400">
                   {phase === "game" ? "Chọn hình đúng" : "Ôn lại từ cũ"}
                 </p>
                 <h2
@@ -560,7 +576,7 @@ export default function LessonPage() {
                         </span>
                       )}
                       {(showCorrect || isSelected) && (
-                        <span className="absolute inset-x-1 bottom-1 rounded-xl bg-white/90 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 text-center">
+                        <span className="absolute inset-x-1 bottom-1 rounded-xl bg-white/90 px-1.5 py-0.5 text-sm font-bold text-slate-600 text-center">
                           {choice.vi}
                         </span>
                       )}
@@ -619,15 +635,15 @@ export default function LessonPage() {
               <div className="grid grid-cols-3 gap-2 w-full max-w-md">
                 <div className="rounded-2xl bg-emerald-50 p-3 border border-emerald-100">
                   <p className="text-2xl font-black text-emerald-600">{wordsLearned.length}</p>
-                  <p className="text-[10px] font-bold text-emerald-700">từ mới</p>
+                  <p className="text-sm font-bold text-emerald-700">từ mới</p>
                 </div>
                 <div className="rounded-2xl bg-sky-50 p-3 border border-sky-100">
                   <p className="text-2xl font-black text-sky-600">{reviewedCount}</p>
-                  <p className="text-[10px] font-bold text-sky-700">từ ôn</p>
+                  <p className="text-sm font-bold text-sky-700">từ ôn</p>
                 </div>
                 <div className="rounded-2xl bg-amber-50 p-3 border border-amber-100">
                   <p className="text-2xl font-black text-amber-600">{earnedStars}</p>
-                  <p className="text-[10px] font-bold text-amber-700">sao</p>
+                  <p className="text-sm font-bold text-amber-700">sao</p>
                 </div>
               </div>
               <p className="text-xs text-slate-500 max-w-sm">
@@ -645,6 +661,7 @@ export default function LessonPage() {
                   onClick={() => {
                     playSFX("tap");
                     finishedRef.current = false;
+                    reviewOnlyRef.current = true;
                     setPhase("intro");
                     setTeachIndex(0);
                     setGameIndex(0);

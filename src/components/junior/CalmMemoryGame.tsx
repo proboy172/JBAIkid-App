@@ -216,11 +216,11 @@ export function CalmMemoryGame({
                       alt={card.labelVi}
                       sizeClass="w-11 h-11 sm:w-14 sm:h-14"
                     />
-                    <span className="text-[10px] sm:text-xs font-bold text-text-light leading-none line-clamp-1 text-center w-full">
+                    <span className="text-sm sm:text-xs font-bold text-text-light leading-none line-clamp-1 text-center w-full">
                       {card.labelVi}
                     </span>
                     {matched.includes(card.itemId) && (
-                      <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-emerald-500 text-white text-[9px] font-black flex items-center justify-center" aria-hidden>
+                      <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-emerald-500 text-white text-sm font-black flex items-center justify-center" aria-hidden>
                         ✓
                       </span>
                     )}

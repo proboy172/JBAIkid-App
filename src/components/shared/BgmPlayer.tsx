@@ -43,14 +43,14 @@ export default function BgmPlayer({ className = "" }: { className?: string }) {
             <span className="w-1 bg-secondary rounded-full animate-[pulse_0.4s_ease-in-out_infinite_0.2s] h-3/4" />
             <span className="w-1 bg-accent rounded-full animate-[pulse_0.5s_ease-in-out_infinite_0.4s] h-2/3" />
           </div>
-          <span className="text-[11px] font-bold text-primary hidden sm:inline" style={{ fontFamily: "var(--font-heading)" }}>
+          <span className="text-sm font-bold text-primary hidden sm:inline" style={{ fontFamily: "var(--font-heading)" }}>
             Nhạc
           </span>
         </>
       ) : (
         <>
           <VolumeX size={15} className="text-slate-500" />
-          <span className="text-[11px] font-bold text-slate-600 hidden sm:inline" style={{ fontFamily: "var(--font-heading)" }}>
+          <span className="text-sm font-bold text-slate-600 hidden sm:inline" style={{ fontFamily: "var(--font-heading)" }}>
             Nhạc
           </span>
         </>

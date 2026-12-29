@@ -71,7 +71,7 @@ export default function BaoYenChantTab({ onPracticeWord }: BaoYenChantTabProps) 
             🐻
           </motion.span>
           <div className="flex-1 min-w-0">
-            <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">
+            <span className="inline-flex items-center gap-1 text-sm sm:text-sm font-extrabold uppercase tracking-wide text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">
               🎵 Luyện chant theo từ vựng của trường
             </span>
             <h2
@@ -108,7 +108,7 @@ export default function BaoYenChantTab({ onPracticeWord }: BaoYenChantTabProps) 
             </div>
           </div>
         </div>
-        <p className="text-[11px] text-amber-800/80 font-medium mt-3 leading-relaxed">
+        <p className="text-sm text-amber-800/80 font-medium mt-3 leading-relaxed">
           📝 Lời chant được biên soạn theo 13 từ hành động cô gửi để Bảo Yến luyện nói và làm động
           tác tại nhà. Bố mẹ có thể linh hoạt đổi động tác minh họa cho bé nhé!
         </p>
@@ -130,7 +130,7 @@ export default function BaoYenChantTab({ onPracticeWord }: BaoYenChantTabProps) 
                   : "glass-card border-white/70 hover:border-amber-200"
               }`}
             >
-              <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/85 text-[10px] sm:text-[11px] font-black text-amber-600 flex items-center justify-center shrink-0 shadow-sm">
+              <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/85 text-sm sm:text-sm font-black text-amber-600 flex items-center justify-center shrink-0 shadow-sm">
                 {index + 1}
               </span>
               <motion.span
@@ -147,7 +147,7 @@ export default function BaoYenChantTab({ onPracticeWord }: BaoYenChantTabProps) 
                 <span className="block text-sm sm:text-base font-extrabold text-slate-800 leading-snug">
                   {line.en}
                 </span>
-                <span className="block text-[11px] sm:text-xs text-text-light font-semibold mt-0.5">
+                <span className="block text-sm sm:text-xs text-text-light font-semibold mt-0.5">
                   {line.vi}
                 </span>
               </span>
@@ -161,7 +161,7 @@ export default function BaoYenChantTab({ onPracticeWord }: BaoYenChantTabProps) 
         })}
       </div>
 
-      <p className="text-[11px] sm:text-xs text-text-light font-semibold mt-3 leading-relaxed">
+      <p className="text-sm sm:text-xs text-text-light font-semibold mt-3 leading-relaxed">
         🤸 Bố mẹ làm mẫu thật biểu cảm: ngáp, vươn vai, ngửi, nhảy lò cò... Bé sẽ nhớ từ nhanh hơn
         khi vừa nói vừa vận động đấy ạ!
       </p>

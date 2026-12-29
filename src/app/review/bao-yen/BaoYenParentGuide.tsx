@@ -20,7 +20,7 @@ export default function BaoYenParentGuide() {
           >
             Bố mẹ đồng hành cùng Bảo Yến
           </h2>
-          <p className="text-[11px] sm:text-xs text-text-light font-semibold">
+          <p className="text-sm sm:text-xs text-text-light font-semibold">
             Mỗi ngày chỉ 10–15 phút, nhẹ nhàng và vui vẻ thôi ạ!
           </p>
         </div>
@@ -37,7 +37,7 @@ export default function BaoYenParentGuide() {
             </span>
             <div>
               <p className="text-xs sm:text-sm font-extrabold text-slate-800">{tip.title}</p>
-              <p className="text-[11px] sm:text-xs text-text-light font-semibold mt-0.5 leading-relaxed">
+              <p className="text-sm sm:text-xs text-text-light font-semibold mt-0.5 leading-relaxed">
                 {tip.desc}
               </p>
             </div>
@@ -58,7 +58,7 @@ export default function BaoYenParentGuide() {
           />
         </summary>
         <div className="px-3 pb-3 pt-0.5">
-          <p className="text-[11px] sm:text-xs text-slate-600 font-medium leading-relaxed whitespace-pre-line break-words bg-slate-50/80 rounded-xl p-3 border border-slate-100">
+          <p className="text-sm sm:text-xs text-slate-600 font-medium leading-relaxed whitespace-pre-line break-words bg-slate-50/80 rounded-xl p-3 border border-slate-100">
             {BAO_YEN_TEACHER_LETTER}
           </p>
         </div>
@@ -76,7 +76,7 @@ export default function BaoYenParentGuide() {
             aria-hidden
           />
         </summary>
-        <ul className="px-4 pb-3 pt-0.5 space-y-1.5 text-[11px] sm:text-xs text-slate-600 font-medium leading-relaxed list-disc">
+        <ul className="px-4 pb-3 pt-0.5 space-y-1.5 text-sm sm:text-xs text-slate-600 font-medium leading-relaxed list-disc">
           <li>
             Câu đầy đủ: cô ghi tắt “It a __”, khi nói mình dùng{" "}
             <span className="font-extrabold text-purple-700">“It&apos;s a __”</span> (It is a ...).

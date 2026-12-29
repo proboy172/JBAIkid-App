@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Baloo_2, Quicksand } from "next/font/google";
 import "./globals.css";
 import TimeTracker from "@/components/shared/TimeTracker";
+import BadgeUnlockToast from "@/components/shared/BadgeUnlockToast";
 import ServiceWorkerRegister from "@/components/shared/ServiceWorkerRegister";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 
@@ -101,6 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
           {children}
           <TimeTracker />
+          <BadgeUnlockToast />
           <ServiceWorkerRegister />
         </div>
       </body>

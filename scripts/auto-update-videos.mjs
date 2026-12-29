@@ -12,6 +12,12 @@ import fs from 'fs';
 import path from 'path';
 import https from 'https';
 import { fileURLToPath } from 'url';
+import {
+  generateDescription,
+  generateKeyVocab,
+  generateParentTip,
+  isRecentlyAdded,
+} from './lib/videoMetadata.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -488,13 +494,10 @@ async function main() {
           categoryNameVi: cfg.categoryNameVi,
           categoryEmoji: cfg.categoryEmoji,
           recommendedAge: cfg.recommendedAge,
-          description: `Video học tập bổ ích từ kênh ${cfg.channel}: ${entry.title}`,
-          parentTip: cfg.parentTip,
-          keyVocab: [
-            { en: "Learn", vi: "Học tập", emoji: "📚" },
-            { en: "Listen", vi: "Lắng nghe", emoji: "👂" },
-            { en: "Happy", vi: "Vui vẻ", emoji: "😊" },
-          ],
+          description: generateDescription(entry.title, cfg.channel, cfg.category),
+          parentTip: generateParentTip(entry.title, cfg.channel, cfg.category),
+          keyVocab: generateKeyVocab(entry.title, cfg.category),
+          addedDate: new Date().toISOString().slice(0, 10),
           isFeatured: channelAdded === 0,
           isNew: true,
         };
@@ -511,11 +514,12 @@ async function main() {
   }
 
   if (totalAdded > 0 || (shouldPruneDead && existingVideos.length !== JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')).length)) {
-    // Mark older videos isNew: false, prepend new videos to top of list
-    const updatedLibrary = [
-      ...newVideosBatch,
-      ...existingVideos.map(v => ({ ...v, isNew: totalAdded > 0 ? false : v.isNew })),
-    ];
+    // Tính lại nhãn "Mới" theo addedDate (tự hết hạn sau 30 ngày), thêm video mới lên đầu
+    const now = new Date();
+    const updatedLibrary = [...newVideosBatch, ...existingVideos].map(v => ({
+      ...v,
+      isNew: isRecentlyAdded(v.addedDate, now),
+    }));
 
     fs.writeFileSync(DATA_FILE, JSON.stringify(updatedLibrary, null, 2), 'utf8');
     console.log('====================================================');

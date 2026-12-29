@@ -136,7 +136,7 @@ export default function BaoYenReviewClient() {
               <Mascot mood="cheer" size={54} showMessage={false} />
             </motion.div>
             <div className="flex-1 min-w-0">
-              <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide text-pink-700 bg-pink-100/90 px-2 py-0.5 rounded-full">
+              <span className="inline-flex items-center gap-1 text-sm sm:text-sm font-extrabold uppercase tracking-wide text-pink-700 bg-pink-100/90 px-2 py-0.5 rounded-full">
                 📌 Nội dung cô giao
               </span>
               <h1
@@ -153,7 +153,7 @@ export default function BaoYenReviewClient() {
           </div>
 
           <div className="relative z-10 mt-3.5">
-            <div className="flex items-center justify-between text-[11px] sm:text-xs font-extrabold text-slate-600 mb-1">
+            <div className="flex items-center justify-between text-sm sm:text-xs font-extrabold text-slate-600 mb-1">
               <span>🌟 Tiến độ luyện tập của Bảo Yến</span>
               <span className="text-emerald-600">
                 {practicedCount}/{BAO_YEN_TOTAL_WORDS} từ
@@ -179,7 +179,7 @@ export default function BaoYenReviewClient() {
               {progressChips.map((chip) => (
                 <span
                   key={chip.key}
-                  className={`px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold border ${
+                  className={`px-2 py-0.5 rounded-full text-sm sm:text-sm font-extrabold border ${
                     chip.done
                       ? "bg-emerald-100 text-emerald-700 border-emerald-200"
                       : "bg-white/75 text-slate-600 border-white/90"
@@ -211,7 +211,7 @@ export default function BaoYenReviewClient() {
                 aria-selected={active}
                 aria-controls="baoyen-tab-panel"
                 onClick={() => handleTabChange(tab.id)}
-                className={`relative flex-1 min-w-[62px] px-1.5 sm:px-3 py-2 rounded-2xl text-[11px] sm:text-sm font-extrabold whitespace-nowrap flex items-center justify-center gap-1 transition-colors cursor-pointer ${
+                className={`relative flex-1 min-w-[62px] px-1.5 sm:px-3 py-2 rounded-2xl text-sm sm:text-sm font-extrabold whitespace-nowrap flex items-center justify-center gap-1 transition-colors cursor-pointer ${
                   active ? "text-white" : "text-slate-500 hover:text-slate-800"
                 }`}
                 style={{ fontFamily: "var(--font-heading)" }}

@@ -36,7 +36,7 @@ export default function MatchGamePage() {
 
   const { speak } = useSpeech();
   const { pieces, fire } = useConfetti();
-  const { addStars, learnedWords } = useAppStore();
+  const { awardDailyStars, learnedWords } = useAppStore();
 
   // Extract learned words & next lesson to recommend
   const { learnedItems, learnedCount, nextTopic, hasEnoughForMatch } = useMemo(
@@ -96,11 +96,11 @@ export default function MatchGamePage() {
           playSFX("cheer");
           fire();
           setGameOver(true);
-          addStars(3); // 3 stars for completing 3 rounds
+          awardDailyStars("match:daily", 3); // 3 stars for completing 3 rounds, max once/day
         }
       }, 1000);
     }
-  }, [matchedIds, started, round, loadRound, fire, addStars]);
+  }, [matchedIds, started, round, loadRound, fire, awardDailyStars]);
 
   // If child hasn't learned enough words (needs at least 4)
   if (!hasEnoughForMatch) {

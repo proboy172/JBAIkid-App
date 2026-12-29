@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     "scratch/**",
     "scripts/**",
     "temp_audio/**",
+    "backup/**",
+    ".vercel/**",
   ]),
   {
     // Các rule mới của React Compiler/Next 16 quá nghiêm với app tĩnh dùng

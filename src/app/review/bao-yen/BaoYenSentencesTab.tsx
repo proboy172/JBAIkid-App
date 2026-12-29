@@ -82,7 +82,7 @@ export default function BaoYenSentencesTab() {
                     >
                       {pattern.frame}
                     </span>
-                    <span className="text-[11px] sm:text-xs text-text-light font-semibold">
+                    <span className="text-sm sm:text-xs text-text-light font-semibold">
                       {pattern.meaningVi}
                     </span>
                   </span>
@@ -106,13 +106,13 @@ export default function BaoYenSentencesTab() {
                   >
                     <div className="px-3.5 sm:px-4 pb-4 pt-0.5 space-y-2">
                       {pattern.tip && (
-                        <p className="text-[11px] sm:text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3 py-2 font-semibold leading-relaxed">
+                        <p className="text-sm sm:text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3 py-2 font-semibold leading-relaxed">
                           💡 {pattern.tip}
                         </p>
                       )}
 
                       <div className="flex items-center justify-between gap-2 pt-1">
-                        <p className="text-[11px] sm:text-xs font-extrabold text-slate-500">
+                        <p className="text-sm sm:text-xs font-extrabold text-slate-500">
                           🗣️ Bố mẹ hỏi – Bảo Yến trả lời to rõ nhé!
                         </p>
                         <motion.button
@@ -140,7 +140,7 @@ export default function BaoYenSentencesTab() {
                               {example.emoji}
                             </span>
                             <span className="flex-1 min-w-0">
-                              <span className="block text-[11px] font-bold text-slate-400 leading-snug">
+                              <span className="block text-sm font-bold text-slate-400 leading-snug">
                                 {pattern.question}
                               </span>
                               <span
@@ -149,7 +149,7 @@ export default function BaoYenSentencesTab() {
                               >
                                 {example.a}
                               </span>
-                              <span className="block text-[11px] sm:text-xs text-text-light font-semibold mt-0.5">
+                              <span className="block text-sm sm:text-xs text-text-light font-semibold mt-0.5">
                                 {example.aVi}
                               </span>
                             </span>
@@ -172,7 +172,7 @@ export default function BaoYenSentencesTab() {
         })}
       </div>
 
-      <p className="text-[11px] sm:text-xs text-text-light font-semibold mt-3 leading-relaxed">
+      <p className="text-sm sm:text-xs text-text-light font-semibold mt-3 leading-relaxed">
         💡 Mẹo nhỏ: Hỏi bé thật chậm, khen khi bé nói to. Bé chưa nói kịp thì bố mẹ nói mẫu rồi mời bé nhắc lại nhé!
       </p>
     </section>

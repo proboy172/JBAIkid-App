@@ -258,7 +258,7 @@ export function CalmCountGame({
                         <span className="text-3xl sm:text-4xl font-extrabold" style={{ fontFamily: "var(--font-heading)", color: "#D97706" }}>
                           {value}
                         </span>
-                        <span className="text-[11px] font-bold text-text-light">{VI_NUMBER_WORDS[value]}</span>
+                        <span className="text-sm font-bold text-text-light">{VI_NUMBER_WORDS[value]}</span>
                       </motion.button>
                     );
                   })}

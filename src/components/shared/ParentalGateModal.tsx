@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Lock, ShieldCheck, X, RefreshCw } from "lucide-react";
+import { ShieldCheck, X } from "lucide-react";
 import { playSFX } from "@/utils/soundEffects";
 
 interface ParentalGateModalProps {
@@ -55,15 +55,10 @@ export default function ParentalGateModal({
 }: ParentalGateModalProps) {
   const [challenge, setChallenge] = useState(generateMathChallenge);
   const [errorShake, setErrorShake] = useState(false);
-  const [holdProgress, setHoldProgress] = useState(0);
-  const [isHolding, setIsHolding] = useState(false);
-  const holdIntervalRef = useRef<any>(null);
 
   useEffect(() => {
     if (isOpen) {
       setChallenge(generateMathChallenge());
-      setHoldProgress(0);
-      setIsHolding(false);
       setErrorShake(false);
     }
   }, [isOpen]);
@@ -84,31 +79,6 @@ export default function ParentalGateModal({
     }
   };
 
-  // Hold 3 seconds alternative
-  const startHold = () => {
-    setIsHolding(true);
-    let count = 0;
-    holdIntervalRef.current = setInterval(() => {
-      count += 50;
-      const pct = Math.min(100, (count / 2500) * 100);
-      setHoldProgress(pct);
-      if (count >= 2500) {
-        clearInterval(holdIntervalRef.current);
-        playSFX("correct");
-        onSuccess();
-        onClose();
-      }
-    }, 50);
-  };
-
-  const endHold = () => {
-    setIsHolding(false);
-    setHoldProgress(0);
-    if (holdIntervalRef.current) {
-      clearInterval(holdIntervalRef.current);
-    }
-  };
-
   if (!isOpen) return null;
 
   return (
@@ -123,7 +93,6 @@ export default function ParentalGateModal({
         <button
           onClick={() => {
             playSFX("tap");
-            endHold();
             onClose();
           }}
           className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 flex items-center justify-center transition-colors"
@@ -139,52 +108,29 @@ export default function ParentalGateModal({
         <h3 className="text-lg font-black text-slate-800" style={{ fontFamily: "var(--font-heading)" }}>
           {title}
         </h3>
-        <p className="text-xs text-text-light mt-0.5">
+        <p className="text-sm text-text-light mt-0.5">
           Vui lòng giải phép tính bằng chữ dưới đây để xác nhận bạn là phụ huynh:
         </p>
 
         {/* Math Question Box */}
         <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 my-3.5">
-          <p className="text-sm sm:text-base font-extrabold text-slate-800 capitalize leading-snug">
+          <p className="text-base sm:text-lg font-extrabold text-slate-800 capitalize leading-snug">
             "{challenge.questionText}"
           </p>
         </div>
 
         {/* 4 Choices Grid */}
-        <div className="grid grid-cols-2 gap-2 mb-4">
+        <div className="grid grid-cols-2 gap-3 mb-2">
           {challenge.options.map((opt, idx) => (
             <button
               key={idx}
               onClick={() => handleSelectOption(opt)}
-              className="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 font-black text-base transition-all border border-slate-200/80"
+              className="py-4 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 font-black text-lg transition-all border border-slate-200/80"
               style={{ fontFamily: "var(--font-heading)" }}
             >
               {opt}
             </button>
           ))}
-        </div>
-
-        {/* Or Hold 3s button */}
-        <div className="pt-3 border-t border-gray-100">
-          <p className="text-[11px] text-gray-400 mb-2 font-medium">Hoặc nhấn giữ ổ khóa 3 giây:</p>
-          <button
-            onMouseDown={startHold}
-            onMouseUp={endHold}
-            onMouseLeave={endHold}
-            onTouchStart={startHold}
-            onTouchEnd={endHold}
-            className="relative w-full py-2.5 rounded-2xl bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-2 overflow-hidden shadow-md select-none cursor-pointer active:scale-98"
-          >
-            {/* Progress Fill Bar */}
-            <div
-              className="absolute left-0 top-0 bottom-0 bg-primary/40 transition-all"
-              style={{ width: `${holdProgress}%` }}
-            />
-            <Lock size={14} className="relative z-10" />
-            <span className="relative z-10">
-              {isHolding ? `Đang giữ (${Math.round(holdProgress)}%)...` : "Nhấn & Giữ 3 giây để mở"}
-            </span>
-          </button>
         </div>
       </motion.div>
     </div>

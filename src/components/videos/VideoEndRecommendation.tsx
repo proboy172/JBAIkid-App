@@ -26,17 +26,20 @@ interface VideoEndRecommendationProps {
   onReplay: () => void;
   onClose: () => void;
   onRefresh?: () => void;
+  /** Mặc định TẮT để trẻ không bị tự động chuyển sang video khác */
+  autoNext?: boolean;
   autoNextSeconds?: number;
 }
 
 export default function VideoEndRecommendation({
   currentTitle,
-  starsEarned = 5,
+  starsEarned = 0,
   recommendations,
   onSelect,
   onReplay,
   onClose,
   onRefresh,
+  autoNext = false,
   autoNextSeconds = 8,
 }: VideoEndRecommendationProps) {
   const [countdown, setCountdown] = useState(autoNextSeconds);
@@ -79,9 +82,9 @@ export default function VideoEndRecommendation({
     }
   }, []);
 
-  // Countdown for auto-next video
+  // Chỉ đếm ngược tự phát khi phụ huynh đã BẬT tính năng này
   useEffect(() => {
-    if (isPaused || !heroItem) return;
+    if (!autoNext || isPaused || !heroItem) return;
 
     timerRef.current = setInterval(() => {
       setCountdown((prev) => {
@@ -98,32 +101,7 @@ export default function VideoEndRecommendation({
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isPaused, heroItem, onSelect]);
-
-  // Pointer tracker for reliable instant tap selection on touch devices
-  const pointerStartPosRef = useRef<{ x: number; y: number } | null>(null);
-
-  const handleCardPointerDown = (e: React.PointerEvent) => {
-    pointerStartPosRef.current = {
-      x: e.clientX,
-      y: e.clientY,
-    };
-  };
-
-  const handleCardPointerUp = (id: string, e: React.PointerEvent) => {
-    if (!pointerStartPosRef.current) return;
-    const dx = Math.abs(e.clientX - pointerStartPosRef.current.x);
-    const dy = Math.abs(e.clientY - pointerStartPosRef.current.y);
-    pointerStartPosRef.current = null;
-
-    if (dx > 12 || dy > 12) return;
-
-    playSFX("tap");
-    try {
-      if (navigator.vibrate) navigator.vibrate(10);
-    } catch {}
-    onSelect(id);
-  };
+  }, [autoNext, isPaused, heroItem, onSelect]);
 
   // Circumference for circular SVG progress ring (radius = 34)
   const circleRadius = 34;
@@ -156,11 +134,13 @@ export default function VideoEndRecommendation({
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs sm:text-sm md:text-base font-extrabold text-amber-300 flex items-center gap-1">
                 <Sparkles size={16} className="text-amber-400 animate-spin" style={{ animationDuration: "3s" }} />
-                Bé giỏi quá! Hoàn thành bài học rồi nè 🎉
+                {starsEarned > 0 ? "Bé giỏi quá! Xem xong rồi nè 🎉" : "Xem xong rồi nè 🎉"}
               </span>
-              <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-sm">
-                +{starsEarned} ⭐
-              </span>
+              {starsEarned > 0 && (
+                <span className="text-sm font-black px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 shadow-sm">
+                  +{starsEarned} ⭐
+                </span>
+              )}
             </div>
             <p className="text-white/60 text-xs truncate max-w-md hidden sm:block">
               Vừa xem xong: <span className="text-white font-medium">{currentTitle}</span>
@@ -246,42 +226,43 @@ export default function VideoEndRecommendation({
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
 
                 {/* Priority Badge */}
-                <div className="absolute top-2 left-2 flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] sm:text-[11px] font-black shadow-md pointer-events-none">
+                <div className="absolute top-2 left-2 flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-sm sm:text-sm font-black shadow-md pointer-events-none">
                   <span>⚡ Tiếp theo</span>
                 </div>
 
                 {/* Duration Badge */}
                 {heroItem.duration && (
-                  <span className="absolute bottom-2 right-2 text-[10px] font-bold text-white px-1.5 py-0.5 rounded bg-black/75 backdrop-blur-md border border-white/20 pointer-events-none">
+                  <span className="absolute bottom-2 right-2 text-sm font-bold text-white px-1.5 py-0.5 rounded bg-black/75 backdrop-blur-md border border-white/20 pointer-events-none">
                     {heroItem.duration}
                   </span>
                 )}
 
-                {/* Center Radial SVG Countdown Ring */}
+                {/* Center Play Button (có vòng đếm ngược chỉ khi bật tự phát) */}
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                   <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
-                    {/* SVG Ring */}
-                    <svg className="w-full h-full -rotate-90 drop-shadow-md" viewBox="0 0 80 80">
-                      <circle
-                        cx="40"
-                        cy="40"
-                        r={circleRadius}
-                        className="stroke-white/25"
-                        strokeWidth="5"
-                        fill="transparent"
-                      />
-                      <circle
-                        cx="40"
-                        cy="40"
-                        r={circleRadius}
-                        className="stroke-cyan-400 transition-all duration-1000 ease-linear"
-                        strokeWidth="5"
-                        strokeDasharray={circleCircumference}
-                        strokeDashoffset={strokeDashoffset}
-                        strokeLinecap="round"
-                        fill="transparent"
-                      />
-                    </svg>
+                    {autoNext && (
+                      <svg className="w-full h-full -rotate-90 drop-shadow-md" viewBox="0 0 80 80">
+                        <circle
+                          cx="40"
+                          cy="40"
+                          r={circleRadius}
+                          className="stroke-white/25"
+                          strokeWidth="5"
+                          fill="transparent"
+                        />
+                        <circle
+                          cx="40"
+                          cy="40"
+                          r={circleRadius}
+                          className="stroke-cyan-400 transition-all duration-1000 ease-linear"
+                          strokeWidth="5"
+                          strokeDasharray={circleCircumference}
+                          strokeDashoffset={strokeDashoffset}
+                          strokeLinecap="round"
+                          fill="transparent"
+                        />
+                      </svg>
+                    )}
 
                     {/* Center Action Button Inside Ring */}
                     <motion.div
@@ -302,7 +283,7 @@ export default function VideoEndRecommendation({
                     {renderAvatar(heroItem.avatarOrEmoji, { alt: heroItem.channelOrArtist, sizeClass: "w-5 h-5", textClass: "text-base" })}
                     <span className="truncate">{heroItem.channelOrArtist}</span>
                     <span className="text-white/40">•</span>
-                    <span className="text-white/70 text-[11px] truncate">
+                    <span className="text-white/70 text-sm truncate">
                       {heroItem.categoryName || "Bài học mầm non"}
                     </span>
                   </div>
@@ -319,9 +300,11 @@ export default function VideoEndRecommendation({
                   </h3>
 
                   <p className="text-white/70 text-xs sm:text-sm mt-1">
-                    {isPaused
-                      ? "Đã tạm dừng tự phát. Bé chạm nút để xem ngay nhé!"
-                      : `Tự động phát sau ${countdown} giây nữa nè...`}
+                    {!autoNext
+                      ? "Chạm nút để xem bài tiếp theo nhé!"
+                      : isPaused
+                        ? "Đã tạm dừng tự phát. Bé chạm nút để xem ngay nhé!"
+                        : `Tự động phát sau ${countdown} giây nữa nè...`}
                   </p>
                 </div>
 
@@ -339,22 +322,24 @@ export default function VideoEndRecommendation({
                     className="px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-sm sm:text-base flex items-center gap-2 shadow-lg shadow-cyan-500/40 border border-cyan-300/40 cursor-pointer active:scale-95"
                   >
                     <Play size={18} fill="white" />
-                    <span>Xem Ngay {!isPaused && `(${countdown}s)`}</span>
+                    <span>Xem Ngay{autoNext && !isPaused && ` (${countdown}s)`}</span>
                   </motion.button>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playSFX("tap");
-                      setIsPaused(!isPaused);
-                    }}
-                    style={{ touchAction: "manipulation" }}
-                    className="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-white/15 hover:bg-white/25 active:bg-white/30 text-white/90 text-xs sm:text-sm font-bold flex items-center gap-1.5 border border-white/20 transition-all cursor-pointer active:scale-95"
-                    title={isPaused ? "Bật lại tự động phát" : "Dừng tự động phát"}
-                  >
-                    {isPaused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
-                    <span>{isPaused ? "Bật tự phát" : "Dừng tự phát"}</span>
-                  </button>
+                  {autoNext && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playSFX("tap");
+                        setIsPaused(!isPaused);
+                      }}
+                      style={{ touchAction: "manipulation" }}
+                      className="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-white/15 hover:bg-white/25 active:bg-white/30 text-white/90 text-xs sm:text-sm font-bold flex items-center gap-1.5 border border-white/20 transition-all cursor-pointer active:scale-95"
+                      title={isPaused ? "Bật lại tự động phát" : "Dừng tự động phát"}
+                    >
+                      {isPaused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
+                      <span>{isPaused ? "Bật tự phát" : "Dừng tự phát"}</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
@@ -369,7 +354,7 @@ export default function VideoEndRecommendation({
                 <span>🎈</span>
                 <span>Hoặc bé chọn xem các video thú vị khác:</span>
               </span>
-              <span className="text-[11px] text-white/50 hidden sm:inline">Chạm vào để xem ngay</span>
+              <span className="text-sm text-white/50 hidden sm:inline">Chạm vào để xem ngay</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-2.5">
@@ -377,8 +362,6 @@ export default function VideoEndRecommendation({
                 <button
                   type="button"
                   key={item.id}
-                  onPointerDown={handleCardPointerDown}
-                  onPointerUp={(e) => handleCardPointerUp(item.id, e)}
                   onClick={() => {
                     playSFX("tap");
                     onSelect(item.id);
@@ -397,7 +380,7 @@ export default function VideoEndRecommendation({
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
 
                     {item.duration && (
-                      <span className="absolute bottom-1 right-1 text-[9px] font-bold text-white px-1 py-0.2 rounded bg-black/70 backdrop-blur-md border border-white/20">
+                      <span className="absolute bottom-1 right-1 text-sm font-bold text-white px-1 py-0.2 rounded bg-black/70 backdrop-blur-md border border-white/20">
                         {item.duration}
                       </span>
                     )}
@@ -412,12 +395,12 @@ export default function VideoEndRecommendation({
                   </div>
 
                   <div className="min-w-0 pointer-events-none select-none">
-                    <div className="flex items-center gap-1 mb-0.5 text-[10px] text-amber-300 font-bold">
+                    <div className="flex items-center gap-1 mb-0.5 text-sm text-amber-300 font-bold">
                       {renderAvatar(item.avatarOrEmoji, { alt: item.channelOrArtist, sizeClass: "w-3.5 h-3.5", textClass: "text-xs" })}
                       <span className="truncate">{item.channelOrArtist}</span>
                     </div>
                     <h4
-                      className="text-white text-[11px] sm:text-xs font-bold leading-tight line-clamp-2 group-hover:text-cyan-300 transition-colors"
+                      className="text-white text-sm sm:text-xs font-bold leading-tight line-clamp-2 group-hover:text-cyan-300 transition-colors"
                       style={{ fontFamily: "var(--font-heading)" }}
                     >
                       {item.title}

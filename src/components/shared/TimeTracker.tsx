@@ -15,7 +15,7 @@ const generateMathProblem = () => {
 
 export default function TimeTracker() {
   const pathname = usePathname();
-  const { dailyPlayTime, screenTimeLimit, addPlayTime, resetDailyPlayTime, setScreenTimeLimit, ecoMode } = useAppStore();
+  const { screenTimeLimit, addPlayTime, resetDailyPlayTime, setScreenTimeLimit, syncDayRollover, screenTimeResetToken, ecoMode } = useAppStore();
   const [isLocked, setIsLocked] = useState(false);
   const bufferedSecondsRef = useRef(0);
 
@@ -40,19 +40,47 @@ export default function TimeTracker() {
     }
   }, [addPlayTime]);
 
+  // Parent resets today's play time: drop buffered seconds and clear any lock immediately
   useEffect(() => {
+    bufferedSecondsRef.current = 0;
+    setIsLocked(false);
+  }, [screenTimeResetToken]);
+
+  useEffect(() => {
+    // Reset yesterday's buffer immediately on mount and whenever the tab becomes visible on a new day
+    syncDayRollover();
+    bufferedSecondsRef.current = 0;
+
+    const checkRollover = () => {
+      const before = useAppStore.getState().lastPlayDate;
+      syncDayRollover();
+      if (useAppStore.getState().lastPlayDate !== before) {
+        bufferedSecondsRef.current = 0;
+        setIsLocked(false);
+      }
+    };
+
     // 1-second in-memory tick for exact lock timing, flushed to disk every 30 seconds
     const interval = setInterval(() => {
+      // Sync day rollover BEFORE computing effective time so a new day never starts locked
+      const before = useAppStore.getState().lastPlayDate;
+      syncDayRollover();
+      if (useAppStore.getState().lastPlayDate !== before) {
+        bufferedSecondsRef.current = 0;
+        setIsLocked(false);
+      }
       // Do not accumulate time if the tab is hidden / in background
       if (typeof document !== "undefined" && document.hidden) return;
       // Do not accumulate child play time if parent is on /parent settings
       if (pathname === "/parent") return;
 
       bufferedSecondsRef.current += 1;
-      
-      // Check lock condition against combined persisted + buffered time
-      const totalEffectiveTime = dailyPlayTime + bufferedSecondsRef.current;
-      if (screenTimeLimit > 0 && totalEffectiveTime >= screenTimeLimit * 60) {
+
+      // Check lock condition against combined persisted + buffered time for today
+      const todayPersisted = useAppStore.getState().dailyPlayTime;
+      const limit = useAppStore.getState().screenTimeLimit;
+      const totalEffectiveTime = todayPersisted + bufferedSecondsRef.current;
+      if (limit > 0 && totalEffectiveTime >= limit * 60) {
         setIsLocked(true);
       } else {
         setIsLocked(false);
@@ -64,23 +92,30 @@ export default function TimeTracker() {
       }
     }, 1000);
 
+    const handleVisibilityChange = () => {
+      if (!document.hidden) checkRollover();
+    };
     const handleBeforeUnload = () => {
       flushTime();
     };
     window.addEventListener("beforeunload", handleBeforeUnload);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
       clearInterval(interval);
       window.removeEventListener("beforeunload", handleBeforeUnload);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       flushTime();
     };
-  }, [dailyPlayTime, screenTimeLimit, flushTime, pathname]);
+  }, [flushTime, pathname, syncDayRollover]);
 
   const handleUnlockWithAction = (action: "add15" | "resetToday" | "unlimited") => {
     if (parseInt(userAnswer.trim()) === mathProblem.answer) {
       playSFX("correct");
       if (action === "add15") {
-        const currentEffectiveMins = Math.ceil((dailyPlayTime + bufferedSecondsRef.current) / 60);
+        const currentEffectiveMins = Math.ceil(
+          (useAppStore.getState().dailyPlayTime + bufferedSecondsRef.current) / 60
+        );
         const newLimit = Math.max(screenTimeLimit, currentEffectiveMins) + 15;
         setScreenTimeLimit(newLimit);
       } else if (action === "resetToday") {

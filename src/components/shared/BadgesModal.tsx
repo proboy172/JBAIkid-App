@@ -163,7 +163,7 @@ export default function BadgesModal({
                       </h3>
                       {isUnlocked && <CheckCircle2 size={13} className="text-emerald-500 shrink-0" />}
                     </div>
-                    <p className="text-[11px] text-gray-500 line-clamp-2 leading-tight mt-0.5">
+                    <p className="text-sm text-gray-500 line-clamp-2 leading-tight mt-0.5">
                       {badge.desc}
                     </p>
                   </div>

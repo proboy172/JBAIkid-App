@@ -54,7 +54,19 @@ export interface EducationalVideo {
   parentTip: string;
   keyVocab: VideoVocab[];
   isFeatured?: boolean;
+  addedDate?: string;
   isNew?: boolean;
+}
+
+const NEW_VIDEO_DAYS = 30;
+
+/** Nhãn "Mới" tự hết hạn sau 30 ngày kể từ addedDate */
+export function isVideoNew(addedDate?: string, now = new Date()): boolean {
+  if (!addedDate) return false;
+  const added = new Date(addedDate);
+  if (Number.isNaN(added.getTime())) return false;
+  const days = (now.getTime() - added.getTime()) / (1000 * 60 * 60 * 24);
+  return days >= 0 && days <= NEW_VIDEO_DAYS;
 }
 
 export const educationalChannels = [
@@ -229,12 +241,14 @@ export const educationalCategories = [
 
 import educationalVideosData from "./educationalVideos.json";
 
-export const educationalVideos: EducationalVideo[] = educationalVideosData as EducationalVideo[];
+export const educationalVideos: EducationalVideo[] = (educationalVideosData as EducationalVideo[]).map(
+  (v) => ({ ...v, isNew: isVideoNew(v.addedDate) })
+);
 
 export function getRecommendedVideos(
   currentVideo: EducationalVideo,
   count = 20,
-  _randomMode = false
+  randomMode = false
 ): EducationalVideo[] {
   // Lọc bỏ video hiện tại và tất cả video không khả dụng
   const others = educationalVideos.filter(
@@ -250,6 +264,11 @@ export function getRecommendedVideos(
     }
     return copy;
   };
+
+  // Khi đang ở chế độ "Trộn ngẫu nhiên" thì không ưu tiên kênh hiện tại
+  if (randomMode) {
+    return shuffle(others).slice(0, count);
+  }
 
   // 1. Lấy đúng 5 video cùng kênh (nếu kênh có ít hơn 5 thì lấy tối đa có thể)
   const sameChannelPool = shuffle(others.filter((v) => v.channel === currentVideo.channel));

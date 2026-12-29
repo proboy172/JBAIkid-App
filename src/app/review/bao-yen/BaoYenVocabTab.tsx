@@ -90,7 +90,7 @@ export default function BaoYenVocabTab({ practicedIds, onPracticeWord }: BaoYenV
                 playSFX("tap");
                 setFilter(item.id);
               }}
-              className="shrink-0 px-2 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold flex items-center gap-1 border transition-all cursor-pointer"
+              className="shrink-0 px-2 py-1.5 rounded-full text-sm sm:text-xs font-extrabold flex items-center gap-1 border transition-all cursor-pointer"
               style={
                 active
                   ? {
@@ -109,7 +109,7 @@ export default function BaoYenVocabTab({ practicedIds, onPracticeWord }: BaoYenV
               <span>{item.emoji}</span>
               <span>{item.label}</span>
               <span
-                className="text-[10px] font-black px-1.5 py-0.5 rounded-full leading-none"
+                className="text-sm font-black px-1.5 py-0.5 rounded-full leading-none"
                 style={
                   active
                     ? { backgroundColor: "rgba(255,255,255,0.25)", color: "#FFFFFF" }
@@ -173,7 +173,7 @@ export default function BaoYenVocabTab({ practicedIds, onPracticeWord }: BaoYenV
                   >
                     {word.en}
                   </p>
-                  <p className="text-[11px] sm:text-xs text-text-light font-semibold mt-0.5">{word.vi}</p>
+                  <p className="text-sm sm:text-xs text-text-light font-semibold mt-0.5">{word.vi}</p>
                 </div>
               </motion.button>
 
@@ -205,7 +205,7 @@ export default function BaoYenVocabTab({ practicedIds, onPracticeWord }: BaoYenV
         })}
       </div>
 
-      <p className="text-[11px] sm:text-xs text-text-light font-semibold mt-3 leading-relaxed">
+      <p className="text-sm sm:text-xs text-text-light font-semibold mt-3 leading-relaxed">
         💡 Bố mẹ có thể chỉ vào hình và hỏi{" "}
         <span className="font-extrabold text-purple-700">What animal is it?</span> – Bảo Yến trả lời{" "}
         <span className="font-extrabold text-purple-700">It&apos;s a ...</span> nhé!

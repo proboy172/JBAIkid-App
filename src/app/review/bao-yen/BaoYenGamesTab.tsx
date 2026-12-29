@@ -47,7 +47,7 @@ export default function BaoYenGamesTab({
         className="text-base sm:text-lg font-black text-slate-800 mt-5 flex items-center gap-1.5"
         style={{ fontFamily: "var(--font-heading)" }}
       >
-        🎯 Trò chơi cô giao <span className="text-[11px] sm:text-xs font-bold text-text-light">(mở tab mới)</span>
+        🎯 Trò chơi cô giao <span className="text-sm sm:text-xs font-bold text-text-light">(mở tab mới)</span>
       </h3>
       <div className="space-y-2.5 mt-2.5">
         {BAO_YEN_EXTERNAL_GAMES.map((game, index) => (
@@ -81,7 +81,7 @@ export default function BaoYenGamesTab({
                   {game.title}
                 </span>
                 <span
-                  className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full"
+                  className="text-sm font-extrabold px-1.5 py-0.5 rounded-full"
                   style={{ backgroundColor: game.soft, color: game.accent }}
                 >
                   {game.source}
@@ -102,11 +102,11 @@ export default function BaoYenGamesTab({
         ))}
       </div>
 
-      <p className="text-[11px] sm:text-xs text-text-light font-semibold mt-3 leading-relaxed">
+      <p className="text-sm sm:text-xs text-text-light font-semibold mt-3 leading-relaxed">
         🌐 3 trò chơi của cô mở ở tab mới. Bố mẹ chơi cùng bé nhé; nếu trang có quảng cáo hoặc yêu
         cầu đăng nhập, bố mẹ bỏ qua giúp bé ạ!
       </p>
-      <p className="text-[11px] sm:text-xs text-text-light font-semibold mt-1.5 leading-relaxed">
+      <p className="text-sm sm:text-xs text-text-light font-semibold mt-1.5 leading-relaxed">
         🎧 Trò “Nghe và chọn hình đúng” chơi {BAO_YEN_LISTENING_ROUNDS} câu, mỗi câu đúng nhận 1 ⭐,
         bé có thể chơi lại thoải mái.
       </p>

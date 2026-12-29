@@ -1,30 +1,45 @@
 "use client";
 
-import { useState, useCallback, useEffect, useMemo } from "react";
+import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import BackButton from "@/components/layout/BackButton";
 import { ConfettiOverlay } from "@/components/shared/ConfettiOverlay";
+import { ALL_BADGES } from "@/components/shared/BadgesModal";
 import Mascot from "@/components/shared/Mascot";
 import { getAllTopics, type VocabItem } from "@/data/vocabulary";
 import { useSpeech } from "@/hooks/useSpeech";
 import { useConfetti } from "@/hooks/useConfetti";
 import { useAppStore, type SRSCard, type SRSQuality } from "@/stores/appStore";
 import { Volume2, RotateCcw } from "lucide-react";
-import { playSFX, playRealLifeSound } from "@/utils/soundEffects";
+import { playSFX, playRealLifeSound, speakCheer } from "@/utils/soundEffects";
+
+type ReviewCard = SRSCard & { categoryId: string };
 
 export default function ReviewClient() {
-  const { getDueWords, reviewWord, addStars } = useAppStore();
-  const [dueWords, setDueWords] = useState<SRSCard[]>([]);
+  const { reviewWord, awardDailyStars } = useAppStore();
+  const [dueWords, setDueWords] = useState<ReviewCard[]>([]);
+  const [sessionCards, setSessionCards] = useState<ReviewCard[]>([]);
+  const [isReplay, setIsReplay] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [done, setDone] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const [starToast, setStarToast] = useState<number | null>(null);
+  const [badgeToast, setBadgeToast] = useState<string | null>(null);
+  const [sessionStars, setSessionStars] = useState(0);
+  const starTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const badgeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { speak } = useSpeech();
   const { pieces, fire } = useConfetti();
 
   useEffect(() => {
     const loadDueWords = () => {
-      setDueWords(useAppStore.getState().getDueWords());
+      setDueWords(
+        useAppStore.getState().getDueWords().map((card) => ({
+          ...card,
+          categoryId: card.categoryId || "unknown",
+        }))
+      );
       setIsMounted(true);
     };
     if (useAppStore.persist.hasHydrated()) {
@@ -34,10 +49,22 @@ export default function ReviewClient() {
     return useAppStore.persist.onFinishHydration(loadDueWords);
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (starTimerRef.current) clearTimeout(starTimerRef.current);
+      if (badgeTimerRef.current) clearTimeout(badgeTimerRef.current);
+    };
+  }, []);
+
   const allTopics = useMemo(() => getAllTopics(), []);
 
+  // Ưu tiên đúng chủ đề của thẻ SRS để tránh nhầm từ đồng âm (Orange: quả cam vs màu cam)
   const findVocabItem = useCallback(
-    (wordEn: string): VocabItem | undefined => {
+    (categoryId: string, wordEn: string): VocabItem | undefined => {
+      const exact = allTopics
+        .find((t) => t.id === categoryId)
+        ?.items.find((i) => i.en === wordEn);
+      if (exact) return exact;
       for (const topic of allTopics) {
         const item = topic.items.find((i) => i.en === wordEn);
         if (item) return item;
@@ -48,7 +75,16 @@ export default function ReviewClient() {
   );
 
   const currentCard = dueWords[currentIndex];
-  const currentVocab = currentCard ? findVocabItem(currentCard.wordEn) : undefined;
+  const currentVocab = currentCard
+    ? findVocabItem(currentCard.categoryId, currentCard.wordEn)
+    : undefined;
+
+  // Tự đọc to từ tiếng Anh khi xuất hiện thẻ mới
+  useEffect(() => {
+    if (!isMounted || done || !currentVocab) return;
+    const timer = setTimeout(() => speak(currentVocab.en, "en-US"), 350);
+    return () => clearTimeout(timer);
+  }, [currentIndex, isMounted, done, currentVocab, speak]);
 
   const [imageLoading, setImageLoading] = useState(false);
   const [imageError, setImageError] = useState(false);
@@ -64,38 +100,120 @@ export default function ReviewClient() {
   const handleRate = useCallback(
     (quality: SRSQuality) => {
       if (!currentCard) return;
-      reviewWord(currentCard.wordEn, quality);
+      let gained = 0;
 
-      if (quality >= 4) {
-        playSFX("correct");
-        addStars(1);
-        fire();
-      } else if (quality <= 2) {
-        playSFX("boop");
+      if (!isReplay) {
+        const before = useAppStore.getState().unlockedBadges || [];
+        reviewWord(currentCard.wordEn, quality, currentCard.categoryId);
+        setSessionCards((cards) => [...cards, currentCard]);
+
+        if (quality >= 4) {
+          playSFX("correct");
+          gained += awardDailyStars(
+            `review:${currentCard.categoryId}:${currentCard.wordEn}`,
+            1
+          );
+          fire();
+        } else {
+          playSFX("boop");
+        }
+
+        if (currentIndex + 1 >= dueWords.length) {
+          const bonus = awardDailyStars("review:done", 3);
+          gained += bonus;
+          if (bonus > 0) {
+            playSFX("cheer");
+            fire();
+          }
+        }
+
+        if (gained > 0) {
+          setSessionStars((s) => s + gained);
+          setStarToast(gained);
+          if (starTimerRef.current) clearTimeout(starTimerRef.current);
+          starTimerRef.current = setTimeout(() => setStarToast(null), 2200);
+        }
+
+        const newBadgeId = (useAppStore.getState().unlockedBadges || []).find(
+          (id) => !before.includes(id)
+        );
+        if (newBadgeId) {
+          const badge = ALL_BADGES.find((b) => b.id === newBadgeId);
+          setBadgeToast(
+            badge
+              ? `${badge.emoji} Mở khóa huy hiệu: ${badge.title}!`
+              : "🎉 Mở khóa huy hiệu mới!"
+          );
+          if (badgeTimerRef.current) clearTimeout(badgeTimerRef.current);
+          badgeTimerRef.current = setTimeout(() => setBadgeToast(null), 3500);
+          speakCheer("Chúc mừng bé nhận được huy hiệu mới!");
+        }
       } else {
-        playSFX("tap");
+        // Ôn lại trong phiên hiện tại: chỉ luyện tập, không cộng sao hay cập nhật SRS lại
+        playSFX(quality >= 4 ? "correct" : "boop");
       }
 
       if (currentIndex + 1 >= dueWords.length) {
-        addStars(3); // Bonus for finishing all reviews
-        playSFX("cheer");
-        fire();
         setDone(true);
       } else {
         setFlipped(false);
         setCurrentIndex((i) => i + 1);
       }
     },
-    [currentCard, currentIndex, dueWords.length, reviewWord, addStars, fire]
+    [
+      currentCard,
+      currentIndex,
+      dueWords.length,
+      isReplay,
+      reviewWord,
+      awardDailyStars,
+      fire,
+    ]
   );
 
+  // "Kiểm tra lại" phát lại đúng các thẻ vừa ôn, không gọi lại getDueWords()
   const handleRestart = () => {
-    const words = getDueWords();
-    setDueWords(words);
+    const replayCards = sessionCards.length > 0 ? sessionCards : dueWords;
+    setDueWords(replayCards);
+    setIsReplay(true);
+    setSessionStars(0);
     setCurrentIndex(0);
     setFlipped(false);
     setDone(false);
+    playSFX("tap");
   };
+
+  const feedbackOverlay = (
+    <>
+      <AnimatePresence>
+        {starToast !== null && (
+          <motion.div
+            key="star-toast"
+            initial={{ opacity: 0, scale: 0.6, y: -12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8, y: -12 }}
+            className="fixed top-16 left-1/2 -translate-x-1/2 z-[1200] px-5 py-2 rounded-full bg-amber-400 text-amber-950 font-extrabold text-lg shadow-xl"
+            style={{ fontFamily: "var(--font-heading)" }}
+          >
+            +{starToast}⭐
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {badgeToast && (
+          <motion.div
+            key="badge-toast"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 16 }}
+            className="fixed bottom-24 left-1/2 -translate-x-1/2 z-[1200] px-5 py-2.5 rounded-2xl bg-white border-2 border-amber-300 text-text font-bold text-sm shadow-xl max-w-[90vw] text-center"
+          >
+            {badgeToast}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
 
   if (!isMounted) {
     return <div className="min-h-dvh flex flex-col" />;
@@ -122,14 +240,12 @@ export default function ReviewClient() {
           >
             Đã ôn tập xong!
           </h2>
-          <p className="text-xs sm:text-sm text-text-light text-center mt-2 max-w-xs">
+          <p className="text-sm sm:text-base text-text-light text-center mt-2 max-w-xs">
             Hãy học thêm từ mới ở phần Học Từ Vựng nhé. Các từ đã học sẽ tự động xuất hiện ở đây
             khi đến lúc cần ôn lại! 📚
           </p>
         </div>
-        <div className="p-3 flex justify-center shrink-0">
-          <BackButton label="Quay về Home" />
-        </div>
+        <div className="h-2 shrink-0" />
       </div>
     );
   }
@@ -145,6 +261,7 @@ export default function ReviewClient() {
         }}
       >
         <ConfettiOverlay pieces={pieces} />
+        {feedbackOverlay}
         <div className="pt-2 sm:pt-4 pb-2 px-5 relative z-10 shrink-0">
           <BackButton label="Home" />
         </div>
@@ -165,12 +282,18 @@ export default function ReviewClient() {
             <p className="text-base sm:text-lg font-bold mb-1" style={{ fontFamily: "var(--font-heading)" }}>
               Đã ôn {dueWords.length} từ
             </p>
-            <p className="text-xs text-text-light mb-4">+3 ⭐ bonus hoàn thành tất cả!</p>
+            <p className="text-sm text-text-light mb-4">
+              {sessionStars > 0
+                ? `+${sessionStars} ⭐ đã cộng cho bé hôm nay!`
+                : isReplay
+                ? "Bé ôn lại rất giỏi! Chơi thêm để nhớ lâu hơn nhé 💪"
+                : "⭐ Hôm nay bé đã nhận đủ sao ôn tập rồi!"}
+            </p>
 
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={handleRestart}
-              className="px-6 py-2.5 rounded-2xl text-white text-base font-bold shadow-lg mb-2 flex items-center justify-center gap-2 mx-auto cursor-pointer"
+              className="px-6 min-h-[52px] rounded-2xl text-white text-base font-bold shadow-lg mb-2 flex items-center justify-center gap-2 mx-auto cursor-pointer"
               style={{
                 background: "linear-gradient(135deg, #34D399, #38BDF8)",
                 fontFamily: "var(--font-heading)",
@@ -190,13 +313,14 @@ export default function ReviewClient() {
   return (
     <div className="h-dvh max-h-dvh w-full overflow-hidden flex flex-col justify-between select-none">
       <ConfettiOverlay pieces={pieces} />
+      {feedbackOverlay}
 
       {/* Header */}
       <div className="pt-2 sm:pt-3 pb-1 px-4 sm:px-5 relative z-10 shrink-0">
         <div className="flex items-center justify-between max-w-xl mx-auto w-full">
           <BackButton label="Home" />
           <span
-            className="text-xs sm:text-sm font-bold px-3 py-1 rounded-full glass-card"
+            className="text-sm sm:text-base font-bold px-3 py-1.5 rounded-full glass-card"
             style={{ color: "var(--color-secondary)" }}
           >
             {currentIndex + 1} / {dueWords.length}
@@ -240,7 +364,7 @@ export default function ReviewClient() {
                     {/* Top Mode Toggle + Real Sound */}
                     <div className="w-full flex items-center justify-between gap-1 px-1">
                       {currentVocab.photoUrl ? (
-                        <div className="flex items-center gap-1 bg-slate-100/90 rounded-xl px-2 py-0.5 shadow-inner border border-slate-200 text-[10px] font-bold text-slate-600">
+                        <div className="flex items-center gap-1 bg-slate-100/90 rounded-xl px-2 py-1 shadow-inner border border-slate-200 text-sm font-bold text-slate-600">
                           <span>📸 Ảnh thật</span>
                         </div>
                       ) : (
@@ -254,7 +378,7 @@ export default function ReviewClient() {
                             e.stopPropagation();
                             playRealLifeSound(currentVocab.realSoundType, currentVocab.realSound);
                           }}
-                          className="px-2 py-0.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] sm:text-xs font-bold shadow-sm flex items-center gap-1 transition-all"
+                          className="px-3 py-1.5 min-h-[44px] rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-sm font-bold shadow-sm flex items-center gap-1 transition-all"
                           title="Nghe âm thanh thực tế"
                         >
                           <span className="animate-bounce">🔊</span>
@@ -292,7 +416,7 @@ export default function ReviewClient() {
                       >
                         {currentVocab.en}
                       </h2>
-                      <p className="text-[11px] text-text-light mt-0.5">👆 Chạm để xem đáp án</p>
+                      <p className="text-sm text-text-light mt-0.5">👆 Chạm để xem đáp án</p>
                     </div>
                   </div>
 
@@ -321,7 +445,7 @@ export default function ReviewClient() {
                       >
                         {currentVocab.en}
                       </h2>
-                      <p className="text-[11px] sm:text-xs text-text-light font-mono">{currentVocab.phonetic}</p>
+                      <p className="text-sm text-text-light font-mono">{currentVocab.phonetic}</p>
                       <p className="text-sm sm:text-base font-bold text-purple-700" style={{ fontFamily: "var(--font-heading)" }}>
                         {currentVocab.vi}
                       </p>
@@ -330,11 +454,11 @@ export default function ReviewClient() {
                     {/* Bilingual practical sentence */}
                     {currentVocab.exampleSentenceEn && (
                       <div className="w-full max-w-[260px] p-1.5 rounded-xl bg-purple-50/90 border border-purple-100 text-center mb-0.5">
-                        <p className="text-[11px] sm:text-xs font-semibold text-purple-950 leading-snug">
+                        <p className="text-sm font-semibold text-purple-950 leading-snug">
                           {currentVocab.exampleSentenceEn}
                         </p>
                         {currentVocab.exampleSentenceVi && (
-                          <p className="text-[10px] text-purple-700/80 mt-0.5 leading-tight">
+                          <p className="text-sm text-purple-700/80 mt-0.5 leading-tight">
                             {currentVocab.exampleSentenceVi}
                           </p>
                         )}
@@ -355,15 +479,15 @@ export default function ReviewClient() {
                       playSFX("tap");
                       speak(currentVocab.en, "en-US");
                     }}
-                    className="bubble-btn w-11 h-11 sm:w-12 sm:h-12 shadow-md"
+                    className="bubble-btn w-14 h-14 sm:w-16 sm:h-16 shadow-md"
                     style={{ background: "linear-gradient(135deg, #C084FC, #818CF8)" }}
                   >
-                    <Volume2 size={22} className="text-white relative z-10" />
+                    <Volume2 size={24} className="text-white relative z-10" />
                   </motion.button>
                 </div>
 
-                {/* Rating buttons */}
-                <div className="w-full min-h-[64px] flex flex-col justify-center">
+                {/* Hai nút tự đánh giá đơn giản, vùng chạm lớn */}
+                <div className="w-full min-h-[132px] flex flex-col justify-center">
                   <AnimatePresence mode="wait">
                     {flipped ? (
                       <motion.div
@@ -371,45 +495,35 @@ export default function ReviewClient() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
-                        className="w-full flex flex-col gap-1"
+                        className="w-full flex flex-col gap-2"
                       >
                         <p
-                          className="text-center text-[11px] font-bold text-text-light"
+                          className="text-center text-sm font-bold text-text-light"
                           style={{ fontFamily: "var(--font-heading)" }}
                         >
                           Bé nhớ từ này không?
                         </p>
-                        <div className="grid grid-cols-3 gap-1.5 w-full">
-                          <motion.button
-                            whileTap={{ scale: 0.92 }}
-                            onClick={() => handleRate(1)}
-                            className="py-1.5 sm:py-2 rounded-xl font-bold text-[11px] sm:text-xs border-2 border-red-200 bg-red-50 text-red-600"
-                            style={{ fontFamily: "var(--font-heading)" }}
-                          >
-                            😵 Quên rồi
-                          </motion.button>
-                          <motion.button
-                            whileTap={{ scale: 0.92 }}
-                            onClick={() => handleRate(3)}
-                            className="py-1.5 sm:py-2 rounded-xl font-bold text-[11px] sm:text-xs border-2 border-yellow-200 bg-yellow-50 text-yellow-700"
-                            style={{ fontFamily: "var(--font-heading)" }}
-                          >
-                            🤔 Hơi khó
-                          </motion.button>
-                          <motion.button
-                            whileTap={{ scale: 0.92 }}
-                            onClick={() => handleRate(5)}
-                            className="py-1.5 sm:py-2 rounded-xl font-bold text-[11px] sm:text-xs border-2 border-green-200 bg-green-50 text-green-700"
-                            style={{ fontFamily: "var(--font-heading)" }}
-                          >
-                            😎 Dễ ợt!
-                          </motion.button>
-                        </div>
+                        <motion.button
+                          whileTap={{ scale: 0.95 }}
+                          onClick={() => handleRate(5)}
+                          className="w-full min-h-[56px] rounded-2xl font-extrabold text-base sm:text-lg border-2 border-green-300 bg-green-50 text-green-700 shadow-sm"
+                          style={{ fontFamily: "var(--font-heading)" }}
+                        >
+                          😎 Con nhớ rồi
+                        </motion.button>
+                        <motion.button
+                          whileTap={{ scale: 0.95 }}
+                          onClick={() => handleRate(2)}
+                          className="w-full min-h-[56px] rounded-2xl font-extrabold text-base sm:text-lg border-2 border-amber-300 bg-amber-50 text-amber-800 shadow-sm"
+                          style={{ fontFamily: "var(--font-heading)" }}
+                        >
+                          💪 Chưa nhớ
+                        </motion.button>
                       </motion.div>
                     ) : (
                       <p
                         key="hint"
-                        className="text-center text-xs text-text-light/80 italic py-2"
+                        className="text-center text-sm text-text-light/80 italic py-2"
                         style={{ fontFamily: "var(--font-heading)" }}
                       >
                         Chạm vào thẻ để lật xem đáp án

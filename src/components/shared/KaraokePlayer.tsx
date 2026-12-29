@@ -39,6 +39,8 @@ interface KaraokePlayerProps {
   onToggleFavorite?: () => void;
   onSelectSong?: (newSong: Song) => void;
   randomMode?: boolean;
+  /** Giữ gợi ý đúng kho Anh / Việt khi đang ở tab riêng */
+  language?: "en" | "vi";
 }
 
 export default function KaraokePlayer({
@@ -48,11 +50,13 @@ export default function KaraokePlayer({
   onToggleFavorite,
   onSelectSong,
   randomMode = false,
+  language,
 }: KaraokePlayerProps) {
-  const { addStars } = useAppStore();
+  const { awardDailyStars } = useAppStore();
   const { speak } = useSpeech();
   const [currentSong, setCurrentSong] = useState<Song>(song);
-  const [hasAwardedStars, setHasAwardedStars] = useState(false);
+  const [starsAwardedThisOpen, setStarsAwardedThisOpen] = useState(false);
+  const [showStarToast, setShowStarToast] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [showLyricsPanel, setShowLyricsPanel] = useState(false);
@@ -61,10 +65,10 @@ export default function KaraokePlayer({
   const [isSongEnded, setIsSongEnded] = useState(false);
   const [showQuickDrawer, setShowQuickDrawer] = useState(false);
   const [playbackError, setPlaybackError] = useState<string | null>(null);
-  const [isAutoPlayNext, setIsAutoPlayNext] = useState(true);
+  // Mặc định TẮT tự phát tiếp để bảo vệ trẻ
+  const [isAutoPlayNext, setIsAutoPlayNext] = useState(false);
   const [iframeKey, setIframeKey] = useState(0);
   const [isLocked, setIsLocked] = useState(false);
-  const [unlockTapCount, setUnlockTapCount] = useState(0);
   const [showHUD, setShowHUD] = useState(false);
   const [historyStack, setHistoryStack] = useState<string[]>([]);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -93,15 +97,46 @@ export default function KaraokePlayer({
   const lastHUDToggleTimeRef = useRef<number>(0);
   const lastUserPlayToggleTimeRef = useRef<number>(0);
   const hudTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const unlockTimerRef = useRef<NodeJS.Timeout | null>(null);
   const currentTimeRef = useRef<number>(0);
   const isPlayingRef = useRef<boolean>(true);
   const showHUDRef = useRef<boolean>(false);
-  const openTimeRef = useRef<number>(Date.now());
+  const isLockedRef = useRef<boolean>(false);
+  const actualMediaPlayingRef = useRef<boolean>(false);
+  const lastPlayingSignalRef = useRef<number>(0);
+  const lastInfoTimeRef = useRef<number | null>(null);
+  const actualPlaySecondsRef = useRef<number>(0);
+  const lastPlayTickAtRef = useRef<number>(0);
+  const starsAwardedRef = useRef<boolean>(false);
+  const starToastTimerRef = useRef<NodeJS.Timeout | null>(null);
   const modalRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const activeLineRef = useRef<HTMLDivElement | null>(null);
+
+  const resetPlaybackAwardState = useCallback(() => {
+    actualMediaPlayingRef.current = false;
+    lastPlayingSignalRef.current = 0;
+    lastInfoTimeRef.current = null;
+    actualPlaySecondsRef.current = 0;
+    lastPlayTickAtRef.current = 0;
+    starsAwardedRef.current = false;
+    setStarsAwardedThisOpen(false);
+    setShowStarToast(false);
+  }, []);
+
+  const awardSongStars = useCallback(() => {
+    if (starsAwardedRef.current) return;
+    const awarded = awardDailyStars(`song:${currentSong.id}`, 5);
+    starsAwardedRef.current = true;
+    if (awarded > 0) {
+      setStarsAwardedThisOpen(true);
+      setShowStarToast(true);
+      playSFX("star");
+      speak("Chúc mừng bé! Bé được 5 sao!", "vi-VN");
+      if (starToastTimerRef.current) clearTimeout(starToastTimerRef.current);
+      starToastTimerRef.current = setTimeout(() => setShowStarToast(false), 3500);
+    }
+  }, [awardDailyStars, currentSong.id, speak]);
 
   const isPhone = deviceType === "phone";
   const isTablet = deviceType === "tablet";
@@ -276,10 +311,9 @@ export default function KaraokePlayer({
     setShowQuickDrawer(false);
     setShowHUD(false);
     setShowLyricsPanel(false);
-    setHasAwardedStars(false);
+    resetPlaybackAwardState();
     setIsPlaying(true);
-    openTimeRef.current = Date.now();
-  }, [song]);
+  }, [song, resetPlaybackAwardState]);
 
   // Auto pause background music when opening song, and resume when closing
   useEffect(() => {
@@ -296,7 +330,7 @@ export default function KaraokePlayer({
       document.body.classList.remove("video-modal-open");
       if (hudTimerRef.current) clearTimeout(hudTimerRef.current);
       if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
-      if (unlockTimerRef.current) clearTimeout(unlockTimerRef.current);
+      if (starToastTimerRef.current) clearTimeout(starToastTimerRef.current);
       try {
         if (screen.orientation && "unlock" in screen.orientation) {
           screen.orientation.unlock();
@@ -308,6 +342,7 @@ export default function KaraokePlayer({
   // Synchronize playing ref
   useEffect(() => {
     isPlayingRef.current = isPlaying;
+    isLockedRef.current = isLocked;
     showHUDRef.current = showHUD;
     if (!isPlaying && !isLocked && !isSongEnded) {
       setShowHUD(true);
@@ -350,11 +385,16 @@ export default function KaraokePlayer({
         videoRef.current.pause();
         setIsPlaying(false);
         isPlayingRef.current = false;
+        actualMediaPlayingRef.current = false;
+        lastPlayTickAtRef.current = 0;
       }
     } else if (iframeRef.current?.contentWindow) {
       setIsPlaying((prev) => {
         const next = !prev;
         isPlayingRef.current = next;
+        actualMediaPlayingRef.current = false;
+        lastPlayTickAtRef.current = 0;
+        if (next) lastPlayingSignalRef.current = 0;
         const cmd = next ? "playVideo" : "pauseVideo";
         try {
           iframeRef.current?.contentWindow?.postMessage(
@@ -504,55 +544,53 @@ export default function KaraokePlayer({
     return { num1: n1, num2: n2, ans: correct, options };
   };
 
-  const handleUnlockTap = () => {
-    const nextCount = unlockTapCount + 1;
-    if (unlockTimerRef.current) clearTimeout(unlockTimerRef.current);
-
-    if (nextCount >= 3) {
-      playSFX("cheer");
-      setUnlockTapCount(3);
-      setTimeout(() => {
-        setIsLocked(false);
-        setUnlockTapCount(0);
-      }, 400);
-    } else {
-      playSFX("boop");
-      setUnlockTapCount(nextCount);
-      unlockTimerRef.current = setTimeout(() => {
-        setUnlockTapCount(0);
-      }, 2500);
-    }
-  };
-
   const toggleLock = (e?: React.MouseEvent) => {
     e?.stopPropagation();
-    playSFX("tap");
-    if (!isLocked) {
-      setIsLocked(true);
-      setUnlockTapCount(0);
-      setParentQuiz(generateQuiz());
-      setShowHUD(false);
-      setShowQuickDrawer(false);
-    } else {
-      handleUnlockTap();
+    if (isLocked) {
+      // Khi đã khóa, chỉ Ba Mẹ trả lời đúng phép tính mới mở được
+      playSFX("boop");
+      return;
     }
+    playSFX("tap");
+    setIsLocked(true);
+    setParentQuiz(generateQuiz());
+    setShowHUD(false);
+    setShowQuickDrawer(false);
   };
 
-  // Award 5 stars automatically after 20 seconds
+  // Award 5 stars only after ~25 seconds of REAL playback, at most once per song per day
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!hasAwardedStars) {
-        addStars(5);
-        setHasAwardedStars(true);
-        playSFX("star");
+    const interval = setInterval(() => {
+      if (
+        starsAwardedRef.current ||
+        isLockedRef.current ||
+        !isPlayingRef.current ||
+        !actualMediaPlayingRef.current ||
+        document.hidden ||
+        Date.now() - lastPlayingSignalRef.current > 5000
+      ) {
+        lastPlayTickAtRef.current = 0;
+        return;
       }
-    }, 20000);
-    return () => clearTimeout(timer);
-  }, [currentSong.id, hasAwardedStars, addStars]);
+      const now = Date.now();
+      if (lastPlayTickAtRef.current === 0) {
+        lastPlayTickAtRef.current = now;
+        return;
+      }
+      const delta = (now - lastPlayTickAtRef.current) / 1000;
+      lastPlayTickAtRef.current = now;
+      if (delta <= 0 || delta > 3) return;
+      actualPlaySecondsRef.current += Math.min(delta, 1.5);
+      if (actualPlaySecondsRef.current >= 25) {
+        awardSongStars();
+      }
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [awardSongStars]);
 
   // Pool of 20 song recommendations
   const [songRecommendations, setSongRecommendations] = useState<RecommendedItem[]>(() =>
-    getRecommendedSongs(currentSong, 20, randomMode).map((s) => ({
+    getRecommendedSongs(currentSong, 20, randomMode, language).map((s) => ({
       id: s.id,
       title: s.title,
       thumbnail: s.youtubeId
@@ -567,7 +605,7 @@ export default function KaraokePlayer({
 
   useEffect(() => {
     setSongRecommendations(
-      getRecommendedSongs(currentSong, 20, randomMode).map((s) => ({
+      getRecommendedSongs(currentSong, 20, randomMode, language).map((s) => ({
         id: s.id,
         title: s.title,
         thumbnail: s.youtubeId
@@ -579,11 +617,11 @@ export default function KaraokePlayer({
         categoryName: "Karaoke Ca Nhạc",
       }))
     );
-  }, [currentSong, randomMode, isEnglishSong]);
+  }, [currentSong, randomMode, isEnglishSong, language]);
 
   const handleRefreshSongRecommendations = () => {
     setSongRecommendations(
-      getRecommendedSongs(currentSong, 20, randomMode).map((s) => ({
+      getRecommendedSongs(currentSong, 20, randomMode, language).map((s) => ({
         id: s.id,
         title: s.title,
         thumbnail: s.youtubeId
@@ -598,11 +636,15 @@ export default function KaraokePlayer({
   };
 
   const handleSongFinished = () => {
-    if (!hasAwardedStars) {
-      addStars(5);
-      setHasAwardedStars(true);
-      playSFX("star");
+    // End-of-song award also requires genuine actual playback
+    if (
+      !document.hidden &&
+      !isLockedRef.current &&
+      Date.now() - lastPlayingSignalRef.current < 10000
+    ) {
+      awardSongStars();
     }
+    actualMediaPlayingRef.current = false;
     setIsSongEnded(true);
     setShowHUD(false);
   };
@@ -618,9 +660,8 @@ export default function KaraokePlayer({
       setShowHUD(false);
       setIsPlaying(true);
       setIframeKey((prev) => prev + 1);
-      setHasAwardedStars(false);
-      openTimeRef.current = Date.now();
-      onSelectSong?.(nextS);
+      resetPlaybackAwardState();
+        onSelectSong?.(nextS);
     }
   };
 
@@ -639,9 +680,8 @@ export default function KaraokePlayer({
         setShowHUD(false);
         setIsPlaying(true);
         setIframeKey((prev) => prev + 1);
-        setHasAwardedStars(false);
-        openTimeRef.current = Date.now();
-        onSelectSong?.(prevS);
+        resetPlaybackAwardState();
+            onSelectSong?.(prevS);
         return;
       }
     }
@@ -678,8 +718,7 @@ export default function KaraokePlayer({
     setShowHUD(false);
     setIsPlaying(true);
     setIframeKey((prev) => prev + 1);
-    setHasAwardedStars(false);
-    openTimeRef.current = Date.now();
+    resetPlaybackAwardState();
     onSelectSong?.(randomSong);
   };
 
@@ -693,22 +732,15 @@ export default function KaraokePlayer({
       videoRef.current.currentTime = 0;
       videoRef.current.play();
     }
-    openTimeRef.current = Date.now();
   };
 
   const handleClose = (e?: React.MouseEvent) => {
     e?.stopPropagation();
     if (isLocked) {
-      handleUnlockTap();
+      playSFX("boop");
       return;
     }
     playSFX("tap");
-    const elapsedSeconds = (Date.now() - openTimeRef.current) / 1000;
-    if (!hasAwardedStars && elapsedSeconds >= 15) {
-      addStars(5);
-      setHasAwardedStars(true);
-      playSFX("star");
-    }
     if (
       document.fullscreenElement ||
       (document as any).webkitFullscreenElement ||
@@ -738,6 +770,14 @@ export default function KaraokePlayer({
       const ct = videoRef.current.currentTime;
       setCurrentTime(ct);
       currentTimeRef.current = ct;
+      const prevCt = lastInfoTimeRef.current;
+      lastInfoTimeRef.current = ct;
+      if (!videoRef.current.paused && !videoRef.current.ended) {
+        actualMediaPlayingRef.current = true;
+        if (prevCt === null || (ct - prevCt > 0 && ct - prevCt < 5)) {
+          lastPlayingSignalRef.current = Date.now();
+        }
+      }
       if (videoRef.current.duration) {
         setDuration(videoRef.current.duration);
       }
@@ -783,50 +823,78 @@ export default function KaraokePlayer({
         }
         if (!data) return;
 
-        // Player Error handling (100, 101, 150, 2, 5)
+        // Player Error handling: only genuine YouTube errors blacklist a song
         if (data.event === "onError") {
+          const errCode = Number(data.info);
+          const isGenuineError = [100, 101, 150, 2, 5].includes(errCode);
           console.warn("YouTube player onError received:", data.info);
-          if (currentSong.youtubeId) {
-            markVideoAsUnplayable(currentSong.youtubeId, `Karaoke YouTube onError code ${data.info}`);
+          actualMediaPlayingRef.current = false;
+          lastPlayTickAtRef.current = 0;
+          if (isGenuineError) {
+            if (currentSong.youtubeId) {
+              markVideoAsUnplayable(currentSong.youtubeId, `Karaoke YouTube onError code ${errCode}`);
+            }
+            setPlaybackError("Bài hát tạm thời không khả dụng");
+            setTimeout(() => {
+              handleNextSongShortcut();
+            }, 1800);
           }
-          setPlaybackError("Bài hát tạm thời không khả dụng");
-          setTimeout(() => {
-            handleNextSongShortcut();
-          }, 1800);
           return;
         }
 
         const isRecentUserToggle = Date.now() - lastUserPlayToggleTimeRef.current < 900;
 
         if (data.event === "onStateChange") {
-          if (!isRecentUserToggle) {
-            if (data.info === 1 || data.info === "1") {
-              setIsPlaying(true);
-              setPlaybackError(null);
-            } else if (data.info === 2 || data.info === "2") {
-              setIsPlaying(false);
-            }
+          const state = data.info;
+          if (state === 1 || state === "1") {
+            if (!isRecentUserToggle) setIsPlaying(true);
+            setPlaybackError(null);
+            actualMediaPlayingRef.current = true;
+            lastPlayingSignalRef.current = Date.now();
+          } else if (state === 2 || state === "2") {
+            if (!isRecentUserToggle) setIsPlaying(false);
+            actualMediaPlayingRef.current = false;
+            lastPlayTickAtRef.current = 0;
+          } else if (state === 3 || state === "3") {
+            actualMediaPlayingRef.current = false;
+            lastPlayTickAtRef.current = 0;
           }
-          if (data.info === 0 || data.info === "0") {
+          if (state === 0 || state === "0") {
+            actualMediaPlayingRef.current = false;
             handleSongFinished();
           }
         }
 
         if (data.event === "infoDelivery" && data.info) {
-          if (!isRecentUserToggle) {
-            if (data.info.playerState === 1 || data.info.playerState === "1") {
-              setIsPlaying(true);
-            } else if (data.info.playerState === 2 || data.info.playerState === "2") {
-              setIsPlaying(false);
-            }
+          const ps = data.info.playerState;
+          if (ps === 1 || ps === "1") {
+            if (!isRecentUserToggle) setIsPlaying(true);
+            actualMediaPlayingRef.current = true;
+            lastPlayingSignalRef.current = Date.now();
+          } else if (ps === 2 || ps === "2") {
+            if (!isRecentUserToggle) setIsPlaying(false);
+            actualMediaPlayingRef.current = false;
+            lastPlayTickAtRef.current = 0;
+          } else if (ps === 3 || ps === "3") {
+            actualMediaPlayingRef.current = false;
+            lastPlayTickAtRef.current = 0;
           }
-          if (data.info.playerState === 0 || data.info.playerState === "0") {
+          if (ps === 0 || ps === "0") {
+            actualMediaPlayingRef.current = false;
             handleSongFinished();
           }
 
           const ct = data.info.currentTime;
           const dur = data.info.duration;
           if (typeof ct === "number") {
+            const prevCt = lastInfoTimeRef.current;
+            const ctDelta = prevCt === null ? 0 : ct - prevCt;
+            lastInfoTimeRef.current = ct;
+            if (ctDelta > 0 && ctDelta < 5 && actualMediaPlayingRef.current) {
+              lastPlayingSignalRef.current = Date.now();
+            } else if (ctDelta < -1) {
+              lastPlayTickAtRef.current = 0;
+            }
             currentTimeRef.current = ct;
             setCurrentTime(ct);
           }
@@ -925,13 +993,13 @@ export default function KaraokePlayer({
             </div>
             <div className="min-w-0 flex-1 overflow-hidden">
               <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/20 text-amber-300 truncate">
+                <span className="text-sm font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/20 text-amber-300 truncate">
                   {isEnglishSong ? "English Nursery" : "Bài Hát Thiếu Nhi"}
                 </span>
-                <span className="text-[11px] text-white/70">Karaoke Lời Nhạc</span>
+                <span className="text-sm text-white/70">Karaoke Lời Nhạc</span>
               </div>
               <h2
-                className="text-white text-xs sm:text-sm md:text-base font-bold truncate drop-shadow-md leading-tight mt-0.5"
+                className="text-white text-sm md:text-base font-bold truncate drop-shadow-md leading-tight mt-0.5"
                 style={{ fontFamily: "var(--font-heading)" }}
                 title={currentSong.title}
               >
@@ -947,7 +1015,7 @@ export default function KaraokePlayer({
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.92 }}
               onClick={handleRandomSurprise}
-              className="px-3 py-1.5 rounded-full border border-amber-400/40 bg-gradient-to-r from-amber-400/20 to-orange-500/20 text-amber-300 hover:bg-amber-400/30 text-xs font-bold flex items-center gap-1 transition-all cursor-pointer"
+              className="min-h-[44px] px-3 py-2 rounded-full border border-amber-400/40 bg-gradient-to-r from-amber-400/20 to-orange-500/20 text-amber-300 hover:bg-amber-400/30 text-sm font-bold flex items-center gap-1 transition-all cursor-pointer"
             >
               <span>🎲</span>
               <span>Ngẫu nhiên</span>
@@ -960,7 +1028,7 @@ export default function KaraokePlayer({
                 playSFX("tap");
                 setShowLyricsPanel(!showLyricsPanel);
               }}
-              className={`px-3 py-1.5 rounded-full border text-xs font-bold flex items-center gap-1 transition-all cursor-pointer shadow-sm ${
+              className={`min-h-[44px] px-3 py-2 rounded-full border text-sm font-bold flex items-center gap-1 transition-all cursor-pointer shadow-sm ${
                 showLyricsPanel
                   ? "bg-amber-400 text-slate-950 border-amber-300 font-black"
                   : "bg-white/20 text-white border-white/30 hover:bg-white/30"
@@ -977,7 +1045,7 @@ export default function KaraokePlayer({
                 playSFX("tap");
                 toggleFullscreen();
               }}
-              className="w-9 h-9 rounded-full border border-white/25 bg-white/20 text-amber-300 flex items-center justify-center hover:bg-white/30 cursor-pointer"
+              className="w-11 h-11 rounded-full border border-white/25 bg-white/20 text-amber-300 flex items-center justify-center hover:bg-white/30 cursor-pointer"
               title="Toàn màn hình"
             >
               {isFullMode ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
@@ -990,7 +1058,7 @@ export default function KaraokePlayer({
                 playSFX("tap");
                 onToggleFavorite?.();
               }}
-              className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+              className={`w-11 h-11 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
                 isFavorite
                   ? "bg-red-500/30 border-red-400 text-red-400"
                   : "bg-white/20 border-white/25 text-white/70 hover:bg-white/30"
@@ -1003,7 +1071,7 @@ export default function KaraokePlayer({
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={toggleLock}
-              className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+              className={`w-11 h-11 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
                 isLocked
                   ? "bg-amber-500 text-slate-950 border-amber-300"
                   : "bg-white/20 border-white/25 text-white/70 hover:bg-white/30"
@@ -1015,7 +1083,7 @@ export default function KaraokePlayer({
 
             <button
               onClick={handleClose}
-              className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 border border-white/30 flex items-center justify-center text-white cursor-pointer"
+              className="w-11 h-11 rounded-full bg-white/20 hover:bg-white/30 border border-white/30 flex items-center justify-center text-white cursor-pointer"
               title="Đóng bài hát"
             >
               <X size={18} strokeWidth={2.5} />
@@ -1038,7 +1106,7 @@ export default function KaraokePlayer({
             <button
               type="button"
               onClick={handleClose}
-              className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 active:scale-90 text-white flex items-center justify-center border border-white/20 shadow-md cursor-pointer shrink-0 transition-transform"
+              className="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 active:scale-90 text-white flex items-center justify-center border border-white/20 shadow-md cursor-pointer shrink-0 transition-transform"
               title="Quay lại / Đóng bài hát"
             >
               <ChevronDown size={22} className="text-white" />
@@ -1050,14 +1118,14 @@ export default function KaraokePlayer({
 
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 truncate max-w-[120px]">
+                <span className="text-sm font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 truncate max-w-[120px]">
                   {isEnglishSong ? "English" : "Tiếng Việt"}
                 </span>
-                <span className="text-[10px] text-white/60 truncate">
+                <span className="text-sm text-white/60 truncate">
                   Karaoke Bé Hát
                 </span>
               </div>
-              <h2 className="text-white text-xs font-bold truncate mt-0.5" title={currentSong.title}>
+              <h2 className="text-white text-sm font-bold truncate mt-0.5" title={currentSong.title}>
                 {currentSong.title}
               </h2>
             </div>
@@ -1071,11 +1139,11 @@ export default function KaraokePlayer({
                 playSFX("tap");
                 toggleFullscreen();
               }}
-              className="px-2.5 py-1.5 rounded-full bg-gradient-to-r from-amber-400/20 to-orange-500/20 border border-amber-400/40 text-amber-300 font-bold text-xs flex items-center gap-1 active:scale-95 transition-transform cursor-pointer shadow-sm"
+              className="min-h-[44px] px-3 py-2 rounded-full bg-gradient-to-r from-amber-400/20 to-orange-500/20 border border-amber-400/40 text-amber-300 font-bold text-sm flex items-center gap-1 active:scale-95 transition-transform cursor-pointer shadow-sm"
               title="Phóng to rạp chiếu xoay ngang"
             >
               <Maximize2 size={13} />
-              <span className="text-[11px] font-bold">Rạp chiếu</span>
+              <span className="text-sm font-bold">Rạp chiếu</span>
             </button>
 
             <button
@@ -1085,7 +1153,7 @@ export default function KaraokePlayer({
                 playSFX("tap");
                 onToggleFavorite?.();
               }}
-              className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+              className={`w-11 h-11 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
                 isFavorite
                   ? "bg-red-500/30 border-red-400 text-red-400"
                   : "bg-white/15 border-white/20 text-white/70"
@@ -1138,7 +1206,7 @@ export default function KaraokePlayer({
             <iframe
               ref={iframeRef}
               key={`${currentSong.id}-${iframeKey}`}
-              src={`https://www.youtube.com/embed/${currentSong.youtubeId}?autoplay=1&controls=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&fs=0&disablekb=1&origin=${typeof window !== "undefined" ? encodeURIComponent(window.location.origin) : ""}`}
+              src={`https://www.youtube-nocookie.com/embed/${currentSong.youtubeId}?autoplay=1&controls=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&fs=0&disablekb=1&origin=${typeof window !== "undefined" ? encodeURIComponent(window.location.origin) : ""}`}
               title={currentSong.title}
               sandbox="allow-scripts allow-same-origin allow-presentation"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -1157,8 +1225,19 @@ export default function KaraokePlayer({
               controls={false}
               onTimeUpdate={handleTimeUpdate}
               onEnded={handleSongFinished}
-              onPlay={() => setIsPlaying(true)}
-              onPause={() => setIsPlaying(false)}
+              onPlay={() => {
+                setIsPlaying(true);
+                actualMediaPlayingRef.current = true;
+                lastPlayingSignalRef.current = Date.now();
+                lastInfoTimeRef.current = null;
+                lastPlayTickAtRef.current = 0;
+                setPlaybackError(null);
+              }}
+              onPause={() => {
+                setIsPlaying(false);
+                actualMediaPlayingRef.current = false;
+                lastPlayTickAtRef.current = 0;
+              }}
               className={`absolute inset-0 w-full h-full object-contain bg-black transition-transform duration-300 origin-center ${
                 isFullMode && videoScaleMode === "fill" ? "scale-[1.25] sm:scale-[1.18]" : "scale-100"
               }`}
@@ -1202,7 +1281,7 @@ export default function KaraokePlayer({
                 <span className="text-lg sm:text-xl font-black tracking-tight" style={{ fontFamily: "var(--font-heading)" }}>
                   {doubleTapRipple.type === "rewind" ? "-10s" : "+10s"}
                 </span>
-                <span className="text-[10px] font-bold text-white/80">
+                <span className="text-sm font-bold text-white/80">
                   {doubleTapRipple.type === "rewind" ? "Tua lùi 10s" : "Tua tới 10s"}
                 </span>
               </motion.div>
@@ -1219,7 +1298,7 @@ export default function KaraokePlayer({
                 setShowQuickDrawer(true);
                 setShowHUD(false);
               }}
-              className={`absolute right-2.5 sm:right-4 z-35 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 hover:from-amber-300 hover:to-orange-400 active:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm flex items-center gap-1.5 shadow-[0_6px_25px_rgba(245,158,11,0.65)] border-2 border-amber-200/90 active:scale-95 transition-all select-none cursor-pointer backdrop-blur-md ${
+              className={`absolute right-2.5 sm:right-4 z-35 min-h-[44px] px-3 sm:px-4 py-2 rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 hover:from-amber-300 hover:to-orange-400 active:bg-amber-300 text-slate-950 font-black text-sm flex items-center gap-1.5 shadow-[0_6px_25px_rgba(245,158,11,0.65)] border-2 border-amber-200/90 active:scale-95 transition-all select-none cursor-pointer backdrop-blur-md ${
                 showHUD ? "bottom-14 sm:bottom-18" : "bottom-2.5 sm:bottom-4"
               }`}
               title="Mở danh sách bài hát gợi ý tiếp theo"
@@ -1259,7 +1338,7 @@ export default function KaraokePlayer({
                     <button
                       type="button"
                       onClick={handleClose}
-                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-black/80 active:scale-90 text-white flex items-center justify-center border border-white/25 shadow-lg transition-transform cursor-pointer shrink-0"
+                      className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/80 active:scale-90 text-white flex items-center justify-center border border-white/25 shadow-lg transition-transform cursor-pointer shrink-0"
                       style={{ touchAction: "manipulation" }}
                       title="Đóng bài hát"
                     >
@@ -1267,10 +1346,10 @@ export default function KaraokePlayer({
                     </button>
 
                     <div className="min-w-0">
-                      <h3 className="text-white text-xs sm:text-sm font-extrabold truncate drop-shadow-md">
+                      <h3 className="text-white text-sm font-extrabold truncate drop-shadow-md">
                         {currentSong.title}
                       </h3>
-                      <span className="text-[10px] text-amber-300 font-bold block truncate">
+                      <span className="text-sm text-amber-300 font-bold block truncate">
                         {isEnglishSong ? "English Nursery" : "Bài Hát Thiếu Nhi"}
                       </span>
                     </div>
@@ -1286,7 +1365,7 @@ export default function KaraokePlayer({
                           playSFX("tap");
                           setVideoScaleMode((prev) => (prev === "fit" ? "fill" : "fit"));
                         }}
-                        className={`px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full border text-[11px] sm:text-xs font-bold flex items-center gap-1 shadow-md transition-all active:scale-95 cursor-pointer ${
+                        className={`min-h-[44px] px-3 py-2 rounded-full border text-sm font-bold flex items-center gap-1 shadow-md transition-all active:scale-95 cursor-pointer ${
                           videoScaleMode === "fill"
                             ? "bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 border-amber-300 font-black shadow-amber-400/30"
                             : "bg-black/60 hover:bg-black/80 text-white border-white/25"
@@ -1316,7 +1395,7 @@ export default function KaraokePlayer({
                           playSFX("tap");
                           setIsForceLandscape(false);
                         }}
-                        className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 hover:bg-cyan-500/30 active:scale-90 text-[11px] sm:text-xs font-bold flex items-center gap-1 cursor-pointer transition-transform"
+                        className="min-h-[44px] px-3 py-2 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 hover:bg-cyan-500/30 active:scale-90 text-sm font-bold flex items-center gap-1 cursor-pointer transition-transform"
                         title="Xoay lại màn hình dọc"
                       >
                         <RotateCcw size={13} />
@@ -1327,7 +1406,7 @@ export default function KaraokePlayer({
                     <button
                       type="button"
                       onClick={toggleLock}
-                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-black/80 active:scale-90 text-white flex items-center justify-center border border-white/25 shadow-lg transition-transform cursor-pointer"
+                      className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/80 active:scale-90 text-white flex items-center justify-center border border-white/25 shadow-lg transition-transform cursor-pointer"
                       style={{ touchAction: "manipulation" }}
                       title="Khóa màn hình"
                     >
@@ -1341,7 +1420,7 @@ export default function KaraokePlayer({
                         playSFX("tap");
                         toggleFullscreen();
                       }}
-                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-black/80 active:scale-90 text-amber-300 flex items-center justify-center border border-white/25 shadow-lg transition-transform cursor-pointer"
+                      className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/80 active:scale-90 text-amber-300 flex items-center justify-center border border-white/25 shadow-lg transition-transform cursor-pointer"
                       style={{ touchAction: "manipulation" }}
                       title={isFullMode ? "Thu nhỏ" : "Toàn màn hình"}
                     >
@@ -1351,11 +1430,11 @@ export default function KaraokePlayer({
                 </div>
 
                 {/* Center Big Controls Row */}
-                <div className="flex items-center justify-center gap-2.5 sm:gap-6 my-auto pointer-events-auto z-10">
+                <div className="flex items-center justify-center gap-1.5 sm:gap-6 my-auto pointer-events-auto z-10">
                   <button
                     type="button"
                     onClick={handlePreviousSong}
-                    className="w-10 h-10 sm:w-13 sm:h-13 rounded-full bg-black/60 hover:bg-black/80 active:scale-90 text-white flex items-center justify-center shadow-xl border border-white/30 backdrop-blur-md cursor-pointer transition-transform"
+                    className="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-black/60 hover:bg-black/80 active:scale-90 text-white flex items-center justify-center shadow-xl border border-white/30 backdrop-blur-md cursor-pointer transition-transform"
                     style={{ touchAction: "manipulation" }}
                     title="Bài trước"
                   >
@@ -1368,19 +1447,19 @@ export default function KaraokePlayer({
                       e.stopPropagation();
                       handleSkipSeconds(-10);
                     }}
-                    className="w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/80 active:scale-90 text-white flex flex-col items-center justify-center border border-white/30 backdrop-blur-md cursor-pointer transition-transform"
+                    className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-black/60 hover:bg-black/80 active:scale-90 text-white flex flex-col items-center justify-center border border-white/30 backdrop-blur-md cursor-pointer transition-transform"
                     style={{ touchAction: "manipulation" }}
                     title="Tua lùi 10s"
                   >
                     <RotateCcw size={15} />
-                    <span className="text-[8px] sm:text-[9px] font-black leading-none mt-0.5">-10s</span>
+                    <span className="text-sm font-black leading-none mt-0.5">-10s</span>
                   </button>
 
                   {/* Giant Central Play / Pause Button with Instant Visual Feedback */}
                   <button
                     type="button"
                     onClick={togglePlayPause}
-                    className={`w-14 h-14 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-full flex items-center justify-center text-white border-4 border-white transition-all cursor-pointer ${
+                    className={`w-16 h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-full flex items-center justify-center text-white border-4 border-white transition-all cursor-pointer ${
                       isPlaying
                         ? "bg-gradient-to-tr from-cyan-500 via-sky-400 to-blue-600 shadow-[0_0_35px_rgba(6,182,212,0.7)] active:scale-90"
                         : "bg-gradient-to-tr from-amber-400 via-orange-400 to-amber-500 shadow-[0_0_45px_rgba(251,191,36,0.85)] animate-pulse active:scale-90"
@@ -1401,18 +1480,18 @@ export default function KaraokePlayer({
                       e.stopPropagation();
                       handleSkipSeconds(10);
                     }}
-                    className="w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-black/80 active:scale-90 text-white flex flex-col items-center justify-center border border-white/30 backdrop-blur-md cursor-pointer transition-transform"
+                    className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-black/60 hover:bg-black/80 active:scale-90 text-white flex flex-col items-center justify-center border border-white/30 backdrop-blur-md cursor-pointer transition-transform"
                     style={{ touchAction: "manipulation" }}
                     title="Tua tới 10s"
                   >
                     <RotateCw size={15} />
-                    <span className="text-[8px] sm:text-[9px] font-black leading-none mt-0.5">+10s</span>
+                    <span className="text-sm font-black leading-none mt-0.5">+10s</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleNextSongShortcut}
-                    className="w-10 h-10 sm:w-13 sm:h-13 rounded-full bg-black/60 hover:bg-black/80 active:scale-90 text-white flex items-center justify-center shadow-xl border border-white/30 backdrop-blur-md cursor-pointer transition-transform"
+                    className="w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-black/60 hover:bg-black/80 active:scale-90 text-white flex items-center justify-center shadow-xl border border-white/30 backdrop-blur-md cursor-pointer transition-transform"
                     style={{ touchAction: "manipulation" }}
                     title="Bài tiếp"
                   >
@@ -1422,12 +1501,12 @@ export default function KaraokePlayer({
 
                 {/* Bottom Scrubber & Time Bar */}
                 <div className="w-full pointer-events-auto z-10 flex flex-col gap-1">
-                  <div className="flex items-center justify-between text-[11px] font-bold text-white/90 font-mono select-none px-1">
+                  <div className="flex items-center justify-between text-sm font-bold text-white/90 font-mono select-none px-1">
                     <span className="px-1.5 py-0.5 rounded bg-black/70 border border-white/10">
                       {formatTime(isScrubbing ? scrubTime : currentTime)}
                     </span>
                     {isScrubbing && (
-                      <span className="px-2 py-0.5 rounded-full bg-cyan-500 text-slate-950 font-black animate-pulse text-[10px]">
+                      <span className="px-2 py-0.5 rounded-full bg-cyan-500 text-slate-950 font-black animate-pulse text-sm">
                         Đang kéo: {formatTime(scrubTime)}
                       </span>
                     )}
@@ -1476,18 +1555,13 @@ export default function KaraokePlayer({
             )}
           </AnimatePresence>
 
-          {/* Toddler Lock Screen Overlay */}
+          {/* Parental Lock Screen Overlay */}
           {isLocked && (
-            <div
-              onClick={handleUnlockTap}
-              className="absolute inset-0 z-50 bg-black/90 flex flex-col items-center justify-center backdrop-blur-md cursor-pointer select-none p-4"
-            >
+            <div className="absolute inset-0 z-50 bg-black/90 flex flex-col items-center justify-center backdrop-blur-md select-none p-4">
               <motion.div
-                key={unlockTapCount}
                 initial={{ scale: 0.9, opacity: 0.8 }}
                 animate={{ scale: 1, opacity: 1 }}
-                onClick={(e) => e.stopPropagation()}
-                className="bg-slate-900 border-2 border-amber-400 rounded-3xl p-5 max-w-sm w-full text-center shadow-[0_0_50px_rgba(251,191,36,0.35)] flex flex-col items-center gap-3 cursor-default"
+                className="bg-slate-900 border-2 border-amber-400 rounded-3xl p-5 max-w-sm w-full text-center shadow-[0_0_50px_rgba(251,191,36,0.35)] flex flex-col items-center gap-3"
               >
                 <div className="w-14 h-14 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 border-2 border-amber-300 flex items-center justify-center text-slate-950 shadow-inner">
                   <Lock size={26} strokeWidth={2.5} />
@@ -1499,9 +1573,9 @@ export default function KaraokePlayer({
 
                 {parentQuiz && (
                   <div className="w-full bg-white/10 rounded-2xl p-3 border border-white/15 my-1">
-                    <div className="text-[11px] font-bold text-amber-300 mb-1 flex items-center justify-center gap-1">
+                    <div className="text-sm font-bold text-amber-300 mb-1 flex items-center justify-center gap-1">
                       <span>🔒 Dành cho Ba Mẹ:</span>
-                      <span className="text-white font-mono text-xs font-black">
+                      <span className="text-white font-mono text-sm font-black">
                         {parentQuiz.num1} × {parentQuiz.num2} = ?
                       </span>
                     </div>
@@ -1513,12 +1587,11 @@ export default function KaraokePlayer({
                             if (opt === parentQuiz.ans) {
                               playSFX("cheer");
                               setIsLocked(false);
-                              setUnlockTapCount(0);
                             } else {
                               playSFX("boop");
                             }
                           }}
-                          className="py-1.5 px-2 rounded-xl bg-white/15 hover:bg-amber-400 hover:text-slate-950 text-white font-black text-sm border border-white/20 transition-all active:scale-95 cursor-pointer font-mono"
+                          className="min-h-[44px] py-2 px-2 rounded-xl bg-white/15 hover:bg-amber-400 hover:text-slate-950 text-white font-black text-sm border border-white/20 transition-all active:scale-95 cursor-pointer font-mono"
                         >
                           {opt}
                         </button>
@@ -1527,29 +1600,9 @@ export default function KaraokePlayer({
                   </div>
                 )}
 
-                <div
-                  onClick={handleUnlockTap}
-                  className="w-full py-2 px-3 rounded-2xl bg-amber-400/15 border border-amber-400/30 cursor-pointer hover:bg-amber-400/25 transition-colors"
-                >
-                  <p className="text-amber-200 text-xs font-bold">
-                    {unlockTapCount === 0 && "Hoặc bé chạm 3 lần để mở khóa"}
-                    {unlockTapCount === 1 && "Chạm thêm 2 lần nữa nhé! ✌️"}
-                    {unlockTapCount === 2 && "Chạm thêm 1 lần nữa là mở nè! ☝️"}
-                    {unlockTapCount >= 3 && "Mở khóa thành công! 🎉"}
-                  </p>
-                  <div className="flex items-center justify-center gap-2.5 mt-2">
-                    {[0, 1, 2].map((dotIdx) => (
-                      <div
-                        key={dotIdx}
-                        className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                          dotIdx < unlockTapCount
-                            ? "bg-amber-400 scale-125 shadow-md shadow-amber-400"
-                            : "bg-white/20 border border-white/30"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                </div>
+                <p className="text-white/80 text-sm leading-relaxed">
+                  Chỉ Ba Mẹ trả lời đúng phép tính mới mở khóa được nhé.
+                </p>
               </motion.div>
             </div>
           )}
@@ -1563,14 +1616,14 @@ export default function KaraokePlayer({
               <h3 className="text-white text-base sm:text-lg font-black mb-1" style={{ fontFamily: "var(--font-heading)" }}>
                 Bài hát tạm thời không khả dụng
               </h3>
-              <p className="text-slate-300 text-xs sm:text-sm max-w-sm mb-4">
+              <p className="text-slate-300 text-sm max-w-sm mb-4">
                 Chủ kênh đã giới hạn hoặc bài hát thay đổi trên YouTube. Đang tự động chuyển bài hát khác cho bé...
               </p>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={handleNextSongShortcut}
-                  className="px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white font-black text-xs sm:text-sm shadow-lg border-2 border-purple-300 active:scale-95 transition-all cursor-pointer flex items-center gap-1.5"
+                  className="min-h-[44px] px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white font-black text-sm shadow-lg border-2 border-purple-300 active:scale-95 transition-all cursor-pointer flex items-center gap-1.5"
                 >
                   <SkipForward size={16} />
                   <span>Nghe bài tiếp theo</span>
@@ -1578,7 +1631,7 @@ export default function KaraokePlayer({
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/20 active:scale-95 transition-all cursor-pointer"
+                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/20 active:scale-95 transition-all cursor-pointer"
                 >
                   Đóng
                 </button>
@@ -1586,7 +1639,7 @@ export default function KaraokePlayer({
             </div>
           )}
 
-          {/* YouTube Kids In-Video Recommendation Drawer */}
+          {/* Nội dung chọn lọc từ YouTube: thanh gợi ý bài hát */}
           <YouTubeKidsVideoDrawer
             isOpen={showQuickDrawer}
             onClose={() => setShowQuickDrawer(false)}
@@ -1608,6 +1661,8 @@ export default function KaraokePlayer({
                 onReplay={handleReplay}
                 onClose={handleClose}
                 onRefresh={handleRefreshSongRecommendations}
+                autoNext={isAutoPlayNext}
+                starsEarned={starsAwardedThisOpen ? 5 : 0}
               />
             )}
           </AnimatePresence>
@@ -1620,10 +1675,10 @@ export default function KaraokePlayer({
               <div className="flex items-center gap-2">
                 <span className="text-xl">{currentSong.emoji || "🎵"}</span>
                 <div>
-                  <span className="text-xs font-bold text-amber-300 block" style={{ fontFamily: "var(--font-heading)" }}>
+                  <span className="text-sm font-bold text-amber-300 block" style={{ fontFamily: "var(--font-heading)" }}>
                     Lời Bài Hát & Học Từ
                   </span>
-                  <span className="text-[10px] text-white/60">
+                  <span className="text-sm text-white/60">
                     {isEnglishSong ? "English Nursery" : "Bài Hát Thiếu Nhi"}
                   </span>
                 </div>
@@ -1631,18 +1686,18 @@ export default function KaraokePlayer({
 
               <div className="flex items-center gap-2">
                 <div
-                  className={`px-2.5 py-1 rounded-full text-xs font-black flex items-center gap-1.5 border transition-all ${
-                    hasAwardedStars
+                  className={`px-2.5 py-1 rounded-full text-sm font-black flex items-center gap-1.5 border transition-all ${
+                    starsAwardedThisOpen
                       ? "bg-amber-400/20 text-amber-300 border-amber-400/50"
                       : "bg-white/10 text-white/50 border-white/15"
                   }`}
                 >
-                  <Award size={13} className={hasAwardedStars ? "text-amber-400" : ""} />
-                  <span>{hasAwardedStars ? "+5 ⭐ Đã nhận" : "+5 ⭐ Xem hát"}</span>
+                  <Award size={16} className={starsAwardedThisOpen ? "text-amber-400" : ""} />
+                  <span>{starsAwardedThisOpen ? "+5 ⭐ Đã nhận" : "+5 ⭐ Nghe 25s"}</span>
                 </div>
                 <button
                   onClick={() => setShowLyricsPanel(false)}
-                  className="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-white/70 hover:text-white"
+                  className="w-11 h-11 rounded-lg bg-white/10 hover:bg-white/20 text-white/70 hover:text-white flex items-center justify-center cursor-pointer"
                 >
                   <X size={15} />
                 </button>
@@ -1666,12 +1721,12 @@ export default function KaraokePlayer({
                         <div className="flex-1">
                           <p className="text-sm font-bold leading-snug">{line.text}</p>
                           {showTranslation && line.translation && (
-                            <p className="text-xs text-amber-200/70 mt-1 italic">{line.translation}</p>
+                            <p className="text-sm text-amber-200/70 mt-1 italic">{line.translation}</p>
                           )}
                         </div>
                         <button
                           onClick={() => handleSpeakLine(line.text)}
-                          className="p-1.5 rounded-full bg-white/10 hover:bg-primary text-white shrink-0"
+                          className="w-11 h-11 rounded-full bg-white/10 hover:bg-primary text-white shrink-0 flex items-center justify-center cursor-pointer"
                         >
                           <Volume2 size={13} />
                         </button>
@@ -1695,24 +1750,24 @@ export default function KaraokePlayer({
                 <div className="w-7 h-7 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-base shrink-0">
                   {currentSong.emoji || "🎵"}
                 </div>
-                <span className="text-xs font-bold text-amber-300 truncate">
+                <span className="text-sm font-bold text-amber-300 truncate">
                   {isEnglishSong ? "English Nursery" : "Bài Hát Thiếu Nhi"}
                 </span>
               </div>
 
               <div
-                className={`px-2.5 py-1 rounded-full text-[11px] font-black flex items-center gap-1 border shrink-0 ${
-                  hasAwardedStars
+                className={`px-2.5 py-1 rounded-full text-sm font-black flex items-center gap-1 border shrink-0 ${
+                  starsAwardedThisOpen
                     ? "bg-amber-400/20 text-amber-300 border-amber-400/50"
                     : "bg-white/10 text-white/60 border-white/15"
                 }`}
               >
-                <Award size={12} className={hasAwardedStars ? "text-amber-400" : ""} />
-                <span>{hasAwardedStars ? "+5 ⭐ Đã nhận" : "+5 ⭐ Xem hát"}</span>
+                <Award size={16} className={starsAwardedThisOpen ? "text-amber-400" : ""} />
+                <span>{starsAwardedThisOpen ? "+5 ⭐ Đã nhận" : "+5 ⭐ Nghe 25s"}</span>
               </div>
             </div>
 
-            <h2 className="text-white text-xs sm:text-sm font-extrabold line-clamp-2 leading-snug">
+            <h2 className="text-white text-sm font-extrabold line-clamp-2 leading-snug">
               {currentSong.title}
             </h2>
           </div>
@@ -1724,7 +1779,7 @@ export default function KaraokePlayer({
                 playSFX("tap");
                 onToggleFavorite?.();
               }}
-              className={`px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 border transition-all shrink-0 active:scale-95 ${
+              className={`min-h-[44px] px-3 py-2 rounded-full text-sm font-bold flex items-center gap-1.5 border transition-all shrink-0 active:scale-95 ${
                 isFavorite
                   ? "bg-red-500/30 border-red-400 text-red-400"
                   : "bg-white/10 border-white/20 text-white/80 hover:bg-white/15"
@@ -1739,7 +1794,7 @@ export default function KaraokePlayer({
                 playSFX("tap");
                 setMobileTab("lyrics");
               }}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-black flex items-center gap-1.5 border transition-all shrink-0 active:scale-95 ${
+              className={`min-h-[44px] px-3.5 py-2 rounded-full text-sm font-black flex items-center gap-1.5 border transition-all shrink-0 active:scale-95 ${
                 mobileTab === "lyrics"
                   ? "bg-amber-400 text-slate-950 border-amber-300 shadow-md shadow-amber-400/20"
                   : "bg-white/10 border-white/20 text-white/80"
@@ -1754,7 +1809,7 @@ export default function KaraokePlayer({
                 playSFX("tap");
                 setShowTranslation(!showTranslation);
               }}
-              className={`px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 border transition-all shrink-0 active:scale-95 ${
+              className={`min-h-[44px] px-3 py-2 rounded-full text-sm font-bold flex items-center gap-1.5 border transition-all shrink-0 active:scale-95 ${
                 showTranslation
                   ? "bg-amber-400/20 text-amber-300 border-amber-400/40"
                   : "bg-white/10 text-white/60 border-white/20"
@@ -1771,7 +1826,7 @@ export default function KaraokePlayer({
                 setMobileTab("recs");
                 setShowQuickDrawer(true);
               }}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-black flex items-center gap-1.5 border transition-all shrink-0 active:scale-95 cursor-pointer ${
+              className={`min-h-[44px] px-3.5 py-2 rounded-full text-sm font-black flex items-center gap-1.5 border transition-all shrink-0 active:scale-95 cursor-pointer ${
                 mobileTab === "recs" || showQuickDrawer
                   ? "bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 border-amber-300 shadow-md shadow-amber-400/30"
                   : "bg-white/10 border-white/20 text-white/80 hover:bg-white/15"
@@ -1783,7 +1838,7 @@ export default function KaraokePlayer({
 
             <button
               onClick={handleRandomSurprise}
-              className="px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 border border-amber-400/30 bg-amber-400/10 text-amber-300 shrink-0 active:scale-95"
+              className="min-h-[44px] px-3 py-2 rounded-full text-sm font-bold flex items-center gap-1.5 border border-amber-400/30 bg-amber-400/10 text-amber-300 shrink-0 active:scale-95"
             >
               <span>🎲</span>
               <span>Ngẫu nhiên</span>
@@ -1794,7 +1849,7 @@ export default function KaraokePlayer({
                 playSFX("tap");
                 toggleFullscreen();
               }}
-              className="px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 border border-amber-400/40 bg-gradient-to-r from-amber-400/20 to-orange-500/20 text-amber-300 shrink-0 active:scale-95 shadow-sm"
+              className="min-h-[44px] px-3.5 py-2 rounded-full text-sm font-bold flex items-center gap-1.5 border border-amber-400/40 bg-gradient-to-r from-amber-400/20 to-orange-500/20 text-amber-300 shrink-0 active:scale-95 shadow-sm"
               title="Phóng to rạp chiếu xoay ngang"
             >
               <Maximize2 size={13} />
@@ -1830,14 +1885,14 @@ export default function KaraokePlayer({
                               {line.text}
                             </p>
                             {showTranslation && line.translation && (
-                              <p className="text-xs text-amber-200/75 mt-1 italic font-medium">
+                              <p className="text-sm text-amber-200/75 mt-1 italic font-medium">
                                 {line.translation}
                               </p>
                             )}
                           </div>
                           <button
                             onClick={() => handleSpeakLine(line.text)}
-                            className="p-1.5 rounded-full bg-white/10 hover:bg-primary text-white shrink-0 active:scale-90 transition-all cursor-pointer"
+                            className="w-11 h-11 rounded-full bg-white/10 hover:bg-primary text-white shrink-0 active:scale-90 transition-all cursor-pointer flex items-center justify-center"
                           >
                             <Volume2 size={14} />
                           </button>
@@ -1846,7 +1901,7 @@ export default function KaraokePlayer({
                     ))}
                   </div>
                 ) : (
-                  <div className="text-center py-8 text-white/60 text-xs">
+                  <div className="text-center py-8 text-white/60 text-sm">
                     Đang thưởng thức giai điệu bài hát cùng bé...
                   </div>
                 )}
@@ -1854,7 +1909,7 @@ export default function KaraokePlayer({
                 {/* Vocabulary Cards */}
                 {currentSong.keyVocab && currentSong.keyVocab.length > 0 && (
                   <div className="pt-3 border-t border-white/10">
-                    <span className="text-xs font-bold text-white/90 flex items-center gap-1.5 mb-2">
+                    <span className="text-sm font-bold text-white/90 flex items-center gap-1.5 mb-2">
                       <Sparkles size={14} className="text-yellow-400" />
                       <span>Từ vựng trong bài hát:</span>
                     </span>
@@ -1872,12 +1927,12 @@ export default function KaraokePlayer({
                               <span className="font-bold text-yellow-300 text-sm block leading-none">
                                 {item.en}
                               </span>
-                              <span className="text-xs text-white/80 mt-0.5 block truncate">
+                              <span className="text-sm text-white/80 mt-0.5 block truncate">
                                 {item.vi}
                               </span>
                             </div>
                           </div>
-                          <div className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-white/70 shrink-0">
+                          <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white/70 shrink-0">
                             <Volume2 size={14} />
                           </div>
                         </button>
@@ -1890,9 +1945,9 @@ export default function KaraokePlayer({
 
             {mobileTab === "recs" && (
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold text-white/80 mb-2">
+                <div className="flex items-center justify-between text-sm font-bold text-white/80 mb-2">
                   <span>Bài hát thiếu nhi gợi ý</span>
-                  <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-amber-300">
+                  <label className="flex items-center gap-1.5 cursor-pointer text-sm text-amber-300">
                     <input
                       type="checkbox"
                       checked={isAutoPlayNext}
@@ -1918,18 +1973,18 @@ export default function KaraokePlayer({
                           loading="lazy"
                         />
                         {rec.duration && (
-                          <span className="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/80 text-[9px] font-mono text-white font-bold">
+                          <span className="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/80 text-sm font-mono text-white font-bold">
                             {rec.duration}
                           </span>
                         )}
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <h4 className="text-white text-xs font-bold line-clamp-2 leading-tight mb-1">
+                        <h4 className="text-white text-sm font-bold line-clamp-2 leading-tight mb-1">
                           {rec.title}
                         </h4>
-                        <div className="flex items-center gap-1 text-[10px] text-amber-300">
-                          {renderAvatar(rec.avatarOrEmoji, { alt: rec.channelOrArtist, sizeClass: "w-3.5 h-3.5", textClass: "text-xs" })}
+                        <div className="flex items-center gap-1 text-sm text-amber-300">
+                          {renderAvatar(rec.avatarOrEmoji, { alt: rec.channelOrArtist, sizeClass: "w-3.5 h-3.5", textClass: "text-sm" })}
                           <span className="truncate">{rec.channelOrArtist}</span>
                         </div>
                       </div>
@@ -1941,6 +1996,23 @@ export default function KaraokePlayer({
           </div>
         </div>
       )}
+
+      {/* Friendly +5 Stars Award Feedback */}
+      <AnimatePresence>
+        {showStarToast && (
+          <motion.div
+            initial={{ opacity: 0, y: -14, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -14, scale: 0.9 }}
+            role="status"
+            aria-live="polite"
+            className="absolute top-20 sm:top-24 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-black text-base sm:text-lg shadow-2xl border-2 border-amber-200 flex items-center gap-2 pointer-events-none select-none"
+          >
+            <Award size={22} strokeWidth={2.5} />
+            <span>+5 ⭐ Chúc mừng bé!</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }

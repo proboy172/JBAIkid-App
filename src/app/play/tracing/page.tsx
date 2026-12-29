@@ -11,7 +11,7 @@ import { Volume2, RotateCcw, ChevronRight, ChevronLeft, Sparkles, CheckCircle2 }
 import confetti from "canvas-confetti";
 
 export default function TracingPage() {
-  const { addStars, totalStars } = useAppStore();
+  const { awardDailyStars, totalStars } = useAppStore();
   const { speak } = useSpeech();
   const [tab, setTab] = useState<"letters" | "numbers">("letters");
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -143,7 +143,7 @@ export default function TracingPage() {
     if (pct >= 75 && !isCompleted) {
       setIsCompleted(true);
       playSFX("correct");
-      addStars(3);
+      awardDailyStars(`tracing:${tab}:${currentIndex}`, 3);
       confetti({
         particleCount: 60,
         spread: 70,
@@ -362,7 +362,7 @@ export default function TracingPage() {
                 <h2 className="text-base sm:text-lg font-extrabold text-slate-800 leading-none" style={{ fontFamily: "var(--font-heading)" }}>
                   {currentItem.word}
                 </h2>
-                <p className="text-[11px] text-text-light mt-0.5">{currentItem.title}</p>
+                <p className="text-sm text-text-light mt-0.5">{currentItem.title}</p>
               </div>
             </div>
 
@@ -390,7 +390,7 @@ export default function TracingPage() {
             {/* Clear Button */}
             <button
               onClick={resetCanvas}
-              className="px-3 py-1 rounded-xl bg-white text-slate-700 border border-gray-200 shadow-sm hover:bg-gray-50 active:scale-95 text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer"
+              className="px-3 py-1 rounded-xl bg-white text-slate-700 border border-gray-200 shadow-sm hover:bg-gray-50 active:scale-95 text-sm font-bold flex items-center gap-1 transition-all cursor-pointer"
             >
               <RotateCcw size={12} />
               <span>Xóa vẽ lại</span>
@@ -398,7 +398,7 @@ export default function TracingPage() {
 
             {/* Progress Indicator */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold text-amber-600">{progress}%</span>
+              <span className="text-sm font-bold text-amber-600">{progress}%</span>
               <div className="w-14 h-2 bg-gray-200 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-gradient-to-r from-amber-400 to-yellow-500 rounded-full transition-all duration-300"

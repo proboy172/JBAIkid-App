@@ -69,7 +69,7 @@ export default function GameLockedLearnPrompt({
           transition={{ delay: 0.15 }}
           className="w-full max-w-sm glass-card p-3 sm:p-5 rounded-3xl border-2 border-primary/20 shadow-xl flex flex-col items-center shrink-0"
         >
-          <div className="flex items-center gap-1 text-[11px] font-bold text-primary mb-1 uppercase tracking-wider">
+          <div className="flex items-center gap-1 text-sm font-bold text-primary mb-1 uppercase tracking-wider">
             <Sparkles size={14} />
             <span>Bài học gợi ý tiếp theo</span>
           </div>

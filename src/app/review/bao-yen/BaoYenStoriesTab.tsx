@@ -126,7 +126,7 @@ export default function BaoYenStoriesTab({
       >
         📚 Hai câu chuyện cô giao
       </h2>
-      <p className="text-xs sm:text-sm text-text-light font-semibold mt-1 leading-relaxed">
+      <p className="text-sm text-text-light font-semibold mt-1 leading-relaxed">
         Bé chọn một câu chuyện để xem hoặc luyện đọc nhé!
       </p>
 
@@ -148,12 +148,12 @@ export default function BaoYenStoriesTab({
           </span>
           <span className="flex-1 min-w-0">
             <span
-              className="block text-xs sm:text-sm font-black text-slate-800 leading-tight"
+              className="block text-sm font-black text-slate-800 leading-tight"
               style={{ fontFamily: "var(--font-heading)" }}
             >
               Do you want to be my friend?
             </span>
-            <span className="block text-[10px] sm:text-[11px] text-text-light font-semibold mt-1">
+            <span className="block text-sm text-text-light font-semibold mt-1">
               🎬 Video kể chuyện • {BAO_YEN_FRIEND_STORY.duration}
             </span>
           </span>
@@ -180,12 +180,12 @@ export default function BaoYenStoriesTab({
           </span>
           <span className="flex-1 min-w-0">
             <span
-              className="block text-xs sm:text-sm font-black text-slate-800 leading-tight"
+              className="block text-sm font-black text-slate-800 leading-tight"
               style={{ fontFamily: "var(--font-heading)" }}
             >
               Seagull
             </span>
-            <span className="block text-[10px] sm:text-[11px] text-text-light font-semibold mt-1">
+            <span className="block text-sm text-text-light font-semibold mt-1">
               📖 Luyện đọc tương tác • {slides.length} trang
             </span>
           </span>
@@ -210,13 +210,13 @@ export default function BaoYenStoriesTab({
           {activeStoryId === "friend" ? (
             <>
               <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                <span className="px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 text-[10px] sm:text-[11px] font-extrabold">
+                <span className="px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 text-sm font-extrabold">
                   📖 Truyện 1
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] sm:text-[11px] font-extrabold">
+                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-sm font-extrabold">
                   🎬 YouTube • {BAO_YEN_FRIEND_STORY.duration}
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] sm:text-[11px] font-extrabold">
+                <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-sm font-extrabold">
                   👧 3–7 tuổi
                 </span>
               </div>
@@ -226,7 +226,7 @@ export default function BaoYenStoriesTab({
               >
                 {BAO_YEN_FRIEND_STORY.title}
               </h3>
-              <p className="text-xs sm:text-sm text-text-light font-semibold mt-1 leading-relaxed">
+              <p className="text-sm text-text-light font-semibold mt-1 leading-relaxed">
                 {BAO_YEN_FRIEND_STORY.description}
               </p>
 
@@ -235,7 +235,7 @@ export default function BaoYenStoriesTab({
                 {videoLoaded ? (
                   <iframe
                     className="absolute inset-0 w-full h-full"
-                    src={`https://www.youtube.com/embed/${BAO_YEN_FRIEND_STORY.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+                    src={`https://www.youtube-nocookie.com/embed/${BAO_YEN_FRIEND_STORY.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
                     title={`Câu chuyện ${BAO_YEN_FRIEND_STORY.title}`}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
@@ -260,7 +260,7 @@ export default function BaoYenStoriesTab({
                         <Play size={30} fill="currentColor" className="ml-1" aria-hidden />
                       </span>
                     </span>
-                    <span className="absolute bottom-2.5 left-3 right-3 text-left text-white font-extrabold text-xs sm:text-sm drop-shadow flex items-center gap-1.5">
+                    <span className="absolute bottom-2.5 left-3 right-3 text-left text-white font-extrabold text-sm drop-shadow flex items-center gap-1.5">
                       ▶ Bấm để xem câu chuyện trên YouTube
                     </span>
                   </button>
@@ -268,20 +268,20 @@ export default function BaoYenStoriesTab({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 mt-2">
-                <p className="text-[10px] sm:text-[11px] text-text-light font-semibold">
+                <p className="text-sm text-text-light font-semibold">
                   Video phát từ YouTube, nếu có quảng cáo bố mẹ bỏ qua giúp bé nhé!
                 </p>
                 <a
                   href={`https://www.youtube.com/watch?v=${BAO_YEN_FRIEND_STORY.youtubeId}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[11px] sm:text-xs font-extrabold text-pink-600 hover:text-pink-700 inline-flex items-center gap-1"
+                  className="min-h-[44px] text-sm font-extrabold text-pink-600 hover:text-pink-700 inline-flex items-center gap-1"
                 >
-                  Mở trên YouTube <ExternalLink size={12} aria-hidden />
+                  Mở trên YouTube <ExternalLink size={14} aria-hidden />
                 </a>
               </div>
 
-              <p className="text-[11px] sm:text-xs bg-pink-50 border border-pink-100 text-pink-900 rounded-xl px-3 py-2 font-semibold leading-relaxed mt-3">
+              <p className="text-sm bg-pink-50 border border-pink-100 text-pink-900 rounded-xl px-3 py-2 font-semibold leading-relaxed mt-3">
                 💡 {BAO_YEN_FRIEND_STORY.tip}
               </p>
 
@@ -289,10 +289,10 @@ export default function BaoYenStoriesTab({
               <div className="mt-3 rounded-2xl bg-white/80 border border-purple-100 p-3 sm:p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs sm:text-sm font-extrabold text-slate-700">
+                    <p className="text-sm font-extrabold text-slate-700">
                       🐾 Các bạn động vật trong truyện
                     </p>
-                    <p className="text-[11px] sm:text-xs text-text-light font-semibold mt-0.5">
+                    <p className="text-sm text-text-light font-semibold mt-0.5">
                       Chạm vào từng bạn để nghe câu mẫu “It&apos;s a ...”.
                     </p>
                   </div>
@@ -300,9 +300,9 @@ export default function BaoYenStoriesTab({
                     type="button"
                     whileTap={{ scale: 0.94 }}
                     onClick={handleAskQuestion}
-                    className="shrink-0 px-3 py-1.5 rounded-full bg-purple-600 hover:bg-purple-700 text-white text-[11px] sm:text-xs font-extrabold shadow-sm flex items-center gap-1 cursor-pointer"
+                    className="min-h-[44px] shrink-0 px-3.5 py-2 rounded-full bg-purple-600 hover:bg-purple-700 text-white text-sm font-extrabold shadow-sm flex items-center gap-1 cursor-pointer"
                   >
-                    <Volume2 size={13} aria-hidden /> What animal is it?
+                    <Volume2 size={16} aria-hidden /> What animal is it?
                   </motion.button>
                 </div>
                 <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-2.5">
@@ -315,7 +315,7 @@ export default function BaoYenStoriesTab({
                         whileTap={{ scale: 0.92 }}
                         onClick={() => handleAnimalTap(animal)}
                         aria-label={`Nghe câu It's ${animal.article} ${animal.label}`}
-                        className={`px-2.5 py-1.5 rounded-full border text-xs sm:text-sm font-extrabold flex items-center gap-1 cursor-pointer transition-all ${
+                        className={`min-h-[44px] px-3 py-2 rounded-full border text-sm font-extrabold flex items-center gap-1 cursor-pointer transition-all ${
                           active
                             ? "bg-purple-600 text-white border-purple-600 shadow-sm"
                             : "bg-purple-50 hover:bg-purple-100 text-purple-800 border-purple-200/80"
@@ -332,10 +332,10 @@ export default function BaoYenStoriesTab({
           ) : (
             <>
               <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[10px] sm:text-[11px] font-extrabold">
+                <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 text-sm font-extrabold">
                   📖 Truyện 2
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] sm:text-[11px] font-extrabold">
+                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-sm font-extrabold">
                   ✨ Luyện đọc tương tác • {slides.length} trang
                 </span>
               </div>
@@ -345,7 +345,7 @@ export default function BaoYenStoriesTab({
               >
                 {BAO_YEN_SEAGULL_STORY.title}
               </h3>
-              <p className="text-[11px] sm:text-xs bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3 py-2 font-semibold leading-relaxed mt-2">
+              <p className="text-sm bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3 py-2 font-semibold leading-relaxed mt-2">
                 📌 {BAO_YEN_SEAGULL_STORY.note}
               </p>
 
@@ -392,10 +392,14 @@ export default function BaoYenStoriesTab({
                         aria-selected={index === slideIndex}
                         aria-label={`Trang ${index + 1}`}
                         onClick={() => goToSlide(index)}
-                        className={`h-2 rounded-full transition-all cursor-pointer ${
-                          index === slideIndex ? "w-6 bg-sky-500" : "w-2 bg-slate-200 hover:bg-slate-300"
-                        }`}
-                      />
+                        className="w-8 h-11 flex items-center justify-center cursor-pointer"
+                      >
+                        <span
+                          className={`h-2 rounded-full transition-all ${
+                            index === slideIndex ? "w-6 bg-sky-500" : "w-2 bg-slate-200 hover:bg-slate-300"
+                          }`}
+                        />
+                      </button>
                     ))}
                   </div>
 
@@ -417,7 +421,7 @@ export default function BaoYenStoriesTab({
                           {line}
                         </p>
                       ))}
-                      <p className="text-xs sm:text-sm text-text-light font-semibold mt-2 leading-relaxed">
+                      <p className="text-sm text-text-light font-semibold mt-2 leading-relaxed">
                         {slide.vi}
                       </p>
                     </motion.div>
@@ -428,7 +432,7 @@ export default function BaoYenStoriesTab({
                       type="button"
                       whileTap={{ scale: 0.94 }}
                       onClick={handleReadSlide}
-                      className="px-4 py-2.5 rounded-2xl text-white text-sm font-extrabold shadow-md flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[44px] px-4 py-2.5 rounded-2xl text-white text-sm font-extrabold shadow-md flex items-center gap-1.5 cursor-pointer"
                       style={{
                         background: "linear-gradient(135deg, #38BDF8, #0EA5E9)",
                         fontFamily: "var(--font-heading)",
@@ -440,12 +444,12 @@ export default function BaoYenStoriesTab({
                       type="button"
                       whileTap={{ scale: 0.94 }}
                       onClick={handleReadSlideVi}
-                      className="px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-slate-600 text-sm font-extrabold shadow-sm flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-slate-600 text-sm font-extrabold shadow-sm flex items-center gap-1.5 cursor-pointer"
                     >
                       <Volume2 size={16} aria-hidden /> Nghe nghĩa
                     </motion.button>
                   </div>
-                  <p className="text-[11px] text-text-light font-semibold mt-2.5">
+                  <p className="text-sm text-text-light font-semibold mt-2.5">
                     Bé đọc to theo cô nhé! Chạm “Nghe đọc” để nghe từng câu tiếng Anh.
                   </p>
                 </div>
@@ -458,7 +462,7 @@ export default function BaoYenStoriesTab({
                   whileTap={{ scale: slideIndex === 0 ? 1 : 0.94 }}
                   disabled={slideIndex === 0}
                   onClick={() => goToSlide(slideIndex - 1)}
-                  className={`px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center gap-1 border transition-all ${
+                  className={`min-h-[44px] px-3.5 py-2.5 rounded-2xl text-sm font-extrabold flex items-center gap-1 border transition-all ${
                     slideIndex === 0
                       ? "bg-white/50 text-slate-300 border-white/60 cursor-not-allowed"
                       : "bg-white/90 text-sky-700 border-sky-200 shadow-sm cursor-pointer hover:bg-sky-50"
@@ -467,7 +471,7 @@ export default function BaoYenStoriesTab({
                   <ChevronLeft size={18} aria-hidden /> Trang trước
                 </motion.button>
 
-                <span className="text-xs font-extrabold text-slate-500 shrink-0">
+                <span className="text-sm font-extrabold text-slate-500 shrink-0">
                   {slideIndex + 1} / {slides.length}
                 </span>
 
@@ -476,7 +480,7 @@ export default function BaoYenStoriesTab({
                     type="button"
                     whileTap={{ scale: 0.94 }}
                     onClick={() => goToSlide(0)}
-                    className="px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center gap-1 border bg-white/90 text-emerald-700 border-emerald-200 shadow-sm cursor-pointer hover:bg-emerald-50"
+                    className="min-h-[44px] px-3.5 py-2.5 rounded-2xl text-sm font-extrabold flex items-center gap-1 border bg-white/90 text-emerald-700 border-emerald-200 shadow-sm cursor-pointer hover:bg-emerald-50"
                   >
                     <RotateCcw size={15} aria-hidden /> Đọc lại
                   </motion.button>
@@ -485,7 +489,7 @@ export default function BaoYenStoriesTab({
                     type="button"
                     whileTap={{ scale: 0.94 }}
                     onClick={() => goToSlide(slideIndex + 1)}
-                    className="px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center gap-1 text-white shadow-md cursor-pointer"
+                    className="min-h-[44px] px-3.5 py-2.5 rounded-2xl text-sm font-extrabold flex items-center gap-1 text-white shadow-md cursor-pointer"
                     style={{ background: "linear-gradient(135deg, #38BDF8, #0284C7)" }}
                   >
                     Trang sau <ChevronRight size={18} aria-hidden />
@@ -497,7 +501,7 @@ export default function BaoYenStoriesTab({
                 <motion.p
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="text-center text-xs sm:text-sm font-extrabold text-emerald-600 mt-3"
+                  className="text-center text-sm font-extrabold text-emerald-600 mt-3"
                 >
                   🎉 Bảo Yến đã đọc hết truyện “Seagull” rồi! Giỏi quá!
                 </motion.p>

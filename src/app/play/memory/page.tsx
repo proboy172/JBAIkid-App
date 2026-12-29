@@ -43,7 +43,7 @@ export default function MemoryGamePage() {
   
   const { speak } = useSpeech();
   const { pieces, fire } = useConfetti();
-  const { addStars, learnedWords } = useAppStore();
+  const { awardDailyStars, learnedWords } = useAppStore();
 
   // Extract learned words & next lesson to recommend
   const { learnedItems, learnedCount, nextTopic, hasEnoughForMemory } = useMemo(
@@ -101,7 +101,7 @@ export default function MemoryGamePage() {
               // moves was incremented above this block, so current moves value is accurate
               const finalMoves = moves + 1;
               const stars = finalMoves <= PAIRS + 2 ? 3 : finalMoves <= PAIRS + 6 ? 2 : 1;
-              addStars(stars);
+              awardDailyStars("memory:daily", stars);
             }
             return newMatches;
           });
@@ -289,7 +289,7 @@ export default function MemoryGamePage() {
                           </span>
                         </div>
                       ) : (
-                        <span className="text-[11px] sm:text-xs md:text-sm font-bold text-center break-words w-full px-0.5 leading-tight" style={{ fontFamily: "var(--font-heading)", color: "var(--color-text)" }}>
+                        <span className="text-sm sm:text-xs md:text-sm font-bold text-center break-words w-full px-0.5 leading-tight" style={{ fontFamily: "var(--font-heading)", color: "var(--color-text)" }}>
                           {card.item.en}
                         </span>
                       )}

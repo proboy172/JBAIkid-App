@@ -18,7 +18,10 @@ export default function PwaPrompt({
   useEffect(() => {
     if (typeof window !== "undefined") {
       const userAgent = window.navigator.userAgent.toLowerCase();
-      setIsIOS(/iphone|ipad|ipod/.test(userAgent));
+      // iPadOS 13+ reports "Macintosh" in the user agent, but has touch support.
+      const isIPadOS =
+        window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1;
+      setIsIOS(/iphone|ipad|ipod/.test(userAgent) || isIPadOS);
 
       const handleBeforeInstall = (e: Event) => {
         e.preventDefault();

@@ -23,6 +23,7 @@ export default function PoliceCallPage() {
   const [hasJoined, setHasJoined] = useState(false);
   const [shouldAutoListen, setShouldAutoListen] = useState(false);
   const [isOnline, setIsOnline] = useState(true);
+  const [cameraChoice, setCameraChoice] = useState<'pending' | 'enabled' | 'skipped'>('pending');
 
   useEffect(() => {
     pauseBGMForVideo();
@@ -50,6 +51,9 @@ export default function PoliceCallPage() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const recognitionRef = useRef<any>(null);
   const localVideoRef = useRef<HTMLVideoElement>(null);
+  // Recognition callbacks live in an effect with [] deps, so always call the latest handler/state.
+  const sendMessageRef = useRef<(text: string) => Promise<void>>(async () => {});
+  const chatHistoryRef = useRef<{ role: string; text: string }[]>([]);
 
   useEffect(() => {
     if (!hasJoined) return;
@@ -63,9 +67,9 @@ export default function PoliceCallPage() {
     return `${m}:${s}`;
   };
 
-  // Webcam PiP Setup - Only activate camera when call starts to save battery & keep device cool
+  // Webcam PiP Setup - Only activate camera when parent/child explicitly allows it
   useEffect(() => {
-    if (!hasJoined) return;
+    if (!hasJoined || cameraChoice !== 'enabled') return;
     let stream: MediaStream | null = null;
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
       navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 480 }, height: { ideal: 360 } }, audio: false })
@@ -80,7 +84,7 @@ export default function PoliceCallPage() {
     return () => {
       if (stream) stream.getTracks().forEach(track => track.stop());
     };
-  }, [hasJoined]);
+  }, [hasJoined, cameraChoice]);
 
   useEffect(() => {
     if (!lastAIResponse || transcript) {
@@ -121,7 +125,7 @@ export default function PoliceCallPage() {
         setIsListening(false);
         setTranscript((prev) => {
           if (prev.trim().length > 0) {
-            handleSendMessage(prev);
+            sendMessageRef.current(prev);
           } else {
             playBeep(false);
           }
@@ -190,7 +194,7 @@ export default function PoliceCallPage() {
           if (data.matches && data.matches.length > 0) {
             const finalTranscript = data.matches[0];
             setTranscript(finalTranscript);
-            handleSendMessage(finalTranscript);
+            sendMessageRef.current(finalTranscript);
           } else {
             playBeep(false);
           }
@@ -279,12 +283,12 @@ export default function PoliceCallPage() {
   const handleSendMessage = async (text: string) => {
     setLastAIResponse(text);
     setIsThinking(true);
-    
-    setChatHistory(prev => {
-      const newHist = [...prev, { role: "user", text }];
-      if (newHist.length > 6) return newHist.slice(-6);
-      return newHist;
-    });
+
+    // Always read freshest store state (recognition callbacks are registered once)
+    const state = useAppStore.getState();
+    const updatedHistory = [...chatHistoryRef.current, { role: "user", text }].slice(-6);
+    chatHistoryRef.current = updatedHistory;
+    setChatHistory(updatedHistory);
 
     try {
       if (typeof navigator !== 'undefined' && !navigator.onLine) {
@@ -295,7 +299,7 @@ export default function PoliceCallPage() {
         return;
       }
 
-      let allKeys = aiApiKeys.filter((k: string) => k && k.startsWith('AIza') && k.trim() !== '');
+      let allKeys = state.aiApiKeys.filter((k: string) => k && k.startsWith('AIza') && k.trim() !== '');
       allKeys = Array.from(new Set(allKeys));
 
       for (let i = allKeys.length - 1; i > 0; i--) {
@@ -321,22 +325,15 @@ QUY TẮC BẮT BUỘC:
 3. DẪN DẮT: Kết thúc bằng một câu hỏi ngắn để bé trả lời (VD: "Cháu đã hứa với chú chưa nào?", "Hôm nay cháu có ăn ngoan không?").
 4. NẾU BÉ KHÓC HOẶC SỢ: Hãy dịu giọng ngay lập tức, nói chú công an rất thương các em bé ngoan.`;
 
+      // Include the full recent conversation (already ends with the current user message)
       const formattedContents: any[] = [];
-      if (chatHistory && Array.isArray(chatHistory)) {
-        for (const h of chatHistory) {
-          const role = h.role === 'model' ? 'model' : 'user';
-          if (formattedContents.length > 0 && formattedContents[formattedContents.length - 1].role === role) {
-             formattedContents[formattedContents.length - 1].parts[0].text += "\\n" + h.text;
-          } else {
-             formattedContents.push({ role, parts: [{ text: h.text }] });
-          }
+      for (const h of updatedHistory) {
+        const role = h.role === 'model' ? 'model' : 'user';
+        if (formattedContents.length > 0 && formattedContents[formattedContents.length - 1].role === role) {
+          formattedContents[formattedContents.length - 1].parts[0].text += "\n" + h.text;
+        } else {
+          formattedContents.push({ role, parts: [{ text: h.text }] });
         }
-      }
-      
-      if (formattedContents.length > 0 && formattedContents[formattedContents.length - 1].role === 'user') {
-          formattedContents[formattedContents.length - 1].parts[0].text += "\\n" + text;
-      } else {
-          formattedContents.push({ role: "user", parts: [{ text: text }] });
       }
 
       const requestBody = JSON.stringify({
@@ -371,11 +368,9 @@ QUY TẮC BẮT BUỘC:
          reply = "Alo, mạng bên chú hơi yếu, cháu nói lại nhé!";
       }
 
-      setChatHistory(prev => {
-        const newHist = [...prev, { role: "model", text: reply }];
-        if (newHist.length > 6) return newHist.slice(-6);
-        return newHist;
-      });
+      const finalHistory = [...chatHistoryRef.current, { role: "model", text: reply }].slice(-6);
+      chatHistoryRef.current = finalHistory;
+      setChatHistory(finalHistory);
       setIsThinking(false);
       setLastAIResponse(reply);
       speakText(reply);
@@ -388,6 +383,11 @@ QUY TẮC BẮT BUỘC:
       speakText(errorReply);
     }
   };
+
+  // Keep the recognition handler fresh without re-registering speech recognition
+  useEffect(() => {
+    sendMessageRef.current = handleSendMessage;
+  });
 
   const handleAcceptCall = () => {
     if (typeof window !== "undefined" && window.speechSynthesis) {
@@ -413,7 +413,7 @@ QUY TẮC BẮT BUỘC:
       <div className="min-h-dvh flex flex-col bg-zinc-900 text-white relative overflow-hidden font-sans items-center justify-center">
         <motion.div 
           className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat blur-xl opacity-40"
-          style={{ backgroundImage: "url('/police.png')" }}
+          style={{ backgroundImage: "url('/police.webp')" }}
         />
         
         <div className="relative z-10 flex flex-col items-center">
@@ -423,7 +423,7 @@ QUY TẮC BẮT BUỘC:
             className="w-40 h-40 rounded-full overflow-hidden border-4 shadow-[0_0_40px_rgba(59,130,246,0.6)] mb-8 relative"
           >
             <div className="absolute inset-0 bg-blue-500/20 animate-pulse mix-blend-overlay" />
-            <img src="/police.png" alt="Police" className="w-full h-full object-cover" />
+            <img src="/police.webp" alt="Police" className="w-full h-full object-cover" />
           </motion.div>
           
           <h2 className="text-3xl font-bold mb-2 tracking-wide text-blue-100">Chú Công An</h2>
@@ -449,6 +449,13 @@ QUY TẮC BẮT BUỘC:
             </Link>
           )}
           
+          {/* Quyền camera / micro & lưu ý riêng tư */}
+          <div className="w-full max-w-sm mb-6 bg-black/40 backdrop-blur-md rounded-2xl p-3.5 border border-white/10 text-xs text-white/75 leading-relaxed space-y-1.5">
+            <p>🎤 <strong className="text-white">Micro:</strong> chỉ xin quyền khi bé nhấn nút nói để chú nghe bé.</p>
+            <p>📷 <strong className="text-white">Camera:</strong> hiển thị hình ảnh nhỏ của bé trong góc màn hình; ba mẹ có thể chọn <strong className="text-white">Bỏ qua</strong>.</p>
+            <p className="text-amber-300/90">🔒 Khi ba mẹ đã nhập API key, giọng nói và lời văn bản của bé có thể được gửi đến Gemini, OpenAI hoặc ElevenLabs để tạo phản hồi và giọng nói.</p>
+          </div>
+
           <div className="flex gap-10">
             <Link href="/parent">
               <div className="flex flex-col items-center gap-2">
@@ -482,7 +489,7 @@ QUY TẮC BẮT BUỘC:
       {/* Background Image: Police Officer */}
       <motion.div 
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/police.png')" }}
+        style={{ backgroundImage: "url('/police.webp')" }}
         animate={
           isTalking 
           ? { scale: [1, 1.02, 1], y: [0, -5, 0] } 
@@ -530,9 +537,17 @@ QUY TẮC BẮT BUỘC:
             muted 
             className="w-full h-full object-cover transform -scale-x-100"
           />
-          {!localVideoRef.current?.srcObject && (
-            <div className="absolute inset-0 flex items-center justify-center text-xs text-white/50 text-center px-2">
+          {!localVideoRef.current?.srcObject && cameraChoice === 'skipped' && (
+            <button
+              onClick={() => setCameraChoice('enabled')}
+              className="absolute inset-0 flex items-center justify-center text-xs text-white/70 text-center px-2 hover:text-white"
+            >
               Bật Camera
+            </button>
+          )}
+          {!localVideoRef.current?.srcObject && cameraChoice !== 'skipped' && (
+            <div className="absolute inset-0 flex items-center justify-center text-xs text-white/50 text-center px-2">
+              Camera đang tắt
             </div>
           )}
         </div>
@@ -613,8 +628,45 @@ QUY TẮC BẮT BUỘC:
               </motion.button>
             </Link>
           </div>
+          <p className="text-[11px] text-blue-100/50 text-center mt-3 px-2">
+            🔒 Khi ba mẹ đã nhập API key, giọng nói / tin nhắn có thể được gửi tới Gemini, OpenAI hoặc ElevenLabs.
+          </p>
         </div>
       </div>
+
+      {/* Camera Permission Prompt */}
+      <AnimatePresence>
+        {hasJoined && cameraChoice === 'pending' && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="absolute inset-0 z-40 flex items-center justify-center bg-black/75 backdrop-blur-sm p-5"
+          >
+            <div className="bg-slate-900 border border-blue-400/25 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl">
+              <span className="text-4xl block mb-3">📷</span>
+              <h3 className="text-lg font-bold mb-2">Bật camera cho cuộc gọi?</h3>
+              <p className="text-sm text-blue-100/80 leading-relaxed mb-5">
+                Camera chỉ để hiển thị hình ảnh nhỏ của bé trong góc màn hình; micro được xin quyền riêng khi bé nhấn nút nói. Chọn <strong className="text-white">Bỏ qua</strong> nếu ba mẹ không muốn bật camera, bé vẫn trò chuyện bình thường.
+              </p>
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setCameraChoice('skipped')}
+                  className="flex-1 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm"
+                >
+                  Bỏ qua
+                </button>
+                <button
+                  onClick={() => setCameraChoice('enabled')}
+                  className="flex-1 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm"
+                >
+                  Bật camera
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

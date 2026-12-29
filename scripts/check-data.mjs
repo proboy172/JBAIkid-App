@@ -29,6 +29,7 @@ const videos = readJson("src/data/educationalVideos.json");
 if (Array.isArray(videos)) {
   const ids = new Set();
   const youtubeIds = new Set();
+  const titles = new Set();
   const required = [
     "id",
     "title",
@@ -49,10 +50,12 @@ if (Array.isArray(videos)) {
     }
     if (ids.has(video.id)) errors.push(`video: trùng id ${video.id}`);
     if (youtubeIds.has(video.youtubeId)) errors.push(`video: trùng youtubeId ${video.youtubeId}`);
+    if (titles.has(video.title)) errors.push(`video: trùng tiêu đề "${video.title}"`);
     ids.add(video.id);
     youtubeIds.add(video.youtubeId);
+    titles.add(video.title);
   }
-  console.log(`✓ Video: ${videos.length} mục, ${ids.size} id duy nhất, ${youtubeIds.size} youtubeId duy nhất`);
+  console.log(`✓ Video: ${videos.length} mục, ${ids.size} id duy nhất, ${youtubeIds.size} youtubeId duy nhất, ${titles.size} tiêu đề duy nhất`);
 }
 
 // 2. Bài hát

@@ -30,7 +30,7 @@ declare global {
 import { playVoiceBeep as playBeep } from "@/utils/soundEffects";
 
 export default function AITeacherPage() {
-  const { streak, totalStars, getDueWords, reviewWord, addStars, unlockSticker, aiApiKeys } = useAppStore();
+  const { unlockSticker, aiApiKeys } = useAppStore();
   const [isListening, setIsListening] = useState(false);
   const [isTalking, setIsTalking] = useState(false);
   const [isThinking, setIsThinking] = useState(false);
@@ -46,6 +46,7 @@ export default function AITeacherPage() {
   const [shouldAutoListen, setShouldAutoListen] = useState(false);
   const [roleplayMode, setRoleplayMode] = useState<'free' | 'shopping' | 'zoo'>('free');
   const [isOnline, setIsOnline] = useState(true);
+  const [cameraChoice, setCameraChoice] = useState<'pending' | 'enabled' | 'skipped'>('pending');
 
   useEffect(() => {
     pauseBGMForVideo();
@@ -76,6 +77,14 @@ export default function AITeacherPage() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const recognitionRef = useRef<any>(null);
   const localVideoRef = useRef<HTMLVideoElement>(null);
+  // Recognition callbacks live in an effect with [] deps, so always call the latest handler/state.
+  const sendMessageRef = useRef<(text: string) => Promise<void>>(async () => {});
+  const chatHistoryRef = useRef<{ role: string; text: string }[]>([]);
+  const roleplayModeRef = useRef(roleplayMode);
+
+  useEffect(() => {
+    roleplayModeRef.current = roleplayMode;
+  }, [roleplayMode]);
 
   // Call Timer
   useEffect(() => {
@@ -90,9 +99,9 @@ export default function AITeacherPage() {
     return `${m}:${s}`;
   };
 
-  // Webcam PiP Setup - Only activate camera when student has joined to save battery & keep device cool
+  // Webcam PiP Setup - Only activate camera when parent/child explicitly allows it
   useEffect(() => {
-    if (!hasJoined) return;
+    if (!hasJoined || cameraChoice !== 'enabled') return;
     let stream: MediaStream | null = null;
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
       navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 480 }, height: { ideal: 360 } }, audio: false })
@@ -109,7 +118,7 @@ export default function AITeacherPage() {
         stream.getTracks().forEach(track => track.stop());
       }
     };
-  }, [hasJoined]);
+  }, [hasJoined, cameraChoice]);
 
   // Pre-fetch filler phrases for zero-latency removed for client-side simplification
   // We will use native SpeechSynthesis which is instantaneous anyway, or fetch on demand.
@@ -159,7 +168,7 @@ export default function AITeacherPage() {
         setIsListening(false);
         setTranscript((prev) => {
           if (prev.trim().length > 0) {
-            handleSendMessage(prev);
+            sendMessageRef.current(prev);
           } else {
             playBeep(false);
           }
@@ -228,7 +237,7 @@ export default function AITeacherPage() {
           if (data.matches && data.matches.length > 0) {
             const finalTranscript = data.matches[0];
             setTranscript(finalTranscript);
-            handleSendMessage(finalTranscript);
+            sendMessageRef.current(finalTranscript);
           } else {
             playBeep(false);
           }
@@ -333,15 +342,20 @@ export default function AITeacherPage() {
     setLastAIResponse(text);
     setIsThinking(true);
     setCurrentFlashcard(null);
-    
-    const dueWordsArray = getDueWords().slice(0, 5).map(w => w.wordEn);
-    const context = { dueWords: dueWordsArray, streak: streak, totalStars: totalStars };
 
-    setChatHistory(prev => {
-      const newHist = [...prev, { role: "user", text }];
-      if (newHist.length > 6) return newHist.slice(-6);
-      return newHist;
-    });
+    // Always read freshest store state (recognition callbacks are registered once)
+    const state = useAppStore.getState();
+    const dueWordsArray = state.getDueWords().slice(0, 5).map(w => w.wordEn);
+    const context = {
+      dueWords: dueWordsArray,
+      streak: state.streak,
+      totalStars: state.totalStars,
+      lifetimeStars: state.lifetimeStars,
+    };
+
+    const updatedHistory = [...chatHistoryRef.current, { role: "user", text }].slice(-6);
+    chatHistoryRef.current = updatedHistory;
+    setChatHistory(updatedHistory);
 
     try {
       if (typeof navigator !== 'undefined' && !navigator.onLine) {
@@ -353,7 +367,7 @@ export default function AITeacherPage() {
       }
 
       // Setup Gemini API keys
-      let allKeys = aiApiKeys.filter((k: string) => k && k.startsWith('AIza') && k.trim() !== '');
+      let allKeys = state.aiApiKeys.filter((k: string) => k && k.startsWith('AIza') && k.trim() !== '');
       allKeys = Array.from(new Set(allKeys));
 
       // Shuffle keys for load balancing
@@ -379,13 +393,14 @@ export default function AITeacherPage() {
       const dueWordsInfo = (context.dueWords && context.dueWords.length > 0) 
         ? `BÉ CẦN ÔN TẬP CÁC TỪ TIẾNG ANH SAU: [${context.dueWords.join(", ")}]. Hãy chủ động HỎI ĐỐ bé về các từ này (từng từ một)!` 
         : `Bé đã ôn bài đầy đủ hôm nay.`;
-      const contextString = `Bối cảnh thời gian: ${timeStr}. ${dueWordsInfo} Bé đã đạt chuỗi học ${context.streak || 0} ngày liên tiếp và có tổng cộng ${context.totalStars || 0} sao.`;
+      const contextString = `Bối cảnh thời gian: ${timeStr}. ${dueWordsInfo} Bé đã đạt chuỗi học ${context.streak || 0} ngày liên tiếp, đã kiếm được ${context.lifetimeStars || 0} sao và hiện có ${context.totalStars || 0} sao.`;
 
       // Roleplay Context
+      const currentRoleplayMode = roleplayModeRef.current;
       let roleplayInstruction = "CHẾ ĐỘ ĐÓNG VAI: Trò chuyện tự do. Thỉnh thoảng đố bé về màu sắc, con vật.";
-      if (roleplayMode === "shopping") {
+      if (currentRoleplayMode === "shopping") {
         roleplayInstruction = "CHẾ ĐỘ ĐÓNG VAI: Cô thu ngân ở Siêu Thị (Supermarket). Bé là khách hàng đi mua trái cây và thức ăn. Hỏi bé muốn mua gì, giá bao nhiêu tiền (1-10).";
-      } else if (roleplayMode === "zoo") {
+      } else if (currentRoleplayMode === "zoo") {
         roleplayInstruction = "CHẾ ĐỘ ĐÓNG VAI: Đố Vui Sở Thú (Zoo). Hãy miêu tả đặc điểm của một con vật để bé đoán. Nếu đoán đúng thì khen và đố con khác.";
       }
 
@@ -404,22 +419,15 @@ QUY TẮC SƯ PHẠM ĐỈNH CAO (BẮT BUỘC):
 6. QUÀ TẶNG: Nếu bé cực kỳ xuất sắc, tặng sticker bằng cú pháp [GIFT:sX] (X từ 1-12).
 7. ĐÁNH GIÁ KẾT QUẢ: RẤT QUAN TRỌNG! Nếu bé phát âm đúng từ tiếng Anh cần ôn tập, BẮT BUỘC chèn [PASS:từ_đó] vào câu. Ví dụ: [PASS:apple].`;
 
+      // Include the full recent conversation (already ends with the current user message)
       const formattedContents: any[] = [];
-      if (chatHistory && Array.isArray(chatHistory)) {
-        for (const h of chatHistory) {
-          const role = h.role === 'model' ? 'model' : 'user';
-          if (formattedContents.length > 0 && formattedContents[formattedContents.length - 1].role === role) {
-             formattedContents[formattedContents.length - 1].parts[0].text += "\\n" + h.text;
-          } else {
-             formattedContents.push({ role, parts: [{ text: h.text }] });
-          }
+      for (const h of updatedHistory) {
+        const role = h.role === 'model' ? 'model' : 'user';
+        if (formattedContents.length > 0 && formattedContents[formattedContents.length - 1].role === role) {
+          formattedContents[formattedContents.length - 1].parts[0].text += "\n" + h.text;
+        } else {
+          formattedContents.push({ role, parts: [{ text: h.text }] });
         }
-      }
-      
-      if (formattedContents.length > 0 && formattedContents[formattedContents.length - 1].role === 'user') {
-          formattedContents[formattedContents.length - 1].parts[0].text += "\\n" + text;
-      } else {
-          formattedContents.push({ role: "user", parts: [{ text: text }] });
       }
 
       const requestBody = JSON.stringify({
@@ -474,10 +482,11 @@ QUY TẮC SƯ PHẠM ĐỈNH CAO (BẮT BUỘC):
       const passMatches = reply.match(/\[PASS:(.+?)\]/g);
       if (passMatches) {
         passMatches.forEach((match: string) => {
-          const word = match.match(/\[PASS:(.+?)\]/)?.[1];
+          const word = match.match(/\[PASS:(.+?)\]/)?.[1]?.trim();
           if (word) {
-            reviewWord(word.trim().toLowerCase(), 5);
-            addStars(1);
+            const card = useAppStore.getState().findSrsCardByWord(word);
+            useAppStore.getState().reviewWord(word, 5, card?.categoryId);
+            useAppStore.getState().awardDailyStars(`ai-teacher:pass:${word.toLowerCase()}`, 1);
             confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 }, colors: ['#00FF00', '#34D399'] });
           }
         });
@@ -486,16 +495,14 @@ QUY TẮC SƯ PHẠM ĐỈNH CAO (BẮT BUỘC):
 
       if (reply.includes("[STAR]")) {
         reply = reply.replace(/\[STAR\]/g, "").trim();
-        addStars(1);
+        useAppStore.getState().awardDailyStars("ai-teacher:star", 1);
         confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 }, colors: ['#FFD700', '#FFA500', '#FF69B4', '#00BFFF'] });
         setTimeout(() => playBeep(true), 200);
       }
-      
-      setChatHistory(prev => {
-        const newHist = [...prev, { role: "model", text: reply }];
-        if (newHist.length > 6) return newHist.slice(-6);
-        return newHist;
-      });
+
+      const finalHistory = [...chatHistoryRef.current, { role: "model", text: reply }].slice(-6);
+      chatHistoryRef.current = finalHistory;
+      setChatHistory(finalHistory);
       setIsThinking(false);
       setLastAIResponse(reply);
       speakText(reply);
@@ -508,6 +515,11 @@ QUY TẮC SƯ PHẠM ĐỈNH CAO (BẮT BUỘC):
       speakText(errorReply);
     }
   };
+
+  // Keep the recognition handler fresh without re-registering speech recognition
+  useEffect(() => {
+    sendMessageRef.current = handleSendMessage;
+  });
 
   const handleAcceptCall = () => {
     // Unlock SpeechSynthesis on mobile
@@ -542,7 +554,7 @@ QUY TẮC SƯ PHẠM ĐỈNH CAO (BẮT BUỘC):
       <div className="min-h-dvh flex flex-col bg-zinc-900 text-white relative overflow-hidden font-sans items-center justify-center">
         <motion.div 
           className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat blur-sm opacity-50"
-          style={{ backgroundImage: "url('/native_teacher.png')" }}
+          style={{ backgroundImage: "url('/native_teacher.webp')" }}
         />
         
         <div className="relative z-10 flex flex-col items-center">
@@ -551,7 +563,7 @@ QUY TẮC SƯ PHẠM ĐỈNH CAO (BẮT BUỘC):
             transition={{ repeat: Infinity, duration: 2 }}
             className="w-32 h-32 rounded-full overflow-hidden border-4 border-green-400 shadow-[0_0_30px_rgba(74,222,128,0.5)] mb-8"
           >
-            <img src="/native_teacher.png" alt="Teacher" className="w-full h-full object-cover" />
+            <img src="/native_teacher.webp" alt="Teacher" className="w-full h-full object-cover" />
           </motion.div>
           
           <h2 className="text-3xl font-bold mb-2 tracking-wide">Miss Sophia</h2>
@@ -574,8 +586,15 @@ QUY TẮC SƯ PHẠM ĐỈNH CAO (BẮT BUỘC):
             </Link>
           )}
           
+          {/* Quyền camera / micro & lưu ý riêng tư */}
+          <div className="w-full max-w-sm mb-4 bg-black/40 backdrop-blur-md rounded-2xl p-3.5 border border-white/10 text-xs text-white/75 leading-relaxed space-y-1.5">
+            <p>🎤 <strong className="text-white">Micro:</strong> chỉ xin quyền khi bé nhấn nút nói để cô nghe bé.</p>
+            <p>📷 <strong className="text-white">Camera:</strong> hiển thị hình ảnh nhỏ của bé trong góc màn hình; ba mẹ có thể chọn <strong className="text-white">Bỏ qua</strong>.</p>
+            <p className="text-amber-300/90">🔒 Khi ba mẹ đã nhập API key, giọng nói và lời văn bản của bé có thể được gửi đến Gemini, OpenAI hoặc ElevenLabs để tạo phản hồi và giọng nói.</p>
+          </div>
+
           {/* Roleplay Selection */}
-          <div className="w-full max-w-sm mb-12 bg-black/40 backdrop-blur-md rounded-3xl p-4 border border-white/10">
+          <div className="w-full max-w-sm mb-8 bg-black/40 backdrop-blur-md rounded-3xl p-4 border border-white/10">
             <h3 className="text-center text-sm font-medium text-white/70 mb-3">Chọn chủ đề học:</h3>
             <div className="flex justify-center gap-3">
               <button 
@@ -636,7 +655,7 @@ QUY TẮC SƯ PHẠM ĐỈNH CAO (BẮT BUỘC):
       {/* Background Image: Native Teacher */}
       <motion.div 
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/native_teacher.png')" }}
+        style={{ backgroundImage: "url('/native_teacher.webp')" }}
         animate={
           isTalking 
           ? { scale: [1, 1.05, 1], filter: ["brightness(1)", "brightness(1.1)", "brightness(1)"] } 
@@ -699,9 +718,17 @@ QUY TẮC SƯ PHẠM ĐỈNH CAO (BẮT BUỘC):
             muted 
             className="w-full h-full object-cover transform -scale-x-100" // Mirror effect
           />
-          {!localVideoRef.current?.srcObject && (
-            <div className="absolute inset-0 flex items-center justify-center text-xs text-white/50 text-center px-2">
+          {!localVideoRef.current?.srcObject && cameraChoice === 'skipped' && (
+            <button
+              onClick={() => setCameraChoice('enabled')}
+              className="absolute inset-0 flex items-center justify-center text-xs text-white/70 text-center px-2 hover:text-white"
+            >
               Bật Camera
+            </button>
+          )}
+          {!localVideoRef.current?.srcObject && cameraChoice !== 'skipped' && (
+            <div className="absolute inset-0 flex items-center justify-center text-xs text-white/50 text-center px-2">
+              Camera đang tắt
             </div>
           )}
         </div>
@@ -784,8 +811,45 @@ QUY TẮC SƯ PHẠM ĐỈNH CAO (BẮT BUỘC):
               </motion.button>
             </Link>
           </div>
+          <p className="text-[11px] text-white/45 text-center mt-3 px-2">
+            🔒 Khi ba mẹ đã nhập API key, giọng nói / tin nhắn có thể được gửi tới Gemini, OpenAI hoặc ElevenLabs.
+          </p>
         </div>
       </div>
+
+      {/* Camera Permission Prompt */}
+      <AnimatePresence>
+        {hasJoined && cameraChoice === 'pending' && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="absolute inset-0 z-40 flex items-center justify-center bg-black/75 backdrop-blur-sm p-5"
+          >
+            <div className="bg-zinc-900 border border-white/15 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl">
+              <span className="text-4xl block mb-3">📷</span>
+              <h3 className="text-lg font-bold mb-2">Bật camera cho cuộc gọi?</h3>
+              <p className="text-sm text-white/75 leading-relaxed mb-5">
+                Camera chỉ để hiển thị hình ảnh nhỏ của bé trong góc màn hình; micro được xin quyền riêng khi bé nhấn nút nói. Chọn <strong className="text-white">Bỏ qua</strong> nếu ba mẹ không muốn bật camera, bé vẫn trò chuyện bình thường.
+              </p>
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setCameraChoice('skipped')}
+                  className="flex-1 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm"
+                >
+                  Bỏ qua
+                </button>
+                <button
+                  onClick={() => setCameraChoice('enabled')}
+                  className="flex-1 py-3 rounded-2xl bg-green-500 hover:bg-green-600 text-white font-bold text-sm"
+                >
+                  Bật camera
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Gift Unboxing Overlay */}
       <AnimatePresence>

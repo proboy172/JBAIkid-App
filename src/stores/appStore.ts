@@ -3,27 +3,29 @@ import { persist, StateStorage, createJSONStorage } from "zustand/middleware";
 import { Preferences } from '@capacitor/preferences';
 import { Capacitor } from '@capacitor/core';
 import { getLocalDateStr, getLocalTomorrowStr, getLocalYesterdayStr } from "@/utils/dateUtils";
+import { getAllTopics } from "@/data/vocabulary";
 
-// Custom storage adapter for Capacitor
-const capacitorStorage: StateStorage = {
+// Shared storage adapter for Capacitor (native) and localStorage (web).
+// Also used by parent backup/export so web & native behave identically.
+export const appStorage: StateStorage = {
   getItem: async (name: string): Promise<string | null> => {
     if (Capacitor.isNativePlatform()) {
       const { value } = await Preferences.get({ key: name });
       return value;
     }
-    return localStorage.getItem(name);
+    return typeof localStorage !== "undefined" ? localStorage.getItem(name) : null;
   },
   setItem: async (name: string, value: string): Promise<void> => {
     if (Capacitor.isNativePlatform()) {
       await Preferences.set({ key: name, value });
-    } else {
+    } else if (typeof localStorage !== "undefined") {
       localStorage.setItem(name, value);
     }
   },
   removeItem: async (name: string): Promise<void> => {
     if (Capacitor.isNativePlatform()) {
       await Preferences.remove({ key: name });
-    } else {
+    } else if (typeof localStorage !== "undefined") {
       localStorage.removeItem(name);
     }
   },
@@ -37,6 +39,29 @@ export interface SRSCard {
   interval: number;   // days until next review
   easeFactor: number; // SM-2 ease factor (min 1.3)
   repetitions: number;
+}
+
+// SRS cards are keyed by "categoryId:wordEn" so homonyms in different topics
+// (e.g. "Orange" in colors vs fruits) never collide.
+export const makeSrsKey = (categoryId: string, wordEn: string): string =>
+  `${categoryId}:${wordEn.trim().toLowerCase()}`;
+
+export function resolveSrsKey(
+  cards: Record<string, SRSCard>,
+  wordEn: string,
+  categoryId?: string
+): string | undefined {
+  const normalized = wordEn.trim().toLowerCase();
+  if (categoryId) {
+    const exact = makeSrsKey(categoryId, normalized);
+    if (cards[exact]) return exact;
+  }
+  const byWord = Object.keys(cards).find((key) => {
+    const card = cards[key];
+    return card && card.wordEn.trim().toLowerCase() === normalized &&
+      (!categoryId || card.categoryId === categoryId);
+  });
+  return byWord;
 }
 
 // SM-2 quality ratings
@@ -60,7 +85,9 @@ interface ProgressState {
   learnedWords: Record<string, string[]>; // categoryId -> learned word EN names
   streak: number;
   lastActiveDate: string;
-  totalStars: number;
+  totalStars: number;      // spendable balance
+  lifetimeStars: number;   // total ever earned, never decreases — used for unlocks & badges
+  dailyStarAwards: Record<string, string>; // awardKey -> dateStr, prevents repeat farming
   quizHighScore: number;
   unlockedStickers: string[];
 
@@ -68,7 +95,7 @@ interface ProgressState {
   gameProgress: Record<string, GameProgress>;
   recordGamePlay: (gameId: string, level: number, stars: number, completed: boolean) => void;
 
-  srsCards: Record<string, SRSCard>; // key = wordEn
+  srsCards: Record<string, SRSCard>; // key = "categoryId:wordEn"
   
   // Daily Reward
   lastDailyReward: string;     // ISO date of last claim
@@ -78,9 +105,12 @@ interface ProgressState {
   screenTimeLimit: number; // in minutes. 0 = unlimited
   dailyPlayTime: number; // in seconds
   lastPlayDate: string; // ISO date to reset time
+  screenTimeResetToken: number; // bumps when parent resets today's time
+  syncDayRollover: () => void;
 
   markWordLearned: (categoryId: string, wordEn: string) => void;
   addStars: (count: number) => void;
+  awardDailyStars: (key: string, count: number) => number;
   spendStars: (count: number) => boolean;
   updateStreak: () => void;
   setQuizHighScore: (score: number) => void;
@@ -94,7 +124,8 @@ interface ProgressState {
 
   // SRS actions
   addToSRS: (categoryId: string, wordEn: string) => void;
-  reviewWord: (wordEn: string, quality: SRSQuality) => void;
+  reviewWord: (wordEn: string, quality: SRSQuality, categoryId?: string) => void;
+  findSrsCardByWord: (wordEn: string, categoryId?: string) => SRSCard | undefined;
   getDueWords: () => SRSCard[];
   
   // Daily Reward actions
@@ -184,6 +215,8 @@ export const useAppStore = create<ProgressState>()(
       streak: 0,
       lastActiveDate: "",
       totalStars: 0,
+      lifetimeStars: 0,
+      dailyStarAwards: {},
       quizHighScore: 0,
       unlockedStickers: [],
       gameProgress: {},
@@ -193,6 +226,7 @@ export const useAppStore = create<ProgressState>()(
       screenTimeLimit: 30, // Default 30 mins
       dailyPlayTime: 0,
       lastPlayDate: "",
+      screenTimeResetToken: 0,
       aiApiKeys: [],
       studyHistory: {},
       sessionsCompleted: 0,
@@ -281,10 +315,23 @@ export const useAppStore = create<ProgressState>()(
       },
 
       addStars: (count) => {
-        const newTotal = get().totalStars + count;
-        set({ totalStars: newTotal });
-        if (newTotal >= 50) get().unlockBadge("badge_stars_50");
-        if (newTotal >= 100) get().unlockBadge("badge_stars_100");
+        if (count <= 0) return;
+        const lifetime = get().lifetimeStars + count;
+        set({
+          totalStars: get().totalStars + count,
+          lifetimeStars: lifetime,
+        });
+        if (lifetime >= 50) get().unlockBadge("badge_stars_50");
+        if (lifetime >= 100) get().unlockBadge("badge_stars_100");
+      },
+
+      awardDailyStars: (key, count) => {
+        const today = getTodayStr();
+        const awards = get().dailyStarAwards || {};
+        if (awards[key] === today) return 0;
+        set({ dailyStarAwards: { ...awards, [key]: today } });
+        get().addStars(count);
+        return count;
       },
 
       recordGamePlay: (gameId, level, stars, completed) => {
@@ -351,6 +398,8 @@ export const useAppStore = create<ProgressState>()(
           streak: 0,
           lastActiveDate: "",
           totalStars: 0,
+          lifetimeStars: 0,
+          dailyStarAwards: {},
           quizHighScore: 0,
           unlockedStickers: [],
           gameProgress: {},
@@ -383,12 +432,13 @@ export const useAppStore = create<ProgressState>()(
       // ===== SRS Actions =====
       addToSRS: (categoryId, wordEn) => {
         const cards = get().srsCards || {};
-        if (cards[wordEn]) return; // Already in SRS
+        const key = makeSrsKey(categoryId, wordEn);
+        if (cards[key]) return; // Already in SRS
 
         set({
           srsCards: {
             ...cards,
-            [wordEn]: {
+            [key]: {
               wordEn,
               categoryId,
               nextReview: getLocalTomorrowStr(),
@@ -400,16 +450,23 @@ export const useAppStore = create<ProgressState>()(
         });
       },
 
-      reviewWord: (wordEn, quality) => {
+      findSrsCardByWord: (wordEn, categoryId) => {
         const cards = get().srsCards || {};
-        const card = cards[wordEn];
-        if (!card) return;
+        const key = resolveSrsKey(cards, wordEn, categoryId);
+        return key ? cards[key] : undefined;
+      },
+
+      reviewWord: (wordEn, quality, categoryId) => {
+        const cards = get().srsCards || {};
+        const key = resolveSrsKey(cards, wordEn, categoryId);
+        if (!key) return;
+        const card = cards[key];
 
         const updates = calculateSM2(card, quality);
         set({
           srsCards: {
             ...cards,
-            [wordEn]: { ...card, ...updates },
+            [key]: { ...card, ...updates },
           },
         });
       },
@@ -422,9 +479,10 @@ export const useAppStore = create<ProgressState>()(
         );
       },
 
-      // ===== Guided 10-minute lesson =====
+      // ===== Guided 10-minute lesson (max 1 counted session per day) =====
       recordSession: () => {
         const today = getTodayStr();
+        if (get().lastSessionDate === today) return;
         set({
           sessionsCompleted: (get().sessionsCompleted || 0) + 1,
           lastSessionDate: today,
@@ -459,12 +517,19 @@ export const useAppStore = create<ProgressState>()(
       },
 
       // ===== Screen Time Actions =====
+      syncDayRollover: () => {
+        const today = getTodayStr();
+        if (get().lastPlayDate !== today) {
+          set({ dailyPlayTime: 0, lastPlayDate: today });
+        }
+      },
+
       addPlayTime: (seconds: number) => {
         if (seconds <= 0) return;
         const today = getTodayStr();
         const last = get().lastPlayDate;
         const currentHistory = get().studyHistory || {};
-        const todaySeconds = (currentHistory[today] || 0) + seconds;
+        const todaySeconds = (last === today ? (currentHistory[today] || 0) : 0) + seconds;
         const updatedHistory = { ...currentHistory, [today]: todaySeconds };
 
         if (last !== today) {
@@ -484,7 +549,12 @@ export const useAppStore = create<ProgressState>()(
       },
 
       resetDailyPlayTime: () => {
-        set({ dailyPlayTime: 0 });
+        set((state) => ({
+          dailyPlayTime: 0,
+          lastPlayDate: getTodayStr(),
+          studyHistory: { ...(state.studyHistory || {}), [getTodayStr()]: 0 },
+          screenTimeResetToken: state.screenTimeResetToken + 1,
+        }));
       },
 
       getWeeklyStudyStats: () => {
@@ -535,9 +605,43 @@ export const useAppStore = create<ProgressState>()(
         return { freedKB: Math.round((freedBytes / 1024) * 10) / 10 };
       },
     }),
-    { 
+    {
       name: "kidstar-progress",
-      storage: createJSONStorage(() => capacitorStorage)
+      version: 2,
+      storage: createJSONStorage(() => appStorage),
+      migrate: (persisted: unknown, version: number) => {
+        const state = (persisted || {}) as Partial<ProgressState>;
+        const totalStars = typeof state.totalStars === "number" ? state.totalStars : 0;
+        const today = getTodayStr();
+
+        // Migrate legacy wordEn-keyed SRS cards to "categoryId:wordEn"
+        const migratedCards: Record<string, SRSCard> = {};
+        for (const [key, card] of Object.entries(state.srsCards || {})) {
+          if (!card || !card.wordEn) continue;
+          const categoryId =
+            card.categoryId ||
+            getAllTopics().find((t) =>
+              t.items.some((i) => i.en.toLowerCase() === card.wordEn.toLowerCase())
+            )?.id ||
+            "unknown";
+          const newKey = key.includes(":") ? key : makeSrsKey(categoryId, card.wordEn);
+          if (!migratedCards[newKey]) {
+            migratedCards[newKey] = { ...card, categoryId };
+          }
+        }
+
+        void version;
+        return {
+          ...state,
+          lifetimeStars:
+            typeof state.lifetimeStars === "number" ? state.lifetimeStars : totalStars,
+          dailyStarAwards: state.dailyStarAwards || {},
+          screenTimeResetToken: state.screenTimeResetToken || 0,
+          srsCards: migratedCards,
+          dailyPlayTime: state.lastPlayDate === today ? state.dailyPlayTime || 0 : 0,
+          lastPlayDate: today,
+        } as ProgressState;
+      },
     }
   )
 );

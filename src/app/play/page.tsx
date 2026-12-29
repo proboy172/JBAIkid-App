@@ -51,11 +51,11 @@ const games = [
     minWords: 0,
   },
   {
-    id: "stickers",
+    id: "creative",
     href: "/play/stickers",
-    title: "Sổ Nhãn Dán",
-    desc: "Dùng sao để đổi nhãn dán.",
-    emoji: "📔",
+    title: "Phòng Sáng Tạo",
+    desc: "Dán nhãn dán & tô màu tranh.",
+    emoji: "🎨",
     color: "#FBBF24", // yellow
     bg: "bg-amber-50",
     minWords: 0,
@@ -63,7 +63,7 @@ const games = [
 ];
 
 export default function PlayMenuPage() {
-  const { totalStars, learnedWords } = useAppStore();
+  const { lifetimeStars, learnedWords } = useAppStore();
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
@@ -77,12 +77,12 @@ export default function PlayMenuPage() {
 
   return (
     <div className="min-h-dvh flex flex-col">
-      <div className="pt-3 sm:pt-5 pb-2 px-5 relative z-10 flex items-center justify-between max-w-2xl mx-auto w-full">
-        <BackButton label="Home" />
-        <div className="glass-card px-3 py-1 text-sm font-bold flex items-center gap-1">
+      <div className="safe-top pb-2 px-5 relative z-10 flex items-center justify-between max-w-2xl mx-auto w-full">
+        <BackButton label="Trang chủ" href="/" />
+        <div className="glass-card px-3 py-1.5 min-h-[44px] text-sm font-bold flex items-center gap-1" title="Tổng sao đã kiếm">
           <span>⭐</span>
           <span style={{ color: "var(--color-primary)", fontFamily: "var(--font-heading)" }}>
-            {isMounted ? totalStars : 0}
+            {isMounted ? lifetimeStars : 0}
           </span>
         </div>
       </div>
@@ -97,9 +97,11 @@ export default function PlayMenuPage() {
           className="text-2xl sm:text-3xl font-extrabold"
           style={{ fontFamily: "var(--font-heading)", color: "var(--color-text)" }}
         >
-          Game Center
+          Trung tâm trò chơi &amp; Sáng tạo
         </h1>
-        <p className="text-xs sm:text-sm text-text-light mt-0.5">Chọn một trò chơi để bắt đầu nhé!</p>
+        <p className="text-sm sm:text-base text-text-light mt-0.5 wrap-safe">
+          Chọn trò chơi tiếng Anh hoặc vào Phòng Sáng Tạo nhé!
+        </p>
       </motion.div>
 
       {/* Next Lesson Recommendation Banner */}
@@ -126,7 +128,7 @@ export default function PlayMenuPage() {
               <h2 className="text-lg sm:text-xl font-extrabold leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
                 Khu Vui Chơi cho bé 3–5 tuổi
               </h2>
-              <p className="text-xs sm:text-sm text-white/90 font-medium mt-0.5">
+              <p className="text-sm text-white/95 font-medium mt-0.5 wrap-safe">
                 11 trò chơi nhẹ nhàng · 3 mức Dễ – Vừa – Thử thách · không hẹn giờ
               </p>
             </div>
@@ -149,28 +151,28 @@ export default function PlayMenuPage() {
                   transition={{ delay: i * 0.08 }}
                   whileTap={{ scale: 0.98 }}
                   whileHover={{ translateY: -2 }}
-                  className="glass-card h-[96px] sm:h-[102px] px-3.5 sm:px-4 py-2.5 flex items-center gap-3 sm:gap-3.5 border-2 border-transparent hover:border-current transition-all cursor-pointer group"
+                  className="glass-card min-h-[104px] px-3.5 sm:px-4 py-3 flex items-center gap-3 sm:gap-3.5 border-2 border-transparent hover:border-current transition-all cursor-pointer group"
                   style={{ color: game.color }}
                 >
                   <div className={`w-12 h-12 sm:w-13 sm:h-13 rounded-2xl flex items-center justify-center text-2xl sm:text-3xl shadow-sm shrink-0 ${game.bg} group-hover:scale-105 transition-transform`}>
                     {game.emoji}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <h2 className="text-base sm:text-lg font-bold truncate leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <h2 className="text-base sm:text-lg font-bold wrap-safe leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
                         {game.title}
                       </h2>
                       {isLocked ? (
-                        <span className="text-[10px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.2 rounded-md shrink-0">
+                        <span className="text-sm bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-md shrink-0">
                           Cần học bài
                         </span>
                       ) : game.minWords > 0 ? (
-                        <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.2 rounded-md shrink-0">
+                        <span className="text-sm bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-md shrink-0">
                           {learnedCount} từ
                         </span>
                       ) : null}
                     </div>
-                    <p className="text-xs text-text-light font-medium truncate mt-0.5">{game.desc}</p>
+                    <p className="text-sm text-text-light font-medium wrap-safe mt-0.5">{game.desc}</p>
                   </div>
                   <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gray-100/80 flex items-center justify-center text-gray-400 group-hover:text-current group-hover:translate-x-0.5 transition-all shrink-0">
                     <span className="text-sm font-black">›</span>

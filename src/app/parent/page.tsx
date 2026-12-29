@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import BackButton from "@/components/layout/BackButton";
 import BottomNav from "@/components/layout/BottomNav";
-import { useAppStore } from "@/stores/appStore";
+import { useAppStore, appStorage } from "@/stores/appStore";
 import { getAllTopics } from "@/data/vocabulary";
 import { RotateCcw, Clock, Key, Plus, Trash2, CheckCircle2, Download, Upload, Database, HardDrive } from "lucide-react";
 import { playSFX } from "@/utils/soundEffects";
@@ -14,13 +14,24 @@ import { getLocalDateStr } from "@/utils/dateUtils";
 const PROGRESS_STORAGE_KEY = "kidstar-progress";
 const VIDEO_HEALTH_STORAGE_KEY = "jbaikid_unplayable_videos";
 
-function getProgressSizeKB(): number {
+async function getProgressSizeKB(): Promise<number> {
   try {
-    const raw = localStorage.getItem(PROGRESS_STORAGE_KEY) || "";
+    const raw = (await appStorage.getItem(PROGRESS_STORAGE_KEY)) || "";
     return Math.max(0, Math.round((new Blob([raw]).size / 1024) * 10) / 10);
   } catch {
     return 0;
   }
+}
+
+// API keys must never be included in backups or restored from them.
+function stripApiKeys(data: unknown): unknown {
+  if (data && typeof data === "object" && "state" in data) {
+    const state = (data as { state?: unknown }).state;
+    if (state && typeof state === "object") {
+      delete (state as Record<string, unknown>).aiApiKeys;
+    }
+  }
+  return data;
 }
 
 const generateMathProblem = () => {
@@ -39,7 +50,7 @@ export default function ParentPage() {
   const [userAnswer, setUserAnswer] = useState("");
   const [error, setError] = useState(false);
   const { 
-    learnedWords, streak, totalStars, quizHighScore, resetProgress, 
+    learnedWords, streak, totalStars, lifetimeStars, quizHighScore, resetProgress, 
     screenTimeLimit, setScreenTimeLimit, dailyPlayTime, resetDailyPlayTime,
     aiApiKeys, addApiKey, removeApiKey,
     getWeeklyStudyStats, clearTempCache, getDueWords, srsCards,
@@ -47,30 +58,17 @@ export default function ParentPage() {
   } = useAppStore();
   const [showReset, setShowReset] = useState(false);
   const [newApiKey, setNewApiKey] = useState("");
-  const [, setClickCount] = useState(0);
   const [storageKB, setStorageKB] = useState(0);
   const [cleanMessage, setCleanMessage] = useState("");
   const [diagMessage, setDiagMessage] = useState("");
   const [backupMessage, setBackupMessage] = useState("");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const router = useRouter();
 
   // Đổi phép toán sau khi hydrate để không lệch server/client (React #418).
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMathProblem(generateMathProblem());
   }, []);
-
-  const handleTitleClick = () => {
-    setClickCount(prev => {
-      const newCount = prev + 1;
-      if (newCount >= 5) {
-        router.push("/police-call");
-        return 0;
-      }
-      return newCount;
-    });
-  };
 
   const handleAddKey = () => {
     if (newApiKey.trim().length > 10) {
@@ -79,14 +77,14 @@ export default function ParentPage() {
     }
   };
 
-  const handleExportProgress = () => {
+  const handleExportProgress = async () => {
     try {
-      const progressRaw = localStorage.getItem(PROGRESS_STORAGE_KEY) || "{}";
-      const videoHealthRaw = localStorage.getItem(VIDEO_HEALTH_STORAGE_KEY) || "{}";
+      const progressRaw = (await appStorage.getItem(PROGRESS_STORAGE_KEY)) || "{}";
+      const videoHealthRaw = (await appStorage.getItem(VIDEO_HEALTH_STORAGE_KEY)) || "{}";
       const payload = {
         app: "JBAIkid",
         exportedAt: new Date().toISOString(),
-        progress: JSON.parse(progressRaw),
+        progress: stripApiKeys(JSON.parse(progressRaw)),
         videoHealth: JSON.parse(videoHealthRaw),
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], {
@@ -98,7 +96,7 @@ export default function ParentPage() {
       anchor.download = `jbaikid-progress-${getLocalDateStr()}.json`;
       anchor.click();
       URL.revokeObjectURL(url);
-      setBackupMessage("Đã tải file sao lưu tiến trình.");
+      setBackupMessage("Đã tải file sao lưu tiến trình (không gồm mã API).");
       playSFX("star");
     } catch {
       setBackupMessage("Không thể sao lưu. Ba mẹ thử lại nhé.");
@@ -119,14 +117,18 @@ export default function ParentPage() {
       if (!data.progress || typeof data.progress !== "object") {
         throw new Error("invalid");
       }
-      localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(data.progress));
+      await appStorage.setItem(
+        PROGRESS_STORAGE_KEY,
+        JSON.stringify(stripApiKeys(data.progress))
+      );
       if (data.videoHealth && typeof data.videoHealth === "object") {
-        localStorage.setItem(
+        await appStorage.setItem(
           VIDEO_HEALTH_STORAGE_KEY,
           JSON.stringify(data.videoHealth)
         );
       }
-      setBackupMessage("Khôi phục thành công. Đang tải lại...");
+      setStorageKB(await getProgressSizeKB());
+      setBackupMessage("Khôi phục thành công (giữ nguyên mã API hiện có). Đang tải lại...");
       window.setTimeout(() => window.location.reload(), 700);
     } catch {
       setBackupMessage("File không hợp lệ hoặc không phải bản sao lưu JBAIkid.");
@@ -135,9 +137,9 @@ export default function ParentPage() {
     }
   };
 
-  const handleCheckData = () => {
+  const handleCheckData = async () => {
     try {
-      const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+      const raw = await appStorage.getItem(PROGRESS_STORAGE_KEY);
       if (!raw) {
         setDiagMessage("Chưa có dữ liệu tiến trình trên thiết bị này.");
         return;
@@ -155,10 +157,10 @@ export default function ParentPage() {
     }
   };
 
-  const handleCleanCache = () => {
+  const handleCleanCache = async () => {
     try {
       const result = clearTempCache();
-      setStorageKB(getProgressSizeKB());
+      setStorageKB(await getProgressSizeKB());
       setCleanMessage(`Đã dọn ${result.freedKB.toFixed(1)} KB cache tạm.`);
       playSFX("tap");
     } catch {
@@ -166,11 +168,11 @@ export default function ParentPage() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (parseInt(userAnswer) === mathProblem.answer) {
       setUnlocked(true);
-      setStorageKB(getProgressSizeKB());
+      setStorageKB(await getProgressSizeKB());
     } else {
       setError(true);
       setUserAnswer("");
@@ -249,10 +251,9 @@ export default function ParentPage() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center mt-1"
-          onClick={handleTitleClick}
         >
           <h1
-            className="text-2xl font-extrabold cursor-pointer select-none"
+            className="text-2xl font-extrabold"
             style={{ fontFamily: "var(--font-heading)", color: "var(--color-text)" }}
           >
             👨‍👩‍👧 Phụ Huynh
@@ -263,10 +264,11 @@ export default function ParentPage() {
       <div className="flex-1 px-4 sm:px-5 pb-32 sm:pb-36 lg:pb-40 scroll-area relative z-10 w-full">
         <div className="max-w-4xl mx-auto flex flex-col gap-4 w-full">
           {/* Stats Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
             {[
               { icon: "🔥", label: "Streak", value: `${streak} ngày`, color: "#FB923C" },
-              { icon: "⭐", label: "Tổng sao", value: `${totalStars}`, color: "#FBBF24" },
+              { icon: "⭐", label: "Sao có thể tiêu", value: `${totalStars}`, color: "#FBBF24" },
+              { icon: "🌟", label: "Tổng sao đã kiếm (mở khóa)", value: `${lifetimeStars}`, color: "#F59E0B" },
               { icon: "📚", label: "Từ đã học", value: `${totalLearned}/${totalWords}`, color: "#34D399" },
               { icon: "🏆", label: "Quiz cao nhất", value: `${quizHighScore}/8`, color: "#C084FC" },
             ].map((stat, i) => (
@@ -284,6 +286,46 @@ export default function ParentPage() {
                 </p>
               </motion.div>
             ))}
+          </div>
+
+          {/* Cuộc gọi AI: truy cập trực tiếp từ khu vực phụ huynh */}
+          <div className="glass-card p-5">
+            <div className="flex items-center gap-2 mb-3">
+              <div className="w-8 h-8 rounded-xl bg-purple-500/15 flex items-center justify-center text-purple-600 font-bold">
+                📞
+              </div>
+              <div>
+                <h3 className="font-bold text-base text-gray-800" style={{ fontFamily: "var(--font-heading)" }}>
+                  Cuộc gọi tương tác AI
+                </h3>
+                <p className="text-xs text-text-light">Mở trực tiếp để thiết lập hoặc cho bé trò chuyện (cần mã Gemini API)</p>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <Link
+                href="/ai-teacher"
+                className="flex items-center gap-3 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-colors"
+              >
+                <span className="text-3xl">👩‍🏫</span>
+                <div>
+                  <strong className="block text-sm text-emerald-800">Cô Giáo AI (Miss Sophia)</strong>
+                  <span className="text-xs text-emerald-700">Dạy tiếng Anh, đố từ vựng, đóng vai</span>
+                </div>
+              </Link>
+              <Link
+                href="/police-call"
+                className="flex items-center gap-3 p-3.5 rounded-2xl bg-blue-50 border border-blue-200 hover:bg-blue-100 transition-colors"
+              >
+                <span className="text-3xl">👮</span>
+                <div>
+                  <strong className="block text-sm text-blue-800">Chú Công An</strong>
+                  <span className="text-xs text-blue-700">Khuyên bé ăn ngoan, ngủ sớm, vâng lời</span>
+                </div>
+              </Link>
+            </div>
+            <p className="text-[11px] text-text-light mt-2.5">
+              🔒 Quyền riêng tư: Khi ba mẹ đã nhập API key, giọng nói và tin nhắn của bé có thể được gửi đến Gemini, OpenAI hoặc ElevenLabs để xử lý.
+            </p>
           </div>
 
           {/* Báo Cáo Học Tập Tuần (Weekly Learning Intelligence) */}
@@ -531,6 +573,10 @@ export default function ParentPage() {
               onChange={handleImportProgress}
             />
 
+            <p className="text-[11px] text-slate-500 mt-2">
+              🔒 File sao lưu không chứa mã API; khi khôi phục, mã API đang có trên máy được giữ nguyên.
+            </p>
+
             <button
               type="button"
               onClick={handleCleanCache}
@@ -593,10 +639,6 @@ export default function ParentPage() {
                     onClick={() => {
                       playSFX("tap");
                       setScreenTimeLimit(limit);
-                      // If setting a limit and child already used up this limit today, automatically refresh daily play time so the child gets a fresh session!
-                      if (limit > 0 && dailyPlayTime >= limit * 60) {
-                        resetDailyPlayTime();
-                      }
                     }}
                     className={`py-2 px-1 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                       screenTimeLimit === limit

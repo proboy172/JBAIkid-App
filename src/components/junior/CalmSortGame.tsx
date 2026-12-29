@@ -227,11 +227,11 @@ export function CalmSortGame({
                       alt={item.labelVi}
                       sizeClass="w-11 h-11 sm:w-14 sm:h-14"
                     />
-                    <span className="text-[10px] sm:text-xs font-bold text-text-light leading-tight text-center line-clamp-1 w-full">
+                    <span className="text-sm sm:text-xs font-bold text-text-light leading-tight text-center line-clamp-1 w-full">
                       {item.labelVi}
                     </span>
                     {selected && (
-                      <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-sky-500 text-white text-[10px] font-black flex items-center justify-center" aria-hidden>
+                      <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-sky-500 text-white text-sm font-black flex items-center justify-center" aria-hidden>
                         ✓
                       </span>
                     )}
@@ -279,7 +279,7 @@ export function CalmSortGame({
                 </span>
                 <div className="flex flex-wrap items-center justify-center gap-1 min-h-[24px]">
                   {itemsInBasket.length === 0 ? (
-                    <span className="text-[10px] text-text-light">Chưa có món</span>
+                    <span className="text-sm text-text-light">Chưa có món</span>
                   ) : (
                     itemsInBasket.map((item) => (
                       <motion.span
@@ -295,7 +295,7 @@ export function CalmSortGame({
                     ))
                   )}
                 </div>
-                <span className="text-[10px] font-bold text-text-light">{itemsInBasket.length} món</span>
+                <span className="text-sm font-bold text-text-light">{itemsInBasket.length} món</span>
               </motion.button>
             );
           })}

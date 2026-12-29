@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { useParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import BackButton from "@/components/layout/BackButton";
 import { ConfettiOverlay } from "@/components/shared/ConfettiOverlay";
+import { ALL_BADGES } from "@/components/shared/BadgesModal";
 import { getAllTopics } from "@/data/vocabulary";
 import { useSpeech } from "@/hooks/useSpeech";
 import { useConfetti } from "@/hooks/useConfetti";
@@ -12,7 +13,7 @@ import { useAppStore } from "@/stores/appStore";
 import { Volume2, ChevronLeft, ChevronRight, Mic } from "lucide-react";
 import stringSimilarity from "string-similarity";
 import Link from "next/link";
-import { playSFX, playRealLifeSound } from "@/utils/soundEffects";
+import { playSFX, playRealLifeSound, speakCheer } from "@/utils/soundEffects";
 import { getWordSyllables } from "@/utils/syllableHelper";
 import { getOptimizedImageSources } from "@/utils/imageSources";
 import SpeechPracticeModal from "@/components/shared/SpeechPracticeModal";
@@ -27,11 +28,19 @@ export default function FlashCardClient() {
   const [showSpeechModal, setShowSpeechModal] = useState(false);
   const { speak } = useSpeech();
   const { pieces, fire } = useConfetti();
-  const { markWordLearned, addStars, learnedWords } = useAppStore();
+  const { markWordLearned, awardDailyStars, learnedWords } = useAppStore();
+  const lifetimeStars = useAppStore((s) => s.lifetimeStars);
   const [isRecording, setIsRecording] = useState(false);
   const [speechFeedback, setSpeechFeedback] = useState<"correct" | "incorrect" | null>(null);
+  const [speechStarGain, setSpeechStarGain] = useState(0);
   const [activeSyllableIndex, setActiveSyllableIndex] = useState<number | null>(null);
   const [isPlayingPhonics, setIsPlayingPhonics] = useState(false);
+  const [starToast, setStarToast] = useState<number | null>(null);
+  const [badgeToast, setBadgeToast] = useState<string | null>(null);
+  const starTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const badgeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const phonicsRunRef = useRef(0);
+  const modalBadgesBeforeRef = useRef<string[]>([]);
 
   // Swipe state
   const [touchStart, setTouchStart] = useState<number | null>(null);
@@ -57,25 +66,66 @@ export default function FlashCardClient() {
   // Ảnh nhẹ: thumbnail/WebP + srcset (npm run optimize-images); không next/image vì output export.
   const optimizedImage = getOptimizedImageSources(currentImageUrl);
 
+  // Phát từng âm tiết theo thứ tự: đợi câu trước đọc xong mới đọc âm tiếp theo
+  // (useSpeech trả về Promise sẽ resolve ngay nếu bị câu mới hủy).
   const playPhonicsSequence = useCallback(async () => {
     if (!current || syllables.length === 0 || isPlayingPhonics) return;
+    const run = ++phonicsRunRef.current;
     setIsPlayingPhonics(true);
     playSFX("tap");
 
     for (let i = 0; i < syllables.length; i++) {
+      if (phonicsRunRef.current !== run) return;
       setActiveSyllableIndex(i);
-      speak(syllables[i], "en-US", 0.65);
-      await new Promise((r) => setTimeout(r, 750));
+      await speak(syllables[i], "en-US", 0.65);
+      if (phonicsRunRef.current !== run) return;
+      setActiveSyllableIndex(null);
+      await new Promise((r) => setTimeout(r, 180));
     }
-    setActiveSyllableIndex(null);
-    await new Promise((r) => setTimeout(r, 200));
-    speak(current.en, "en-US", 0.85);
-    setIsPlayingPhonics(false);
+    if (phonicsRunRef.current !== run) return;
+    await speak(current.en, "en-US", 0.85);
+    if (phonicsRunRef.current === run) setIsPlayingPhonics(false);
   }, [current, syllables, isPlayingPhonics, speak]);
 
   useEffect(() => {
     setIsMounted(true);
+    return () => {
+      phonicsRunRef.current += 1;
+      if (starTimerRef.current) clearTimeout(starTimerRef.current);
+      if (badgeTimerRef.current) clearTimeout(badgeTimerRef.current);
+    };
   }, []);
+
+  const showStarToast = useCallback((count: number) => {
+    if (count <= 0) return;
+    setStarToast(count);
+    if (starTimerRef.current) clearTimeout(starTimerRef.current);
+    starTimerRef.current = setTimeout(() => setStarToast(null), 2200);
+  }, []);
+
+  const notifyNewBadges = useCallback((before: string[]) => {
+    const after = useAppStore.getState().unlockedBadges || [];
+    const newId = after.find((id) => !before.includes(id));
+    if (!newId) return;
+    const badge = ALL_BADGES.find((b) => b.id === newId);
+    setBadgeToast(badge ? `${badge.emoji} Mở khóa huy hiệu: ${badge.title}!` : "🎉 Mở khóa huy hiệu mới!");
+    if (badgeTimerRef.current) clearTimeout(badgeTimerRef.current);
+    badgeTimerRef.current = setTimeout(() => setBadgeToast(null), 3500);
+    speakCheer("Chúc mừng bé nhận được huy hiệu mới!");
+  }, []);
+
+  // Mỗi từ chỉ thưởng sao 1 lần/ngày; mở khóa từ vựng vẫn luôn ghi nhận.
+  const markAndAwardWord = useCallback(
+    (wordEn: string) => {
+      const before = useAppStore.getState().unlockedBadges || [];
+      markWordLearned(category, wordEn);
+      const gained = awardDailyStars(`flashcard:${category}:${wordEn}`, 1);
+      showStarToast(gained);
+      notifyNewBadges(before);
+      return gained;
+    },
+    [category, markWordLearned, awardDailyStars, showStarToast, notifyNewBadges]
+  );
 
   // Auto-play English word when navigating to it manually (with slight delay for animation)
   useEffect(() => {
@@ -91,6 +141,7 @@ export default function FlashCardClient() {
   const isLearned = current ? learned.includes(current.en) : false;
 
   const goNext = useCallback(() => {
+    phonicsRunRef.current += 1;
     if (index < items.length - 1) {
       playSFX("pop");
       setDirection(1);
@@ -100,14 +151,21 @@ export default function FlashCardClient() {
       setIndex((i) => i + 1);
     } else {
       playSFX("cheer");
-      addStars(3);
-      fire();
+      // Chỉ thưởng sao khi bé tự lật / chuyển thẻ, không thưởng cho chế độ tự phát thụ động
+      if (!isAutoPlay) {
+        const before = useAppStore.getState().unlockedBadges || [];
+        const gained = awardDailyStars(`flashcard:${category}:done`, 3);
+        showStarToast(gained);
+        notifyNewBadges(before);
+        fire();
+      }
       setShowCompletion(true);
     }
-  }, [index, items.length, addStars, fire]);
+  }, [index, items.length, awardDailyStars, category, showStarToast, notifyNewBadges, fire, isAutoPlay]);
 
   const goPrev = useCallback(() => {
     if (index > 0) {
+      phonicsRunRef.current += 1;
       playSFX("pop");
       setDirection(-1);
       setFlipped(false);
@@ -125,12 +183,9 @@ export default function FlashCardClient() {
     speak(current.en, "en-US", 0.75);
 
     // 2. Flip to back after 1.8s and speak Vietnamese translation
+    // Tự phát chỉ lật thẻ & đọc nghĩa; không tự đánh dấu đã học hay cộng sao
     const flipTimer = setTimeout(() => {
       setFlipped(true);
-      if (!isLearned && current) {
-        markWordLearned(category, current.en);
-        addStars(1);
-      }
       speak(current.vi, "vi-VN", 0.65);
     }, 1800);
 
@@ -148,7 +203,7 @@ export default function FlashCardClient() {
       clearTimeout(flipTimer);
       clearTimeout(nextTimer);
     };
-  }, [isAutoPlay, index, current, showCompletion, goNext, speak, isLearned, category, markWordLearned, addStars, items.length]);
+  }, [isAutoPlay, index, current, showCompletion, goNext, speak, items.length]);
   
   const startRecording = useCallback(async () => {
     if (typeof window === "undefined" || !current) return;
@@ -159,13 +214,17 @@ export default function FlashCardClient() {
       const similarity = stringSimilarity.compareTwoStrings(transcript, target);
       
       if (similarity >= 0.8 || transcript.includes(target) || target.includes(transcript)) {
-        playSFX("correct");
-        setSpeechFeedback("correct");
-        addStars(2);
-        fire();
+        const before = useAppStore.getState().unlockedBadges || [];
         if (!isLearned && current) {
           markWordLearned(category, current.en);
         }
+        const gained = awardDailyStars(`speech:${category}:${current.en}`, 2);
+        showStarToast(gained);
+        notifyNewBadges(before);
+        playSFX("correct");
+        setSpeechFeedback("correct");
+        setSpeechStarGain(gained);
+        if (gained > 0) fire();
         setTimeout(() => setSpeechFeedback(null), 2500);
       } else {
         playSFX("boop");
@@ -191,27 +250,44 @@ export default function FlashCardClient() {
         }
 
         setIsRecording(true);
+        let listener: { remove: () => Promise<void> } | undefined;
+        const timerRef: { id?: ReturnType<typeof setTimeout> } = {};
+        let closed = false;
+        const stopNative = async () => {
+          if (closed) return;
+          closed = true;
+          if (timerRef.id) clearTimeout(timerRef.id);
+          if (listener) {
+            try {
+              await listener.remove();
+            } catch (err) {}
+            listener = undefined;
+          }
+          try {
+            await SpeechRecognition.stop();
+          } catch (err) {}
+          setIsRecording(false);
+        };
+
         // Start native listening
-        SpeechRecognition.start({
+        await SpeechRecognition.start({
           language: "en-US",
           maxResults: 1,
           prompt: "Đọc to từ tiếng Anh...",
           partialResults: false,
         });
 
-        // Bắt sự kiện trả về
-        SpeechRecognition.addListener("partialResults", (data: any) => {
+        // Bắt sự kiện trả về, sau đó gỡ listener ngay để không rò rỉ khi mở lại mic
+        listener = await SpeechRecognition.addListener("partialResults", (data: any) => {
           if (data.matches && data.matches.length > 0) {
+            void stopNative();
             handleResult(data.matches[0].toLowerCase().trim());
           }
-          setIsRecording(false);
-          SpeechRecognition.stop(); // Stop after receiving result
         });
 
         // Tự động tắt mic sau 5 giây nếu không nói
-        setTimeout(() => {
-          SpeechRecognition.stop();
-          setIsRecording(false);
+        timerRef.id = setTimeout(() => {
+          void stopNative();
         }, 5000);
 
         return; // Thoát nhánh Web
@@ -244,7 +320,7 @@ export default function FlashCardClient() {
     recognition.onend = () => setIsRecording(false);
     
     recognition.start();
-  }, [current, isLearned, category, markWordLearned, addStars, fire]);
+  }, [current, isLearned, category, markWordLearned, awardDailyStars, showStarToast, notifyNewBadges, fire]);
 
   // Prevent hydration mismatch
   if (!isMounted) {
@@ -292,10 +368,43 @@ export default function FlashCardClient() {
     }
   };
 
+  const feedbackOverlay = (
+    <>
+      <AnimatePresence>
+        {starToast !== null && (
+          <motion.div
+            key="star-toast"
+            initial={{ opacity: 0, scale: 0.6, y: -12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8, y: -12 }}
+            className="fixed top-16 left-1/2 -translate-x-1/2 z-[1200] px-5 py-2 rounded-full bg-amber-400 text-amber-950 font-extrabold text-lg shadow-xl flex items-center gap-1.5"
+            style={{ fontFamily: "var(--font-heading)" }}
+          >
+            +{starToast}⭐
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {badgeToast && (
+          <motion.div
+            key="badge-toast"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 16 }}
+            className="fixed bottom-24 left-1/2 -translate-x-1/2 z-[1200] px-5 py-2.5 rounded-2xl bg-white border-2 border-amber-300 text-text font-bold text-sm shadow-xl max-w-[90vw] text-center"
+          >
+            {badgeToast}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+
   if (showCompletion) {
     return (
       <div className="min-h-dvh flex flex-col bg-white p-5">
         <ConfettiOverlay pieces={pieces} />
+        {feedbackOverlay}
         
         <div className="flex-1 flex flex-col items-center justify-center">
           <motion.div 
@@ -358,6 +467,7 @@ export default function FlashCardClient() {
       }}
     >
       <ConfettiOverlay pieces={pieces} />
+      {feedbackOverlay}
 
       {/* Header */}
       <div className="pt-2 sm:pt-4 pb-1.5 px-3 sm:px-5 relative z-10 flashcard-screen-header">
@@ -365,6 +475,12 @@ export default function FlashCardClient() {
           <BackButton label={cat.nameVi} />
           
           <div className="flex items-center gap-1.5 sm:gap-2">
+            <span
+              className="text-sm font-bold px-2.5 sm:px-3 py-1 rounded-full glass-card text-amber-700"
+              title="Tổng sao đã tích lũy (dùng để mở khóa cấp độ)"
+            >
+              ⭐ {isMounted ? lifetimeStars : 0}
+            </span>
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={() => {
@@ -418,9 +534,8 @@ export default function FlashCardClient() {
                 playSFX("pop");
                 setFlipped((f) => !f);
                 if (!isLearned && current) {
-                  markWordLearned(category, current.en);
-                  addStars(1);
-                  fire();
+                  const gained = markAndAwardWord(current.en);
+                  if (gained > 0) fire();
                 }
               }}
               onTouchStart={onTouchStart}
@@ -525,9 +640,12 @@ export default function FlashCardClient() {
                           onClick={(e) => {
                             e.stopPropagation();
                             playSFX("tap");
+                            const seq = ++phonicsRunRef.current;
+                            setIsPlayingPhonics(false);
                             setActiveSyllableIndex(i);
-                            speak(syl, "en-US", 0.65);
-                            setTimeout(() => setActiveSyllableIndex(null), 900);
+                            void speak(syl, "en-US", 0.65).then(() => {
+                              if (phonicsRunRef.current === seq) setActiveSyllableIndex(null);
+                            });
                           }}
                           className={`px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-xl text-xs sm:text-sm font-black tracking-wide transition-all shadow-sm flex items-center gap-1 ${
                             activeSyllableIndex === i
@@ -574,7 +692,11 @@ export default function FlashCardClient() {
                             : "bg-amber-500 shadow-amber-500/50"
                         }`}
                       >
-                        {speechFeedback === "correct" ? "🌟 Tuyệt vời! +2⭐" : "💪 Cố lên, đọc lại nhé!"}
+                        {speechFeedback === "correct"
+                          ? speechStarGain > 0
+                            ? `🌟 Tuyệt vời! +${speechStarGain}⭐`
+                            : "🌟 Tuyệt vời!"
+                          : "💪 Cố lên, đọc lại nhé!"}
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -718,9 +840,8 @@ export default function FlashCardClient() {
               playSFX("tap");
               speak(current.en, "en-US");
               if (!isLearned && current) {
-                markWordLearned(category, current.en);
-                addStars(1);
-                fire();
+                const gained = markAndAwardWord(current.en);
+                if (gained > 0) fire();
               }
             }}
             className="bubble-btn w-14 h-14 sm:w-16 sm:h-16 shadow-lg hover:scale-105 transition-transform"
@@ -736,6 +857,7 @@ export default function FlashCardClient() {
             onClick={(e) => {
               e.stopPropagation();
               playSFX("tap");
+              modalBadgesBeforeRef.current = useAppStore.getState().unlockedBadges || [];
               setShowSpeechModal(true);
             }}
             className="bubble-btn w-14 h-14 sm:w-16 sm:h-16 shadow-lg bg-gradient-to-tr from-blue-500 to-cyan-400 hover:scale-105 transition-transform"
@@ -791,10 +913,12 @@ export default function FlashCardClient() {
             emoji={current.emoji}
             phonetic={current.phonetic}
             onClose={() => setShowSpeechModal(false)}
-            onSuccess={() => {
+            onSuccess={(stars) => {
               if (!isLearned && current) {
                 markWordLearned(category, current.en);
               }
+              showStarToast(stars);
+              notifyNewBadges(modalBadgesBeforeRef.current);
             }}
           />
         )}

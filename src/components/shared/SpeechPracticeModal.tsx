@@ -26,7 +26,7 @@ export default function SpeechPracticeModal({
   onClose,
   onSuccess,
 }: SpeechPracticeModalProps) {
-  const { addStars } = useAppStore();
+  const { awardDailyStars } = useAppStore();
   const { speak } = useSpeech();
   const {
     isRecording,
@@ -51,7 +51,7 @@ export default function SpeechPracticeModal({
     playSFX("tap");
     const result = await startListening(wordEn);
     if (result && result.stars >= 2 && !hasClaimedStars) {
-      addStars(result.stars);
+      awardDailyStars(`speech:${wordEn.trim().toLowerCase()}`, result.stars);
       setHasClaimedStars(true);
       if (result.stars === 3) {
         confetti({

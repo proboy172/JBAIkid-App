@@ -64,15 +64,15 @@ function GameCard({ game, index, summary }: { game: JuniorGame; index: number; s
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5">
-            <h3 className="text-base sm:text-lg font-bold truncate leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
+            <h3 className="text-base sm:text-lg font-bold wrap-safe leading-tight" style={{ fontFamily: "var(--font-heading)" }}>
               {game.title}
             </h3>
             {game.isNew ? (
-              <span className="text-[10px] bg-rose-100 text-rose-700 font-black px-1.5 py-0.2 rounded-md shrink-0">MỚI</span>
+              <span className="text-sm bg-rose-100 text-rose-700 font-black px-2 py-0.5 rounded-md shrink-0">MỚI</span>
             ) : null}
           </div>
-          <p className="text-xs text-text-light font-medium mt-0.5 line-clamp-2">{game.desc}</p>
-          <div className="flex items-center gap-2 mt-1 text-[11px] font-bold text-text-light">
+          <p className="text-sm text-text-light font-medium mt-0.5 wrap-safe">{game.desc}</p>
+          <div className="flex items-center gap-2 mt-1 text-sm font-bold text-text-light flex-wrap">
             {s && s.stars > 0 ? (
               <>
                 <span className="text-amber-600">⭐ {s.stars}</span>
@@ -126,9 +126,9 @@ export default function JuniorPlayPage() {
   return (
     <div className="min-h-dvh flex flex-col">
       {/* Header */}
-      <div className="pt-3 sm:pt-5 pb-2 px-5 relative z-10 flex items-center justify-between max-w-2xl mx-auto w-full">
-        <BackButton label="Home" href="/" />
-        <div className="glass-card px-3 py-1 text-sm font-bold flex items-center gap-1">
+      <div className="safe-top pb-2 px-5 relative z-10 flex items-center justify-between max-w-2xl mx-auto w-full">
+        <BackButton label="Trang chủ" href="/" />
+        <div className="glass-card px-3 py-1.5 min-h-[44px] text-sm font-bold flex items-center gap-1">
           <span>⭐</span>
           <span style={{ color: "var(--color-primary)", fontFamily: "var(--font-heading)" }}>{isMounted ? totalStars : 0}</span>
         </div>
@@ -140,8 +140,8 @@ export default function JuniorPlayPage() {
         <h1 className="text-2xl sm:text-3xl font-extrabold" style={{ fontFamily: "var(--font-heading)", color: "var(--color-text)" }}>
           Khu Vui Chơi
         </h1>
-        <p className="text-xs sm:text-sm text-text-light mt-0.5">11 trò chơi nhẹ nhàng cho bé 3-5 tuổi · 3 mức Dễ – Vừa – Thử thách</p>
-        <div className="mt-2 inline-flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-bold">
+        <p className="text-sm sm:text-base text-text-light mt-0.5 wrap-safe">11 trò chơi nhẹ nhàng cho bé 3–5 tuổi · 3 mức Dễ – Vừa – Thử thách</p>
+        <div className="mt-2 inline-flex flex-wrap items-center justify-center gap-1.5 text-sm font-bold">
           <span className="px-2 py-0.5 rounded-full bg-pink-100 text-pink-700">👶 3-5 tuổi</span>
           <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">🔊 Có giọng đọc tiếng Việt</span>
           <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⭐ Thưởng cố định</span>
@@ -159,12 +159,12 @@ export default function JuniorPlayPage() {
             >
               <span className="text-3xl" aria-hidden>{stats.lastGame.emoji}</span>
               <div className="flex-1 min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-wide opacity-90">▶ Chơi tiếp</p>
-                <p className="text-base sm:text-lg font-extrabold truncate" style={{ fontFamily: "var(--font-heading)" }}>
+                <p className="text-sm font-bold opacity-95">▶ Chơi tiếp</p>
+                <p className="text-base sm:text-lg font-extrabold wrap-safe" style={{ fontFamily: "var(--font-heading)" }}>
                   {stats.lastGame.title}
                 </p>
               </div>
-              <span className="text-[11px] font-bold bg-white/25 px-2 py-1 rounded-full shrink-0">
+              <span className="text-sm font-bold bg-white/25 px-2 py-1 rounded-full shrink-0">
                 {lastOption ? `Mức ${lastOption.label}` : ""}
               </span>
             </div>
@@ -175,15 +175,15 @@ export default function JuniorPlayPage() {
           <div className="grid grid-cols-3 gap-2 mb-4">
             <div className="glass-card rounded-2xl px-2 py-2.5 text-center">
               <p className="text-xl font-extrabold text-amber-500" style={{ fontFamily: "var(--font-heading)" }}>{stats.totalGameStars}</p>
-              <p className="text-[11px] font-bold text-text-light">⭐ Sao trong trò chơi</p>
+              <p className="text-sm font-bold text-text-light">⭐ Sao trong trò chơi</p>
             </div>
             <div className="glass-card rounded-2xl px-2 py-2.5 text-center">
               <p className="text-xl font-extrabold text-emerald-500" style={{ fontFamily: "var(--font-heading)" }}>{stats.totalDone}/{JUNIOR_GAMES.length * TOTAL_LEVELS}</p>
-              <p className="text-[11px] font-bold text-text-light">🏅 Mức đã xong</p>
+              <p className="text-sm font-bold text-text-light">🏅 Mức đã xong</p>
             </div>
             <div className="glass-card rounded-2xl px-2 py-2.5 text-center">
               <p className="text-xl font-extrabold text-pink-500" style={{ fontFamily: "var(--font-heading)" }}>{JUNIOR_GAMES.length}</p>
-              <p className="text-[11px] font-bold text-text-light">🎮 Trò chơi</p>
+              <p className="text-sm font-bold text-text-light">🎮 Trò chơi</p>
             </div>
           </div>
         ) : null}
@@ -201,7 +201,7 @@ export default function JuniorPlayPage() {
                   <h2 className="text-base sm:text-lg font-extrabold leading-tight" style={{ fontFamily: "var(--font-heading)", color: skill.color }}>
                     {skill.label}
                   </h2>
-                  <p className="text-[11px] text-text-light leading-tight">{skill.desc}</p>
+                  <p className="text-sm text-text-light leading-tight wrap-safe">{skill.desc}</p>
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
@@ -213,13 +213,13 @@ export default function JuniorPlayPage() {
           );
         })}
 
-        {/* Sang Góc tiếng Anh */}
+        {/* Sang Trung tâm trò chơi & Sáng tạo */}
         <Link href="/play" className="block mt-1" onClick={() => playSFX("tap")}>
           <div className="glass-card rounded-2xl p-4 flex items-center gap-3 border-2 border-indigo-200 hover:border-indigo-400 transition-colors">
             <span className="text-3xl" aria-hidden>🔤</span>
             <div className="flex-1 min-w-0">
-              <p className="text-base font-extrabold text-indigo-700" style={{ fontFamily: "var(--font-heading)" }}>Góc tiếng Anh</p>
-              <p className="text-xs text-text-light font-medium">Bé đã học từ rồi? Chơi quiz, lật thẻ, nối hình với các từ tiếng Anh.</p>
+              <p className="text-base font-extrabold text-indigo-700" style={{ fontFamily: "var(--font-heading)" }}>Trung tâm trò chơi &amp; Sáng tạo</p>
+              <p className="text-sm text-text-light font-medium wrap-safe">Bé đã học từ rồi? Chơi quiz, lật thẻ, nối hình, tô nét hoặc dán nhãn dán.</p>
             </div>
             <span className="text-indigo-400 font-black">›</span>
           </div>
@@ -229,10 +229,10 @@ export default function JuniorPlayPage() {
         <details className="mt-5 glass-card rounded-2xl border border-amber-200 overflow-hidden">
           <summary className="cursor-pointer select-none px-4 py-3 text-sm font-extrabold flex items-center gap-2" style={{ fontFamily: "var(--font-heading)" }}>
             <span aria-hidden>👨‍👩‍👧</span> Dành cho phụ huynh &amp; giáo viên
-            <span className="ml-auto text-[11px] font-bold text-text-light">Bấm để mở</span>
+            <span className="ml-auto text-sm font-bold text-text-light">Bấm để mở</span>
           </summary>
           <div className="px-4 pb-4 space-y-5">
-            <ul className="text-xs text-text-light space-y-1 list-disc pl-4">
+            <ul className="text-sm text-text-light space-y-1 list-disc pl-4">
               <li>Chơi cùng con, hỏi nhẹ: &quot;Con tìm được cái gì giống nhau?&quot;, &quot;Tại sao con chọn nhóm này?&quot; (cùng chơi hỗ trợ học - Hirsh-Pasek).</li>
               <li>Không hẹn giờ, không phạt sai; khen cố gắng &amp; cách con nghĩ.</li>
               <li>Trò ngắn 2-3 phút; tổng màn hình trẻ 2-5 tuổi ≤1 giờ/ngày &amp; chọn nội dung chất lượng (AAP 2016); nghỉ giữa các hoạt động.</li>
@@ -249,10 +249,10 @@ export default function JuniorPlayPage() {
                       <span className="text-2xl shrink-0" aria-hidden>{s.emoji}</span>
                       <div className="min-w-0 flex-1">
                         <h4 className="font-bold text-sm leading-tight" style={{ fontFamily: "var(--font-heading)" }}>{s.title}</h4>
-                        <p className="text-xs text-text-light mt-0.5">{s.why}</p>
-                        {s.note && <p className="text-[11px] text-text-light mt-1 italic">🛠 {s.note}</p>}
+                        <p className="text-sm text-text-light mt-0.5">{s.why}</p>
+                        {s.note && <p className="text-sm text-text-light mt-1 italic">🛠 {s.note}</p>}
                         {s.existingHref && (
-                          <Link href={s.existingHref} onClick={() => playSFX("tap")} className="inline-block mt-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+                          <Link href={s.existingHref} onClick={() => playSFX("tap")} className="inline-block mt-1.5 text-sm font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
                             Mở trò có sẵn →
                           </Link>
                         )}
@@ -270,12 +270,12 @@ export default function JuniorPlayPage() {
                   <div key={src.id} className="bg-white/70 rounded-2xl p-3">
                     <div className="flex items-center gap-2 flex-wrap">
                       <h4 className="font-bold text-sm leading-tight" style={{ fontFamily: "var(--font-heading)" }}>{src.title}</h4>
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-gray-100 text-gray-600">{src.kind}</span>
+                      <span className="text-sm font-bold px-1.5 py-0.5 rounded-md bg-gray-100 text-gray-600">{src.kind}</span>
                     </div>
-                    <p className="text-[11px] font-bold text-text-light mt-0.5">{src.org}</p>
-                    <p className="text-xs text-text-light mt-1">{src.note}</p>
+                    <p className="text-sm font-bold text-text-light mt-0.5">{src.org}</p>
+                    <p className="text-sm text-text-light mt-1">{src.note}</p>
                     {src.url && (
-                      <a href={src.url} target="_blank" rel="noopener noreferrer" className="inline-block mt-1.5 text-[11px] font-bold text-sky-700 break-all">
+                      <a href={src.url} target="_blank" rel="noopener noreferrer" className="inline-block mt-1.5 text-sm font-bold text-sky-700 break-all">
                         Xem nguồn ↗
                       </a>
                     )}
@@ -291,10 +291,10 @@ export default function JuniorPlayPage() {
                   <div key={r.name} className="bg-white/70 rounded-2xl p-3">
                     <div className="flex items-center gap-2 flex-wrap">
                       <a href={r.url} target="_blank" rel="noopener noreferrer" className="font-bold text-sm text-sky-700">{r.name}</a>
-                      {r.license && <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-gray-100 text-gray-600">{r.license}</span>}
+                      {r.license && <span className="text-sm font-bold px-1.5 py-0.5 rounded-md bg-gray-100 text-gray-600">{r.license}</span>}
                     </div>
-                    <p className="text-xs text-text-light mt-1">{r.what}</p>
-                    <p className="text-[11px] text-emerald-700 mt-1">✓ Áp dụng: {r.applied}</p>
+                    <p className="text-sm text-text-light mt-1">{r.what}</p>
+                    <p className="text-sm text-emerald-700 mt-1">✓ Áp dụng: {r.applied}</p>
                   </div>
                 ))}
               </div>
@@ -302,7 +302,7 @@ export default function JuniorPlayPage() {
           </div>
         </details>
 
-        <p className="text-[11px] text-text-light mt-4 text-center">
+        <p className="text-sm text-text-light mt-4 text-center">
           Nguồn nội dung: Chương trình Giáo dục mầm non 2019 (Bộ GD&amp;ĐT Việt Nam); từ vựng có sẵn trong app. Thiết kế tham khảo repo mở MIT Pasujki &amp; khuyến nghị NAEYC/AAP/WCAG.
         </p>
       </div>

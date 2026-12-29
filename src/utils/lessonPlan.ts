@@ -2,11 +2,11 @@ import { curriculum, getAllTopics, type Topic, type VocabItem } from "@/data/voc
 import type { SRSCard } from "@/stores/appStore";
 
 /**
- * Buổi học 8–10 phút cho trẻ 3–5 tuổi.
+ * Buổi học ngắn ~3–5 phút cho trẻ 3–5 tuổi.
  *
  * Thiết kế dựa trên các nguyên tắc:
  * - Ít từ mới (3 từ) để không quá tải nhận thức.
- * - Học qua nhiều giác quan: nhìn ảnh, nghe phát âm, nói theo, chọn hình.
+ * - Học qua nhiều giác quan: nhìn hình, nghe phát âm, chọn hình, ôn từ cũ.
  * - Ôn tập ngắt quãng (spaced repetition) bằng các từ đến hạn.
  * - Học không lỗi (errorless): sai không bị phạt, sau 2 lần sẽ gợi ý.
  * - Kết thúc nhẹ nhàng, không tự động lặp vô hạn.
@@ -31,7 +31,10 @@ export interface LessonPlan {
 interface BuildLessonPlanArgs {
   learnedWords: Record<string, string[]>;
   dueCards: SRSCard[];
-  totalStars: number;
+  /** Unlock progression uses lifetimeStars (never decreases when spending). */
+  lifetimeStars?: number;
+  /** @deprecated kept for older callers/tests; prefer lifetimeStars */
+  totalStars?: number;
   newWordCount?: number;
   reviewCount?: number;
 }
@@ -66,7 +69,13 @@ function uniqueByEnglish(words: LessonWord[]): LessonWord[] {
 
 export function findLessonWord(wordEn: string, srsCard?: SRSCard): LessonWord | undefined {
   const normalized = wordEn.toLowerCase();
-  for (const topic of getAllTopics()) {
+  const topics = getAllTopics();
+  if (srsCard?.categoryId) {
+    const exactTopic = topics.find((topic) => topic.id === srsCard.categoryId);
+    const exactItem = exactTopic?.items.find((entry) => entry.en.toLowerCase() === normalized);
+    if (exactTopic && exactItem) return toLessonWord(exactTopic, exactItem, false, srsCard);
+  }
+  for (const topic of topics) {
     const item = topic.items.find((entry) => entry.en.toLowerCase() === normalized);
     if (item) return toLessonWord(topic, item, false, srsCard);
   }
@@ -81,20 +90,29 @@ export function findLessonWord(wordEn: string, srsCard?: SRSCard): LessonWord | 
 export function buildLessonPlan({
   learnedWords,
   dueCards,
+  lifetimeStars,
   totalStars,
   newWordCount = 3,
   reviewCount = 3,
 }: BuildLessonPlanArgs): LessonPlan {
   const allTopics = getAllTopics();
+  const unlockStars = lifetimeStars ?? totalStars ?? 0;
   const unlockedTopics = curriculum
-    .filter((level) => totalStars >= level.requiredStars)
+    .filter((level) => unlockStars >= level.requiredStars)
     .flatMap((level) => level.topics);
   const topicsPool = unlockedTopics.length > 0 ? unlockedTopics : allTopics;
-  const learned = new Set(Object.values(learnedWords || {}).flat());
+  // Khóa theo từng chủ đề (topicId:wordEn) để từ trùng giữa các chủ đề không làm lệch tiến độ
+  const learned = new Set(
+    Object.entries(learnedWords || {}).flatMap(([topicId, words]) =>
+      words.map((word) => `${topicId}:${word.toLowerCase()}`)
+    )
+  );
+  const isLearnedInTopic = (topicId: string, wordEn: string) =>
+    learned.has(`${topicId}:${wordEn.toLowerCase()}`);
 
   // Chủ đề đang học: chủ đề đầu tiên còn từ chưa học.
   const activeTopic =
-    topicsPool.find((topic) => topic.items.some((item) => !learned.has(item.en))) ??
+    topicsPool.find((topic) => topic.items.some((item) => !isLearnedInTopic(topic.id, item.en))) ??
     topicsPool[0];
 
   // Gom từ mới từ chủ đề đang học trước, sau đó mới đến các chủ đề khác.
@@ -105,7 +123,7 @@ export function buildLessonPlan({
   const newCandidates: LessonWord[] = [];
   for (const topic of topicOrder) {
     for (const item of topic.items) {
-      if (!learned.has(item.en)) {
+      if (!isLearnedInTopic(topic.id, item.en)) {
         newCandidates.push(toLessonWord(topic, item, true));
       }
     }
@@ -127,7 +145,7 @@ export function buildLessonPlan({
   const familiarCandidates: LessonWord[] = [];
   for (const topic of allTopics) {
     for (const item of topic.items) {
-      if (!learned.has(item.en)) continue;
+      if (!isLearnedInTopic(topic.id, item.en)) continue;
       const key = item.en.toLowerCase();
       if (newEnglishKeys.has(key)) continue;
       if (dueWords.some((word) => word.item.en.toLowerCase() === key)) continue;
@@ -144,7 +162,7 @@ export function buildLessonPlan({
     newWords,
     reviewWords,
     targetTopic: activeTopic,
-    estimatedMinutes: 8,
+    estimatedMinutes: 4,
   };
 }
 

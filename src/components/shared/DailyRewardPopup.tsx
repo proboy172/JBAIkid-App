@@ -8,6 +8,17 @@ import { playSFX } from "@/utils/soundEffects";
 
 const DAILY_REWARDS = [2, 3, 4, 5, 6, 8, 10];
 
+/** Sự kiện báo đã hoàn thành một hoạt động; chỉ mở quà sau khi bé chơi/học xong. */
+export const DAILY_REWARD_EVENT = "kidstar:activity-complete";
+
+/** Tối đa 1 lần mở mỗi phiên làm việc, không chồng lên các popup khác lúc mới mở app. */
+let shownThisSession = false;
+
+export function notifyActivityComplete() {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new Event(DAILY_REWARD_EVENT));
+}
+
 export default function DailyRewardPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [claimed, setClaimed] = useState(false);
@@ -15,13 +26,14 @@ export default function DailyRewardPopup() {
   const { canClaimDailyReward, claimDailyReward, dailyRewardStreak } = useAppStore();
 
   useEffect(() => {
-    // Show popup after a small delay if reward is available
-    const timer = setTimeout(() => {
-      if (canClaimDailyReward()) {
-        setIsOpen(true);
-      }
-    }, 800);
-    return () => clearTimeout(timer);
+    const onActivityComplete = () => {
+      if (shownThisSession) return;
+      if (!useAppStore.getState().canClaimDailyReward()) return;
+      shownThisSession = true;
+      setIsOpen(true);
+    };
+    window.addEventListener(DAILY_REWARD_EVENT, onActivityComplete);
+    return () => window.removeEventListener(DAILY_REWARD_EVENT, onActivityComplete);
   }, []);
 
   const handleClaim = () => {
@@ -36,6 +48,8 @@ export default function DailyRewardPopup() {
     setIsOpen(false);
   };
 
+  // Giữ canClaimDailyReward được dùng trực tiếp để đồng bộ trạng thái nút nhận quà
+  const rewardAvailable = canClaimDailyReward();
   const currentDay = dailyRewardStreak % 7;
 
   if (!isOpen) return null;
@@ -46,7 +60,7 @@ export default function DailyRewardPopup() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[999] flex items-center justify-center p-5"
+        className="fixed inset-0 z-[1200] flex items-center justify-center p-5"
       >
         {/* Backdrop */}
         <motion.div
@@ -76,18 +90,18 @@ export default function DailyRewardPopup() {
                 🎁 Quà Hàng Ngày
               </h2>
               <p className="text-sm text-text-light text-center">
-                Mở app mỗi ngày để nhận thưởng nhé!
+                Con vừa hoàn thành hoạt động, nhận quà nè!
               </p>
 
               {/* 7-day progress */}
-              <div className="flex gap-2 w-full justify-center">
+              <div className="flex gap-1.5 w-full justify-center flex-wrap">
                 {DAILY_REWARDS.map((reward, i) => {
                   const isPast = i < currentDay;
                   const isCurrent = i === currentDay;
                   return (
                     <motion.div
                       key={i}
-                      animate={isCurrent ? { scale: [1, 1.15, 1] } : {}}
+                      animate={isCurrent ? { scale: [1, 1.12, 1] } : {}}
                       transition={{ duration: 1, repeat: Infinity }}
                       className={`flex flex-col items-center gap-0.5 p-1.5 rounded-xl min-w-[38px] border-2 ${
                         isCurrent
@@ -97,7 +111,7 @@ export default function DailyRewardPopup() {
                           : "border-gray-200 bg-gray-50"
                       }`}
                     >
-                      <span className="text-[10px] font-bold text-text-light">
+                      <span className="text-sm font-bold text-text-light">
                         N{i + 1}
                       </span>
                       <span className="text-sm font-bold">
@@ -112,7 +126,8 @@ export default function DailyRewardPopup() {
               <motion.button
                 whileTap={{ scale: 0.92 }}
                 onClick={handleClaim}
-                className="w-full py-4 rounded-2xl text-white text-lg font-bold shadow-xl"
+                disabled={!rewardAvailable}
+                className="w-full min-h-[52px] py-4 rounded-2xl text-white text-lg font-bold shadow-xl disabled:opacity-60"
                 style={{
                   background: "linear-gradient(135deg, #FF6B9D, #C084FC)",
                   fontFamily: "var(--font-heading)",
@@ -145,7 +160,7 @@ export default function DailyRewardPopup() {
               <motion.button
                 whileTap={{ scale: 0.92 }}
                 onClick={handleClose}
-                className="w-full py-3 rounded-2xl text-white font-bold"
+                className="w-full min-h-[52px] py-3 rounded-2xl text-white text-base font-bold"
                 style={{
                   background: "linear-gradient(135deg, #34D399, #38BDF8)",
                   fontFamily: "var(--font-heading)",

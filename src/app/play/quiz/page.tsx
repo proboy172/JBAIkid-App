@@ -1,20 +1,30 @@
 "use client";
 
-import { useState, useCallback, useMemo, useEffect } from "react";
+import { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import BackButton from "@/components/layout/BackButton";
 import { ConfettiOverlay } from "@/components/shared/ConfettiOverlay";
-import type { VocabItem } from "@/data/vocabulary";
+import { ALL_BADGES } from "@/components/shared/BadgesModal";
+import { curriculum, type VocabItem } from "@/data/vocabulary";
 import { useSpeech } from "@/hooks/useSpeech";
 import { useConfetti } from "@/hooks/useConfetti";
 import { useAppStore } from "@/stores/appStore";
-import { playSFX } from "@/utils/soundEffects";
+import { playSFX, speakCheer } from "@/utils/soundEffects";
+import { getLocalDateStr } from "@/utils/dateUtils";
 import { getLearnedGameData } from "@/utils/gameLearnedHelper";
 import GameLockedLearnPrompt from "@/components/shared/GameLockedLearnPrompt";
 import NextLessonBanner from "@/components/shared/NextLessonBanner";
 
+const TOTAL = 8;
+
 function pickChoices(correct: VocabItem, pool: VocabItem[]): VocabItem[] {
-  const others = pool.filter((w) => w.en !== correct.en).sort(() => Math.random() - 0.5).slice(0, 2);
+  const seen = new Set<string>([correct.en]);
+  const uniquePool = pool.filter((w) => {
+    if (seen.has(w.en)) return false;
+    seen.add(w.en);
+    return true;
+  });
+  const others = uniquePool.sort(() => Math.random() - 0.5).slice(0, 2);
   return [correct, ...others].sort(() => Math.random() - 0.5);
 }
 
@@ -25,9 +35,13 @@ export default function PlayPage() {
   const [selected, setSelected] = useState<string | null>(null);
   const [gameOver, setGameOver] = useState(false);
   const [started, setStarted] = useState(false);
+  const [earnedStars, setEarnedStars] = useState(0);
+  const [isNewRecord, setIsNewRecord] = useState(false);
+  const [badgeToast, setBadgeToast] = useState<string | null>(null);
+  const badgeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { speak } = useSpeech();
   const { pieces, fire } = useConfetti();
-  const { addStars, setQuizHighScore, quizHighScore, learnedWords } = useAppStore();
+  const { awardDailyStars, setQuizHighScore, quizHighScore, learnedWords } = useAppStore();
 
   // Extract learned words & next lesson to recommend
   const { learnedItems, learnedCount, nextTopic, hasEnoughForQuiz } = useMemo(
@@ -35,24 +49,58 @@ export default function PlayPage() {
     [learnedWords]
   );
 
-  const TOTAL = Math.min(8, Math.max(3, learnedItems.length));
+  // Từ dự phòng Cấp độ 1 để luôn đủ 8 câu (khớp hiển thị /8 & huy hiệu 8/8)
+  const level1Pool = useMemo(() => {
+    const seen = new Set<string>();
+    return (curriculum.find((l) => l.id === "level-1")?.topics || [])
+      .flatMap((t) => t.items)
+      .filter((item) => {
+        if (seen.has(item.en)) return false;
+        seen.add(item.en);
+        return true;
+      });
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (badgeTimerRef.current) clearTimeout(badgeTimerRef.current);
+    };
+  }, []);
 
   const startGame = useCallback(() => {
     playSFX("tap");
-    const shuffled = [...learnedItems].sort(() => Math.random() - 0.5);
-    setQuestionPool(shuffled.slice(0, TOTAL));
+    const shuffledLearned = [...learnedItems].sort(() => Math.random() - 0.5);
+    const pool: VocabItem[] = [];
+    const seen = new Set<string>();
+    // Ưu tiên từ bé đã học, lặp lại theo chu kỳ nếu chưa đủ 8
+    for (let i = 0; i < TOTAL && shuffledLearned.length > 0; i++) {
+      const item = shuffledLearned[i % shuffledLearned.length];
+      if (seen.has(item.en)) break;
+      pool.push(item);
+      seen.add(item.en);
+    }
+    // Bù từ Cấp độ 1 cho đủ 8 câu, không trùng câu trong cùng lượt
+    for (const item of [...level1Pool].sort(() => Math.random() - 0.5)) {
+      if (pool.length >= TOTAL) break;
+      if (seen.has(item.en)) continue;
+      pool.push(item);
+      seen.add(item.en);
+    }
+    setQuestionPool(pool.slice(0, TOTAL));
     setQIndex(0);
     setScore(0);
     setSelected(null);
+    setEarnedStars(0);
+    setIsNewRecord(false);
     setGameOver(false);
     setStarted(true);
-  }, [learnedItems, TOTAL]);
+  }, [learnedItems, level1Pool]);
 
   const current = questionPool[qIndex];
   const choices = useMemo(() => {
     if (!current) return [];
-    return pickChoices(current, learnedItems);
-  }, [current, learnedItems]);
+    return pickChoices(current, [...learnedItems, ...level1Pool]);
+  }, [current, learnedItems, level1Pool]);
 
   useEffect(() => {
     if (started && current) {
@@ -79,16 +127,36 @@ export default function PlayPage() {
         setSelected(null);
         if (qIndex + 1 >= TOTAL) {
           const finalScore = isCorrect ? score + 1 : score;
-          addStars(finalScore);
+          const stars = finalScore >= 7 ? 3 : finalScore >= 5 ? 2 : finalScore >= 3 ? 1 : 0;
+          const before = useAppStore.getState().unlockedBadges || [];
+          const prevHighScore = useAppStore.getState().quizHighScore;
+          // Chỉ cộng sao 1 lần/ngày cho bài quiz; điểm & kỷ lục vẫn được cập nhật mỗi lượt
+          const gained = awardDailyStars(`quiz:${getLocalDateStr()}`, stars);
           setQuizHighScore(finalScore);
+          setIsNewRecord(finalScore > prevHighScore);
+          setEarnedStars(gained);
           setGameOver(true);
           playSFX("cheer");
+          const newBadgeId = (useAppStore.getState().unlockedBadges || []).find(
+            (id) => !before.includes(id)
+          );
+          if (newBadgeId) {
+            const badge = ALL_BADGES.find((b) => b.id === newBadgeId);
+            setBadgeToast(
+              badge
+                ? `${badge.emoji} Mở khóa huy hiệu: ${badge.title}!`
+                : "🎉 Mở khóa huy hiệu mới!"
+            );
+            if (badgeTimerRef.current) clearTimeout(badgeTimerRef.current);
+            badgeTimerRef.current = setTimeout(() => setBadgeToast(null), 3500);
+            speakCheer("Chúc mừng bé nhận được huy hiệu mới!");
+          }
         } else {
           setQIndex((i) => i + 1);
         }
       }, 1200);
     },
-    [selected, current, qIndex, score, fire, addStars, setQuizHighScore, TOTAL]
+    [selected, current, qIndex, score, fire, awardDailyStars, setQuizHighScore, TOTAL]
   );
 
   // If child hasn't learned enough words (needs at least 3)
@@ -125,21 +193,21 @@ export default function PlayPage() {
             >
               Nghe & Chọn
             </h1>
-            <p className="text-text-light mb-1 text-xs sm:text-sm">
+            <p className="text-text-light mb-1 text-sm sm:text-base">
               Nghe phát âm tiếng Anh, chọn đúng hình ảnh!
             </p>
 
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold mb-2 shadow-xs">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold mb-2 shadow-xs">
               <span>🎯 Chơi với {learnedCount} từ bé đã học xong</span>
             </div>
 
-            <p className="text-xs text-text-light mb-2">🏆 Kỷ lục: {quizHighScore}/{TOTAL}</p>
+            <p className="text-sm text-text-light mb-2">🏆 Kỷ lục: {quizHighScore}/{TOTAL}</p>
 
             <motion.button
               whileTap={{ scale: 0.9 }}
               whileHover={{ scale: 1.05 }}
               onClick={startGame}
-              className="px-7 py-2.5 sm:px-8 sm:py-3 rounded-2xl sm:rounded-3xl text-white text-base sm:text-lg font-bold shadow-xl cursor-pointer mb-3"
+              className="px-7 min-h-[48px] py-2.5 sm:px-8 sm:py-3 rounded-2xl sm:rounded-3xl text-white text-base sm:text-lg font-bold shadow-xl cursor-pointer mb-3"
               style={{ background: "linear-gradient(135deg, #34D399, #38BDF8)", fontFamily: "var(--font-heading)" }}
               id="btn-start-game"
             >
@@ -163,6 +231,18 @@ export default function PlayPage() {
     return (
       <div className="h-dvh max-h-dvh w-full overflow-hidden flex flex-col justify-between select-none">
         <ConfettiOverlay pieces={pieces} />
+        <AnimatePresence>
+          {badgeToast && (
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 16 }}
+              className="fixed bottom-24 left-1/2 -translate-x-1/2 z-[1200] px-5 py-2.5 rounded-2xl bg-white border-2 border-amber-300 text-text font-bold text-sm shadow-xl max-w-[90vw] text-center"
+            >
+              {badgeToast}
+            </motion.div>
+          )}
+        </AnimatePresence>
         <div className="flex-1 flex flex-col items-center justify-center px-4 py-2 relative z-10 overflow-hidden w-full max-w-sm mx-auto">
           <motion.div
             initial={{ scale: 0 }}
@@ -193,8 +273,13 @@ export default function PlayPage() {
             <p className="text-sm sm:text-base font-bold mb-1">
               {score} / {TOTAL} câu đúng
             </p>
-            {score > quizHighScore && (
-              <p className="text-xs text-accent-dark font-bold mb-1.5">🏆 Kỷ lục mới!</p>
+            <p className="text-sm text-amber-800 font-bold mb-1">
+              {earnedStars > 0
+                ? `+${earnedStars} ⭐ đã cộng hôm nay!`
+                : "⭐ Sao hôm nay bé đã nhận rồi, chơi thêm để phá kỷ lục nhé!"}
+            </p>
+            {isNewRecord && (
+              <p className="text-sm text-accent-dark font-bold mb-1.5">🏆 Kỷ lục mới!</p>
             )}
 
             <div className="flex items-center gap-2 w-full mb-2">
@@ -202,7 +287,7 @@ export default function PlayPage() {
                 whileTap={{ scale: 0.9 }}
                 whileHover={{ scale: 1.05 }}
                 onClick={startGame}
-                className="flex-1 py-2 rounded-2xl text-white text-xs sm:text-sm font-bold shadow-md cursor-pointer"
+                className="flex-1 min-h-[44px] py-2 rounded-2xl text-white text-sm font-bold shadow-md cursor-pointer"
                 style={{ background: "linear-gradient(135deg, #34D399, #38BDF8)", fontFamily: "var(--font-heading)" }}
                 id="btn-play-again"
               >
@@ -231,7 +316,7 @@ export default function PlayPage() {
       <div className="pt-2 sm:pt-3 pb-1 px-4 sm:px-5 relative z-10 max-w-2xl mx-auto w-full shrink-0">
         <div className="flex items-center justify-between">
           <BackButton />
-          <span className="text-xs sm:text-sm font-bold px-3 py-1 rounded-full glass-card text-accent-dark">
+          <span className="text-sm sm:text-base font-bold px-3 py-1.5 rounded-full glass-card text-accent-dark">
             {qIndex + 1} / {TOTAL} &nbsp;|&nbsp; ⭐ {score}
           </span>
         </div>
@@ -255,14 +340,14 @@ export default function PlayPage() {
           animate={{ opacity: 1, scale: 1 }}
           className="text-center mb-2 landscape:mb-1 shrink-0"
         >
-          <p className="text-text-light text-xs sm:text-sm mb-1 font-semibold">🔊 Nghe và chọn đáp án đúng:</p>
+          <p className="text-text-light text-sm sm:text-base mb-1 font-semibold">🔊 Nghe và chọn đáp án đúng:</p>
           <motion.button
             whileTap={{ scale: 0.9 }}
             onClick={() => {
               playSFX("tap");
               speak(current.en, "en-US");
             }}
-            className="px-5 py-1.5 sm:px-7 sm:py-2 rounded-2xl sm:rounded-3xl text-white text-sm sm:text-base font-bold shadow-md cursor-pointer"
+            className="px-5 min-h-[44px] py-1.5 sm:px-7 sm:py-2 rounded-2xl sm:rounded-3xl text-white text-sm sm:text-base font-bold shadow-md cursor-pointer"
             style={{ background: "linear-gradient(135deg, #C084FC, #818CF8)", fontFamily: "var(--font-heading)" }}
             id="btn-repeat"
           >
@@ -318,7 +403,7 @@ export default function PlayPage() {
                     {item.emoji}
                   </span>
                 </div>
-                <span className="text-[11px] sm:text-xs md:text-sm font-bold text-text-light text-center leading-tight truncate max-w-full px-0.5">
+                <span className="text-sm font-bold text-text-light text-center leading-tight truncate max-w-full px-0.5">
                   {item.vi}
                 </span>
               </motion.button>

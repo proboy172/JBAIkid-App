@@ -442,7 +442,7 @@ function VideosContent() {
     });
   };
 
-  // Main YouTube Kids categories definition - Danh mục Bé Học đặt đầu tiên
+  // Danh mục nội dung chọn lọc từ YouTube - Danh mục Bé Học đặt đầu tiên
   const tabs = [
     {
       id: "edu" as MainTab,
@@ -500,12 +500,14 @@ function VideosContent() {
     { id: "bedtime", label: "Giờ ngủ êm dịu", emoji: "🌙", keywords: ["twinkle", "boat", "hush", "sleep", "star"] },
   ];
 
-  // Theme filters for Vietnamese Songs
+  // Theme filters for Vietnamese Songs (gắn nhãn thủ công từng bài để lọc chính xác)
   const vietnameseSongThemes = [
     { id: "all", label: "Tất cả bài hát", emoji: "🇻🇳" },
-    { id: "family", label: "Gia đình & Mẹ", emoji: "👨‍👩‍👧", keywords: ["nha", "me", "ba", "chau"] },
-    { id: "animals", label: "Con vật ngộ nghĩnh", emoji: "🦆", keywords: ["vit", "ech", "than lan", "meo", "ga", "ong", "co"] },
-    { id: "folk", label: "Đồng dao & Vui vẻ", emoji: "🥁", keywords: ["bac kim thang", "bong bong", "qua gi", "trai dat"] },
+    { id: "family", label: "Gia đình & Mẹ", emoji: "👨‍👩‍👧" },
+    { id: "animals", label: "Con vật ngộ nghĩnh", emoji: "🦆" },
+    { id: "folk", label: "Đồng dao & Vui vẻ", emoji: "🥁" },
+    { id: "nature", label: "Cây cỏ & Hoa", emoji: "🌸" },
+    { id: "school", label: "Cô giáo & Mái trường", emoji: "🏫" },
   ];
 
   // Filtering Educational Videos
@@ -585,13 +587,8 @@ function VideosContent() {
       if (activeTab === "favorites" && !favorites.includes(song.id)) {
         return false;
       }
-      if (songViTheme !== "all") {
-        const themeObj = vietnameseSongThemes.find((t) => t.id === songViTheme);
-        if (themeObj?.keywords) {
-          const text = (song.id + " " + song.title).toLowerCase();
-          const matchTheme = themeObj.keywords.some((kw) => text.includes(kw));
-          if (!matchTheme) return false;
-        }
+      if (songViTheme !== "all" && song.theme !== songViTheme) {
+        return false;
       }
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
@@ -622,6 +619,11 @@ function VideosContent() {
               activeTab === "all" ||
               (activeTab === "edu" && selectedEduFilter === "all")
             }
+            mixedRecommendations={activeTab === "all"}
+            onSelectSong={(newSong) => {
+              setActiveEduVideo(null);
+              setActiveSong(newSong);
+            }}
           />
         )}
       </AnimatePresence>
@@ -640,6 +642,7 @@ function VideosContent() {
               (activeTab === "sing_en" && songEnTheme === "all") ||
               (activeTab === "sing_vi" && songViTheme === "all")
             }
+            language={activeTab === "sing_en" ? "en" : activeTab === "sing_vi" ? "vi" : undefined}
           />
         )}
       </AnimatePresence>
@@ -648,12 +651,12 @@ function VideosContent() {
       <div className="pt-2 sm:pt-3 pb-1 px-3 sm:px-6 relative z-10 max-w-6xl mx-auto w-full flex items-center justify-between gap-2">
         <BackButton label="Home" />
 
-        {/* YouTube Kids Brand Badge */}
-        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-black shadow-md shadow-red-500/20 tracking-wide select-none">
+        {/* Badge video an toàn, không dùng nhãn hiệu */}
+        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-sm font-black shadow-md shadow-red-500/20 tracking-wide select-none">
           <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center shadow-xs">
             <Play size={11} className="text-red-600 fill-red-600 ml-0.5" />
           </div>
-          <span className="font-extrabold text-[13px] tracking-tight">YouTube <span className="text-amber-300">Kids</span></span>
+          <span className="font-extrabold text-sm tracking-tight">Video an toàn cho bé</span>
         </div>
 
         {/* Desktop / Tablet Search Input with Voice Search */}
@@ -664,13 +667,13 @@ function VideosContent() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Tìm bài học, bài hát, nhân vật..."
-            className="w-full pl-8 pr-16 py-1.5 text-xs rounded-full bg-white border border-gray-200 text-slate-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-400 shadow-xs"
+            className="w-full pl-8 pr-16 py-2 text-base rounded-full bg-white border border-gray-200 text-slate-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-400 shadow-xs"
           />
           <div className="absolute right-2 flex items-center gap-1">
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="text-gray-400 hover:text-gray-600 p-0.5 cursor-pointer"
+                className="w-11 h-11 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 cursor-pointer"
                 title="Xóa tìm kiếm"
               >
                 <X size={12} />
@@ -678,7 +681,7 @@ function VideosContent() {
             )}
             <button
               onClick={handleStartVoiceSearch}
-              className={`p-1 rounded-full transition-all cursor-pointer ${
+              className={`w-11 h-11 flex items-center justify-center rounded-full transition-all cursor-pointer ${
                 isListeningVoice
                   ? "bg-red-500 text-white animate-pulse"
                   : "bg-red-50 text-red-600 hover:bg-red-100"
@@ -695,7 +698,7 @@ function VideosContent() {
           {/* Mobile Voice Search Mic */}
           <button
             onClick={handleStartVoiceSearch}
-            className={`md:hidden p-1.5 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
+            className={`md:hidden w-11 h-11 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
               isListeningVoice
                 ? "bg-red-500 text-white border-red-600 animate-pulse shadow-md"
                 : "bg-red-50 text-red-600 border-red-200 shadow-xs"
@@ -707,7 +710,7 @@ function VideosContent() {
 
           <button
             onClick={() => setShowSearch((prev) => !prev)}
-            className={`md:hidden p-1.5 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
+            className={`md:hidden w-11 h-11 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
               showSearch || searchQuery
                 ? "bg-cyan-50 text-cyan-600 border-cyan-300"
                 : "bg-white text-slate-600 border-slate-200 shadow-xs"
@@ -719,7 +722,7 @@ function VideosContent() {
 
           <BgmPlayer />
 
-          <div className="glass-card px-2.5 py-1 text-xs sm:text-sm font-bold flex items-center gap-1 shadow-xs border border-amber-200">
+          <div className="glass-card px-2.5 py-1 text-sm font-bold flex items-center gap-1 shadow-xs border border-amber-200">
             <span>⭐</span>
             <span style={{ color: "var(--color-primary)", fontFamily: "var(--font-heading)" }}>
               {totalStars}
@@ -745,12 +748,12 @@ function VideosContent() {
                 </div>
               </div>
               <h3 className="text-lg font-black text-slate-800 mb-1">Đang nghe bé nói...</h3>
-              <p className="text-xs text-slate-500 font-medium mb-4 leading-relaxed">
+              <p className="text-base text-slate-500 font-medium mb-4 leading-relaxed">
                 Bé hãy nói tên bài học hoặc bài hát (ví dụ: &quot;Ms Rachel&quot;, &quot;Số đếm&quot;, &quot;Bé tập nhảy&quot;...)
               </p>
               <button
                 onClick={() => setIsListeningVoice(false)}
-                className="px-5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+                className="min-h-[44px] px-5 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition-colors cursor-pointer"
               >
                 Hủy bỏ
               </button>
@@ -776,7 +779,7 @@ function VideosContent() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Tìm bài học, bài hát, nhân vật..."
-                className="w-full pl-8 pr-16 py-1.5 text-xs rounded-full bg-white border border-gray-200 text-slate-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-400 shadow-xs"
+                className="w-full pl-8 pr-16 py-2 text-base rounded-full bg-white border border-gray-200 text-slate-800 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-red-400 shadow-xs"
               />
               <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
                 {searchQuery && (
@@ -785,14 +788,14 @@ function VideosContent() {
                       setSearchQuery("");
                       setShowSearch(false);
                     }}
-                    className="text-gray-400 hover:text-gray-600 p-0.5 cursor-pointer"
+                    className="w-11 h-11 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 cursor-pointer"
                   >
                     <X size={13} />
                   </button>
                 )}
                 <button
                   onClick={handleStartVoiceSearch}
-                  className="p-1 rounded-full bg-red-50 text-red-600 hover:bg-red-100 cursor-pointer"
+                  className="w-11 h-11 flex items-center justify-center rounded-full bg-red-50 text-red-600 hover:bg-red-100 cursor-pointer"
                   title="Nói để tìm kiếm"
                 >
                   <Mic size={13} />
@@ -819,18 +822,18 @@ function VideosContent() {
                     try { if (navigator.vibrate) navigator.vibrate(10); } catch {}
                     setActiveTab(tab.id);
                   }}
-                  className={`relative px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl flex items-center gap-1.5 sm:gap-2 shrink-0 transition-all font-bold cursor-pointer border ${
+                  className={`relative min-h-[44px] px-3 sm:min-h-[44px] px-4 py-2 rounded-xl sm:rounded-2xl flex items-center gap-1.5 sm:gap-2 shrink-0 transition-all font-bold cursor-pointer border ${
                     isSelected
                       ? `bg-gradient-to-r ${tab.bgGradient} text-white shadow-md ${tab.activeShadow} scale-102 border-transparent`
                       : "bg-white text-slate-700 hover:bg-slate-50 border-slate-200/80 shadow-xs"
                   }`}
                 >
                   <span className="text-base sm:text-lg drop-shadow-xs">{tab.emoji}</span>
-                  <span className="text-xs sm:text-sm font-extrabold whitespace-nowrap" style={{ fontFamily: "var(--font-heading)" }}>
+                  <span className="text-sm font-extrabold whitespace-nowrap" style={{ fontFamily: "var(--font-heading)" }}>
                     {tab.label}
                   </span>
                   <span
-                    className={`text-[10px] sm:text-xs font-black px-1.5 py-0.2 rounded-full ${
+                    className={`text-sm font-black px-1.5 py-0.2 rounded-full ${
                       isSelected ? "bg-white/30 text-white" : "bg-slate-100 text-slate-500"
                     }`}
                   >
@@ -851,7 +854,7 @@ function VideosContent() {
               <motion.button
                 whileTap={{ scale: 0.92 }}
                 onClick={shuffleEduVideos}
-                className={`px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap flex items-center gap-1 shrink-0 transition-all border cursor-pointer ${
+                className={`min-h-[44px] px-3 py-2 rounded-full text-sm font-bold whitespace-nowrap flex items-center gap-1 shrink-0 transition-all border cursor-pointer ${
                   isShufflingEdu
                     ? "bg-amber-500 text-white border-amber-600 shadow-xs animate-pulse"
                     : "bg-amber-50 text-amber-700 hover:bg-amber-100 border-amber-300 shadow-xs"
@@ -876,7 +879,7 @@ function VideosContent() {
                         shuffleEduVideos();
                       }
                     }}
-                    className={`px-2.5 sm:px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap flex items-center gap-1.5 shrink-0 transition-all border cursor-pointer ${
+                    className={`min-h-[44px] px-3 sm:px-3.5 py-2 rounded-full text-sm font-bold whitespace-nowrap flex items-center gap-1.5 shrink-0 transition-all border cursor-pointer ${
                       isSelected
                         ? "bg-cyan-500 text-white border-cyan-500 shadow-xs shadow-cyan-500/30 scale-102"
                         : "bg-white text-slate-700 hover:bg-cyan-50/70 border-slate-200/90 shadow-xs"
@@ -885,7 +888,7 @@ function VideosContent() {
                     <span className="text-sm">{filter.emoji}</span>
                     <span>{filter.name}</span>
                     <span
-                      className={`text-[10px] font-bold px-1 py-0.2 rounded-full ${
+                      className={`text-sm font-bold px-1 py-0.2 rounded-full ${
                         isSelected ? "bg-white/25 text-white" : "bg-slate-100 text-slate-400"
                       }`}
                     >
@@ -903,16 +906,16 @@ function VideosContent() {
               <motion.button
                 whileTap={{ scale: 0.94 }}
                 onClick={shuffleAllVideos}
-                className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap flex items-center gap-1.5 shrink-0 transition-all border cursor-pointer ${
+                className={`min-h-[44px] px-3 py-2 rounded-full text-sm font-bold whitespace-nowrap flex items-center gap-1.5 shrink-0 transition-all border cursor-pointer ${
                   isShuffling
                     ? "bg-amber-500 text-white border-amber-600 shadow-xs animate-pulse"
                     : "bg-amber-50 text-amber-700 hover:bg-amber-100 border-amber-300 shadow-xs"
                 }`}
               >
                 <Sparkles size={12} className={isShuffling ? "animate-spin" : "text-amber-500"} />
-                <span>{isShuffling ? "Đang trộn..." : "🎲 Trộn ngẫu nhiên 534 video"}</span>
+                <span>{isShuffling ? "Đang trộn..." : `🎲 Trộn ngẫu nhiên ${shuffledAllVideos.length} nội dung`}</span>
               </motion.button>
-              <span className="text-[11px] text-slate-500 font-medium whitespace-nowrap">
+              <span className="text-sm text-slate-500 font-medium whitespace-nowrap">
                 Tổng hợp Video Bé Học + Bài hát tiếng Anh & tiếng Việt
               </span>
             </ScrollableRow>
@@ -932,7 +935,7 @@ function VideosContent() {
                       try { if (navigator.vibrate) navigator.vibrate(8); } catch {}
                       setSongEnTheme(theme.id);
                     }}
-                    className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap flex items-center gap-1.5 shrink-0 transition-all border cursor-pointer ${
+                    className={`min-h-[44px] px-3 py-2 rounded-full text-sm font-bold whitespace-nowrap flex items-center gap-1.5 shrink-0 transition-all border cursor-pointer ${
                       isSelected
                         ? "bg-indigo-600 text-white border-indigo-700 shadow-xs shadow-indigo-500/30 scale-102"
                         : "bg-white text-gray-700 hover:bg-indigo-50 border-gray-200 shadow-xs"
@@ -960,7 +963,7 @@ function VideosContent() {
                       try { if (navigator.vibrate) navigator.vibrate(8); } catch {}
                       setSongViTheme(theme.id);
                     }}
-                    className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap flex items-center gap-1.5 shrink-0 transition-all border cursor-pointer ${
+                    className={`min-h-[44px] px-3 py-2 rounded-full text-sm font-bold whitespace-nowrap flex items-center gap-1.5 shrink-0 transition-all border cursor-pointer ${
                       isSelected
                         ? "bg-rose-500 text-white border-rose-600 shadow-xs shadow-rose-500/30 scale-102"
                         : "bg-white text-gray-700 hover:bg-rose-50 border-gray-200 shadow-xs"
@@ -982,7 +985,7 @@ function VideosContent() {
         {searchQuery.trim() ? (
           <div>
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-500">
+              <span className="text-sm font-bold text-slate-500">
                 Tìm thấy <strong className="text-primary">{totalSearchResults}</strong> kết quả cho "{searchQuery}"
               </span>
             </div>
@@ -991,10 +994,10 @@ function VideosContent() {
               <div className="text-center py-16">
                 <span className="text-5xl block mb-2">🔍</span>
                 <p className="font-bold text-base text-gray-700">Không tìm thấy nội dung phù hợp</p>
-                <p className="text-xs text-gray-500 mt-1">Bé thử tìm với từ khóa khác như "shark", "con vịt", "rachel" nhé!</p>
+                <p className="text-base text-gray-500 mt-1">Bé thử tìm với từ khóa khác như "shark", "con vịt", "rachel" nhé!</p>
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="mt-4 px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold shadow-md"
+                  className="mt-4 min-h-[44px] px-4 py-2 rounded-xl bg-primary text-white text-sm font-bold shadow-md"
                 >
                   Xóa tìm kiếm
                 </button>
@@ -1006,7 +1009,7 @@ function VideosContent() {
                   <div>
                     <h3 className="font-extrabold text-sm sm:text-base text-slate-800 mb-2 flex items-center gap-1.5" style={{ fontFamily: "var(--font-heading)" }}>
                       <span>📺 Video Mầm Non</span>
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold">{filteredEduVideos.length}</span>
+                      <span className="text-sm px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold">{filteredEduVideos.length}</span>
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                       {filteredEduVideos.map((vid) => (
@@ -1027,7 +1030,7 @@ function VideosContent() {
                   <div>
                     <h3 className="font-extrabold text-sm sm:text-base text-slate-800 mb-2 flex items-center gap-1.5" style={{ fontFamily: "var(--font-heading)" }}>
                       <span>🇬🇧 Hát Tiếng Anh</span>
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold">{filteredSongsEn.length}</span>
+                      <span className="text-sm px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold">{filteredSongsEn.length}</span>
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                       {filteredSongsEn.map((song) => (
@@ -1049,7 +1052,7 @@ function VideosContent() {
                   <div>
                     <h3 className="font-extrabold text-sm sm:text-base text-slate-800 mb-2 flex items-center gap-1.5" style={{ fontFamily: "var(--font-heading)" }}>
                       <span>🇻🇳 Bài Hát Việt</span>
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold">{filteredSongsVi.length}</span>
+                      <span className="text-sm px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold">{filteredSongsVi.length}</span>
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                       {filteredSongsVi.map((song) => (
@@ -1091,11 +1094,11 @@ function VideosContent() {
                         >
                           Tất Cả Video & Bài Hát
                         </h2>
-                        <span className="text-[11px] font-black bg-white/25 px-2 py-0.5 rounded-full">
+                        <span className="text-sm font-black bg-white/25 px-2 py-0.5 rounded-full">
                           {shuffledAllVideos.length} video
                         </span>
                       </div>
-                      <p className="text-xs text-amber-50 font-medium mt-0.5">
+                      <p className="text-sm text-amber-50 font-medium mt-0.5">
                         Xáo trộn ngẫu nhiên tự do toàn bộ nội dung, không phân chia theo chủ đề
                       </p>
                     </div>
@@ -1106,7 +1109,7 @@ function VideosContent() {
                     <motion.button
                       whileTap={{ scale: 0.94 }}
                       onClick={shuffleAllVideos}
-                      className="flex-1 md:flex-initial px-4 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/30 text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer select-none"
+                      className="flex-1 md:flex-initial px-4 py-2.5 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/30 text-sm font-black flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer select-none"
                       title="Trộn lại ngẫu nhiên toàn bộ danh sách"
                     >
                       <Sparkles size={16} />
@@ -1117,7 +1120,7 @@ function VideosContent() {
                     <motion.button
                       whileTap={{ scale: 0.94 }}
                       onClick={handlePlayRandomVideo}
-                      className="flex-1 md:flex-initial px-4 sm:px-5 py-2.5 rounded-2xl bg-white text-slate-900 hover:bg-amber-50 text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer select-none"
+                      className="flex-1 md:flex-initial px-4 sm:px-5 py-2.5 rounded-2xl bg-white text-slate-900 hover:bg-amber-50 text-sm font-black flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer select-none"
                       title="Phát ngẫu nhiên 1 video hoặc bài hát bất kỳ"
                     >
                       <Play size={16} fill="#0f172a" />
@@ -1176,12 +1179,12 @@ function VideosContent() {
                       className="btn-3d btn-3d-primary px-6 py-3 text-sm font-extrabold flex items-center gap-2 shadow-lg"
                     >
                       <span>Xem thêm 24 video nữa</span>
-                      <span className="bg-white/25 px-2 py-0.5 rounded-full text-xs">
+                      <span className="bg-white/25 px-2 py-0.5 rounded-full text-sm">
                         (còn {shuffledAllVideos.length - visibleAllCount} video)
                       </span>
                       <ChevronRight size={16} />
                     </button>
-                    <p className="text-xs text-gray-500 mt-2 font-medium">
+                    <p className="text-sm text-gray-500 mt-2 font-medium">
                       Đang hiển thị {Math.min(visibleAllCount, shuffledAllVideos.length)} / {shuffledAllVideos.length} video ngẫu nhiên (chạy mát máy cho bé)
                     </p>
                   </div>
@@ -1200,7 +1203,7 @@ function VideosContent() {
                       onClick={() => {
                         setSelectedEduFilter("all");
                       }}
-                      className="mt-3 px-4 py-2 rounded-xl bg-cyan-600 text-white text-xs font-bold shadow-md cursor-pointer"
+                      className="mt-3 min-h-[44px] px-4 py-2 rounded-xl bg-cyan-600 text-white text-sm font-bold shadow-md cursor-pointer"
                     >
                       Xem tất cả video học
                     </button>
@@ -1230,12 +1233,12 @@ function VideosContent() {
                           className="btn-3d btn-3d-primary px-6 py-3 text-sm font-extrabold flex items-center gap-2 shadow-lg"
                         >
                           <span>Xem thêm 24 video nữa</span>
-                          <span className="bg-white/25 px-2 py-0.5 rounded-full text-xs">
+                          <span className="bg-white/25 px-2 py-0.5 rounded-full text-sm">
                             (còn {filteredEduVideos.length - visibleEduCount} video)
                           </span>
                           <ChevronRight size={16} />
                         </button>
-                        <p className="text-xs text-gray-500 mt-2 font-medium">
+                        <p className="text-sm text-gray-500 mt-2 font-medium">
                           Đang hiển thị {Math.min(visibleEduCount, filteredEduVideos.length)} / {filteredEduVideos.length} video (tối ưu mượt và mát máy cho bé)
                         </p>
                       </div>
@@ -1254,7 +1257,7 @@ function VideosContent() {
                     <p className="font-bold text-base text-gray-700">Không có bài hát phù hợp</p>
                     <button
                       onClick={() => setSongEnTheme("all")}
-                      className="mt-3 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold shadow-md cursor-pointer"
+                      className="mt-3 min-h-[44px] px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold shadow-md cursor-pointer"
                     >
                       Xem tất cả bài hát tiếng Anh
                     </button>
@@ -1284,12 +1287,12 @@ function VideosContent() {
                           className="btn-3d btn-3d-secondary px-6 py-3 text-sm font-extrabold flex items-center gap-2 shadow-lg"
                         >
                           <span>Xem thêm 24 bài hát nữa</span>
-                          <span className="bg-white/25 px-2 py-0.5 rounded-full text-xs">
+                          <span className="bg-white/25 px-2 py-0.5 rounded-full text-sm">
                             (còn {filteredSongsEn.length - visibleSingEnCount} bài)
                           </span>
                           <ChevronRight size={16} />
                         </button>
-                        <p className="text-xs text-gray-500 mt-2 font-medium">
+                        <p className="text-sm text-gray-500 mt-2 font-medium">
                           Đang hiển thị {Math.min(visibleSingEnCount, filteredSongsEn.length)} / {filteredSongsEn.length} bài hát
                         </p>
                       </div>
@@ -1308,7 +1311,7 @@ function VideosContent() {
                     <p className="font-bold text-base text-gray-700">Không có bài hát phù hợp</p>
                     <button
                       onClick={() => setSongViTheme("all")}
-                      className="mt-3 px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold shadow-md cursor-pointer"
+                      className="mt-3 min-h-[44px] px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-bold shadow-md cursor-pointer"
                     >
                       Xem tất cả bài hát Việt
                     </button>
@@ -1338,12 +1341,12 @@ function VideosContent() {
                           className="btn-3d btn-3d-secondary px-6 py-3 text-sm font-extrabold flex items-center gap-2 shadow-lg"
                         >
                           <span>Xem thêm 24 bài hát nữa</span>
-                          <span className="bg-white/25 px-2 py-0.5 rounded-full text-xs">
+                          <span className="bg-white/25 px-2 py-0.5 rounded-full text-sm">
                             (còn {filteredSongsVi.length - visibleSingViCount} bài)
                           </span>
                           <ChevronRight size={16} />
                         </button>
-                        <p className="text-xs text-gray-500 mt-2 font-medium">
+                        <p className="text-sm text-gray-500 mt-2 font-medium">
                           Đang hiển thị {Math.min(visibleSingViCount, filteredSongsVi.length)} / {filteredSongsVi.length} bài hát
                         </p>
                       </div>
@@ -1362,12 +1365,12 @@ function VideosContent() {
                     <h3 className="font-extrabold text-lg text-slate-800" style={{ fontFamily: "var(--font-heading)" }}>
                       Bé chưa lưu video hoặc bài hát nào
                     </h3>
-                    <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
+                    <p className="text-sm text-gray-500 mt-1 max-w-sm mx-auto">
                       Bấm vào biểu tượng trái tim ❤️ ở bất kỳ video hay bài hát nào để lưu vào đây nhé!
                     </p>
                     <button
                       onClick={() => setActiveTab("all")}
-                      className="mt-4 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-red-500 to-rose-600 text-white text-xs font-bold shadow-md hover:scale-105 transition-transform"
+                      className="mt-4 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-red-500 to-rose-600 text-white text-sm font-bold shadow-md hover:scale-105 transition-transform"
                     >
                       Khám phá nội dung ngay
                     </button>
@@ -1379,7 +1382,7 @@ function VideosContent() {
                       <div>
                         <h3 className="font-extrabold text-sm sm:text-base text-slate-800 mb-2 flex items-center gap-1.5" style={{ fontFamily: "var(--font-heading)" }}>
                           <span>📺 Video Mầm Non Yêu Thích</span>
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-red-100 text-red-600 font-bold">{filteredEduVideos.length}</span>
+                          <span className="text-sm px-2 py-0.5 rounded-full bg-red-100 text-red-600 font-bold">{filteredEduVideos.length}</span>
                         </h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                           {filteredEduVideos.map((vid) => (
@@ -1400,7 +1403,7 @@ function VideosContent() {
                       <div>
                         <h3 className="font-extrabold text-sm sm:text-base text-slate-800 mb-2 flex items-center gap-1.5" style={{ fontFamily: "var(--font-heading)" }}>
                           <span>🇬🇧 Bài Hát Tiếng Anh Yêu Thích</span>
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-red-100 text-red-600 font-bold">{filteredSongsEn.length}</span>
+                          <span className="text-sm px-2 py-0.5 rounded-full bg-red-100 text-red-600 font-bold">{filteredSongsEn.length}</span>
                         </h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                           {filteredSongsEn.map((song) => (
@@ -1422,7 +1425,7 @@ function VideosContent() {
                       <div>
                         <h3 className="font-extrabold text-sm sm:text-base text-slate-800 mb-2 flex items-center gap-1.5" style={{ fontFamily: "var(--font-heading)" }}>
                           <span>🇻🇳 Bài Hát Việt Yêu Thích</span>
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-red-100 text-red-600 font-bold">{filteredSongsVi.length}</span>
+                          <span className="text-sm px-2 py-0.5 rounded-full bg-red-100 text-red-600 font-bold">{filteredSongsVi.length}</span>
                         </h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                           {filteredSongsVi.map((song) => (
@@ -1475,13 +1478,13 @@ const EduVideoCard = memo(function EduVideoCard({
         <div className="flex items-center justify-between gap-2 mb-2">
           <div className="flex items-center gap-1.5 min-w-0">
             {renderAvatar(video.channelAvatar, { alt: video.channel, sizeClass: "w-5 h-5", textClass: "text-xl" })}
-            <span className="font-bold text-xs text-slate-700 truncate" style={{ fontFamily: "var(--font-heading)" }}>
+            <span className="font-bold text-sm text-slate-700 truncate" style={{ fontFamily: "var(--font-heading)" }}>
               {video.channel}
             </span>
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+            <span className="text-sm font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
               {video.recommendedAge}
             </span>
             <button
@@ -1490,7 +1493,7 @@ const EduVideoCard = memo(function EduVideoCard({
                 playSFX("tap");
                 onToggleFavorite();
               }}
-              className="p-1 rounded-full text-gray-400 hover:text-red-500 transition-colors cursor-pointer"
+              className="w-11 h-11 flex items-center justify-center rounded-full text-gray-400 hover:text-red-500 transition-colors cursor-pointer"
               title="Lưu yêu thích"
             >
               <Heart
@@ -1536,19 +1539,19 @@ const EduVideoCard = memo(function EduVideoCard({
           {/* Top Badges */}
           <div className="relative z-10 flex items-center justify-between gap-1.5">
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-bold text-white px-2 py-0.5 rounded-lg bg-black/80 border border-white/20 flex items-center gap-1 shadow-sm">
+              <span className="text-sm font-bold text-white px-2 py-0.5 rounded-lg bg-black/80 border border-white/20 flex items-center gap-1 shadow-sm">
                 <span>{video.categoryEmoji}</span>
                 <span>{video.categoryNameVi}</span>
               </span>
               {video.isNew && (
-                <span className="text-[10px] font-black text-amber-200 px-2 py-0.5 rounded-lg bg-gradient-to-r from-red-600 to-rose-600 border border-amber-300/80 flex items-center gap-0.5 shadow-sm animate-pulse">
+                <span className="text-sm font-black text-amber-200 px-2 py-0.5 rounded-lg bg-gradient-to-r from-red-600 to-rose-600 border border-amber-300/80 flex items-center gap-0.5 shadow-sm animate-pulse">
                   <Sparkles size={10} className="text-amber-300" />
                   <span>MỚI</span>
                 </span>
               )}
             </div>
 
-            <span className="text-[10px] font-semibold text-white px-2 py-0.5 rounded-lg bg-black/80 flex items-center gap-1 shadow-sm">
+            <span className="text-sm font-semibold text-white px-2 py-0.5 rounded-lg bg-black/80 flex items-center gap-1 shadow-sm">
               <Clock size={11} />
               <span>{video.duration}</span>
             </span>
@@ -1562,7 +1565,7 @@ const EduVideoCard = memo(function EduVideoCard({
           </div>
 
           {/* Bottom Badges */}
-          <div className="relative z-10 flex items-center justify-between text-white/90 text-[10px]">
+          <div className="relative z-10 flex items-center justify-between text-white/90 text-sm">
             <span className="font-bold text-yellow-300 flex items-center gap-1 drop-shadow">
               <Sparkles size={11} />
               Nhận +5 ⭐
@@ -1580,7 +1583,7 @@ const EduVideoCard = memo(function EduVideoCard({
             try { if (navigator.vibrate) navigator.vibrate(10); } catch {}
             onSelect();
           }}
-          className="font-bold text-xs sm:text-sm text-slate-800 mt-2.5 leading-snug line-clamp-2 cursor-pointer hover:text-cyan-600 active:text-cyan-700 transition-colors"
+          className="font-bold text-sm text-slate-800 mt-2.5 leading-snug line-clamp-2 cursor-pointer hover:text-cyan-600 active:text-cyan-700 transition-colors"
           style={{ fontFamily: "var(--font-heading)" }}
         >
           {video.title}
@@ -1590,12 +1593,12 @@ const EduVideoCard = memo(function EduVideoCard({
       {/* Vocab preview */}
       <div className="mt-2.5 pt-2 border-t border-gray-100 flex items-center justify-between gap-1">
         <div className="flex items-center gap-1 overflow-hidden min-w-0">
-          <span className="text-[10px] font-bold text-gray-500 shrink-0">Học từ:</span>
+          <span className="text-sm font-bold text-gray-500 shrink-0">Học từ:</span>
           <div className="flex items-center gap-1 truncate">
             {video.keyVocab.slice(0, 2).map((v, i) => (
               <span
                 key={i}
-                className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-50 text-cyan-700 border border-cyan-100"
+                className="text-sm font-bold px-1.5 py-0.5 rounded-md bg-cyan-50 text-cyan-700 border border-cyan-100"
               >
                 {v.en}
               </span>
@@ -1609,7 +1612,7 @@ const EduVideoCard = memo(function EduVideoCard({
             try { if (navigator.vibrate) navigator.vibrate(10); } catch {}
             onSelect();
           }}
-          className="text-xs font-extrabold text-cyan-600 hover:text-cyan-700 shrink-0 flex items-center cursor-pointer active:scale-95 transition-transform"
+          className="min-h-[44px] text-sm font-extrabold text-cyan-600 hover:text-cyan-700 shrink-0 flex items-center cursor-pointer active:scale-95 transition-transform"
         >
           <span>Học ngay ›</span>
         </button>
@@ -1646,13 +1649,13 @@ const SongVideoCard = memo(function SongVideoCard({
         <div className="flex items-center justify-between gap-2 mb-2">
           <div className="flex items-center gap-1.5 min-w-0">
             <span className="text-xl shrink-0">{song.emoji}</span>
-            <span className="font-bold text-xs text-slate-700 truncate" style={{ fontFamily: "var(--font-heading)" }}>
+            <span className="font-bold text-sm text-slate-700 truncate" style={{ fontFamily: "var(--font-heading)" }}>
               {langLabel}
             </span>
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200 flex items-center gap-1">
+            <span className="text-sm font-bold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200 flex items-center gap-1">
               <Music size={10} />
               <span>Karaoke</span>
             </span>
@@ -1663,7 +1666,7 @@ const SongVideoCard = memo(function SongVideoCard({
                 try { if (navigator.vibrate) navigator.vibrate(8); } catch {}
                 onToggleFavorite();
               }}
-              className="p-1 rounded-full text-gray-400 hover:text-red-500 transition-colors cursor-pointer active:scale-90"
+              className="w-11 h-11 flex items-center justify-center rounded-full text-gray-400 hover:text-red-500 transition-colors cursor-pointer active:scale-90"
               title="Lưu yêu thích"
             >
               <Heart
@@ -1702,12 +1705,12 @@ const SongVideoCard = memo(function SongVideoCard({
 
           {/* Top Badges */}
           <div className="relative z-10 flex items-center justify-between">
-            <span className="text-[10px] font-bold text-white px-2 py-0.5 rounded-lg bg-black/80 border border-white/20 flex items-center gap-1 shadow-sm">
+            <span className="text-sm font-bold text-white px-2 py-0.5 rounded-lg bg-black/80 border border-white/20 flex items-center gap-1 shadow-sm">
               <span>🎵</span>
               <span>Có Lyric & Lời dịch</span>
             </span>
 
-            <span className="text-[10px] font-semibold text-white px-2 py-0.5 rounded-lg bg-black/80 flex items-center gap-1 shadow-sm">
+            <span className="text-sm font-semibold text-white px-2 py-0.5 rounded-lg bg-black/80 flex items-center gap-1 shadow-sm">
               <span>{song.lyrics.length} câu</span>
             </span>
           </div>
@@ -1723,7 +1726,7 @@ const SongVideoCard = memo(function SongVideoCard({
           </div>
 
           {/* Bottom Badges */}
-          <div className="relative z-10 flex items-center justify-between text-white/90 text-[10px]">
+          <div className="relative z-10 flex items-center justify-between text-white/90 text-sm">
             <span className="font-bold text-yellow-300 flex items-center gap-1 drop-shadow">
               <Sparkles size={11} />
               Nhận +5 ⭐
@@ -1740,7 +1743,7 @@ const SongVideoCard = memo(function SongVideoCard({
             playSFX("tap");
             onSelect();
           }}
-          className="font-bold text-xs sm:text-sm text-slate-800 mt-2.5 leading-snug line-clamp-2 cursor-pointer hover:text-purple-600 transition-colors"
+          className="font-bold text-sm text-slate-800 mt-2.5 leading-snug line-clamp-2 cursor-pointer hover:text-purple-600 transition-colors"
           style={{ fontFamily: "var(--font-heading)" }}
         >
           {song.title}
@@ -1752,18 +1755,18 @@ const SongVideoCard = memo(function SongVideoCard({
         <div className="flex items-center gap-1 overflow-hidden min-w-0">
           {song.keyVocab && song.keyVocab.length > 0 ? (
             <div className="flex items-center gap-1 truncate">
-              <span className="text-[10px] font-bold text-gray-500 shrink-0">Từ học:</span>
+              <span className="text-sm font-bold text-gray-500 shrink-0">Từ học:</span>
               {song.keyVocab.slice(0, 2).map((v, i) => (
                 <span
                   key={i}
-                  className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-100"
+                  className="text-sm font-bold px-1.5 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-100"
                 >
                   {v.en}
                 </span>
               ))}
             </div>
           ) : (
-            <p className="text-[10px] text-gray-500 italic truncate">
+            <p className="text-sm text-gray-500 italic truncate">
               "{song.lyrics[0]?.text || "Bấm để hát karaoke"}"
             </p>
           )}
@@ -1774,7 +1777,7 @@ const SongVideoCard = memo(function SongVideoCard({
             playSFX("tap");
             onSelect();
           }}
-          className="text-xs font-extrabold text-purple-600 hover:text-purple-700 shrink-0 flex items-center"
+          className="min-h-[44px] text-sm font-extrabold text-purple-600 hover:text-purple-700 shrink-0 flex items-center"
         >
           <span>Hát ngay ›</span>
         </button>
@@ -1790,7 +1793,7 @@ export default function VideosPage() {
         <div className="min-h-dvh flex items-center justify-center bg-[#F8FAFC]">
           <div className="text-center">
             <span className="text-4xl animate-bounce block">📺</span>
-            <p className="text-xs text-slate-500 mt-2 font-bold">Đang mở Kênh YouTube Kids...</p>
+            <p className="text-sm text-slate-500 mt-2 font-bold">Đang mở nội dung chọn lọc từ YouTube...</p>
           </div>
         </div>
       }

@@ -21,7 +21,7 @@ export default function NextLessonBanner({ nextTopic, learnedCount, compact = fa
         >
           <div className="flex items-center gap-1.5 min-w-0">
             <span className="text-base shrink-0">{nextTopic.emoji}</span>
-            <p className="text-[11px] sm:text-xs font-bold truncate">
+            <p className="text-sm sm:text-xs font-bold truncate">
               Mở rộng game: Học bài <span className="text-amber-800 font-extrabold underline">{nextTopic.nameVi}</span>
             </p>
           </div>
@@ -45,7 +45,7 @@ export default function NextLessonBanner({ nextTopic, learnedCount, compact = fa
             {nextTopic.emoji}
           </div>
           <div className="min-w-0">
-            <div className="flex items-center gap-1 text-[10px] font-bold text-amber-700 uppercase tracking-wide">
+            <div className="flex items-center gap-1 text-sm font-bold text-amber-700 uppercase tracking-wide">
               <Sparkles size={11} />
               <span>Mở rộng thêm trò chơi</span>
             </div>

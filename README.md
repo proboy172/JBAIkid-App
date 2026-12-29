@@ -14,16 +14,18 @@
 
 ## 📌 Giới Thiệu (About JBAIkid)
 
-**JBAIkid** là nền tảng Web App giáo dục – giải trí tương tác được thiết kế riêng cho trẻ mầm non và tiểu học. Ứng dụng chạy trực tiếp trên trình duyệt Web (hỗ trợ cài đặt PWA trên máy tính bảng, iPad, máy tính và điện thoại), mang đến môi trường học tập **an toàn 100%, không quảng cáo (Ad-Free), không mã theo dõi độc hại**.
+**JBAIkid** là nền tảng Web App giáo dục – giải trí tương tác được thiết kế riêng cho trẻ mầm non và tiểu học. Ứng dụng chạy trực tiếp trên trình duyệt Web (hỗ trợ cài đặt PWA trên máy tính bảng, iPad, máy tính và điện thoại), mang đến môi trường học tập **an toàn, không quảng cáo (Ad-Free)**.
+
+> **Quyền riêng tư**: Dữ liệu tiến độ học tập được lưu trên thiết bị của bé (localStorage / Capacitor Preferences); bản sao lưu phụ huynh **không bao gồm khóa API**. Ứng dụng có thể tải Google Analytics (đếm lượt xem trang, không thu dữ liệu cá nhân của trẻ) **chỉ khi** biến môi trường `NEXT_PUBLIC_GA_ID` được phụ huynh/quản trị viên cấu hình. Khi phụ huynh nhập khóa API cho Cô giáo AI, nội dung hội thoại và giọng nói có thể được gửi tới Gemini / OpenAI / ElevenLabs để xử lý.
 
 ---
 
 ## 🚀 Tính Năng Nổi Bật (Key Features)
 
-### 📚 Kho Video Giáo Dục Chọn Lọc (550 Video)
-- Tuyển tập 550 video chất lượng cao từ các kênh giáo dục trẻ em hàng đầu (Danny Go!, Ms Rachel, Numberblocks, Alphablocks, Super Simple, SciShow Kids, PBS KIDS...).
+### 📚 Kho Video Giáo Dục Chọn Lọc (665 Video)
+- Tuyển tập 665 video màn hình ngang dài (tối thiểu 2 phút, không dùng video Shorts) từ các kênh giáo dục trẻ em hàng đầu (Danny Go!, Ms Rachel, Numberblocks, Alphablocks, Super Simple, SciShow Kids, PBS KIDS...).
 - Phân loại rõ ràng: **Tiếng Anh, Toán tư duy, Khoa học & Tự nhiên, Bài hát thiếu nhi, Kỹ năng sống**.
-- Toàn bộ video được kiểm tra kỹ thuật (thời lượng, khả năng nhúng, video lỗi) trước khi đưa vào kho.
+- Toàn bộ video được kiểm tra kỹ thuật (thời lượng, khả năng nhúng, video lỗi) trước khi đưa vào kho; phát qua `youtube-nocookie.com`, chỉ thưởng sao khi bé thực sự xem.
 
 ### 🎵 Trình Phát Video Bài Hát & Học Từ Vựng
 - 84 bài hát song ngữ Anh - Việt quen thuộc cho bé.
@@ -65,6 +67,12 @@ Khu vực trò chơi nhẹ nhàng, **không cần đọc, không hẹn giờ, kh
 - Học qua nhiều giác quan (hình ảnh, phát âm, câu ví dụ, thao tác chọn), không đọc chữ dài.
 - Ôn tập ngắt quãng theo SRS; sai không bị phạt, sau 2 lần sẽ gợi ý đáp án đúng.
 - Không có đồng hồ đếm ngược, không tự động lặp vô hạn; trẻ được nghỉ hoặc thoát bất cứ lúc nào.
+
+### 🏠 Trải Nghiệm Đơn Giản Cho Bé 3–5 Tuổi
+- Trang chủ chỉ có **4 lựa chọn lớn**: Học / Hát / Xem / Chơi; các mục Ôn tập, Sáng tạo, Truyện thiếu nhi và Khu phụ huynh nằm ở hàng phụ.
+- **2 loại sao**: `Tổng sao đã kiếm` (không bao giờ giảm, dùng để mở khóa cấp độ & thành tích) và `Sao có thể tiêu` (dùng đổi nhãn dán). Tiêu sao không làm khóa lại bài đã mở.
+- Ôn tập ngắt quãng (SRS) phân biệt từ cùng tên ở các chủ đề khác nhau (ví dụ "Orange" màu cam vs trái cam), có nút "Kiểm tra lại" ôn lại ngay không bị lặp thưởng.
+- Khu Phụ huynh (`/parent`): xem thời gian học, giới hạn màn hình, sao lưu/khôi phục (không xuất khóa API), liên kết tới Cô giáo AI & Cuộc gọi Chú Cảnh Sát, xác nhận phụ huynh bằng phép tính (không có đường tắt giữ nút).
 
 ---
 

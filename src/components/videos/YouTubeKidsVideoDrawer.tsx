@@ -36,9 +36,6 @@ export default function YouTubeKidsVideoDrawer({
   const isScrollingRef = useRef(false);
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Pointer position tracker for reliable tap selection
-  const pointerStartPosRef = useRef<{ x: number; y: number; time: number } | null>(null);
-
   // Detect whether device has true hover support (mouse/precision pointer vs touch/iPad)
   const [supportsHover, setSupportsHover] = useState(false);
 
@@ -129,34 +126,6 @@ export default function YouTubeKidsVideoDrawer({
     }, 60);
   };
 
-  // Card interaction handlers: zero-delay tap with distance check
-  const handleCardPointerDown = (e: React.PointerEvent) => {
-    pointerStartPosRef.current = {
-      x: e.clientX,
-      y: e.clientY,
-      time: Date.now(),
-    };
-  };
-
-  const handleCardPointerUp = (id: string, e: React.PointerEvent) => {
-    if (!pointerStartPosRef.current) return;
-    const dx = Math.abs(e.clientX - pointerStartPosRef.current.x);
-    const dy = Math.abs(e.clientY - pointerStartPosRef.current.y);
-    pointerStartPosRef.current = null;
-
-    // If movement is larger than 12px or user was scrolling, treat as swipe/scroll, not tap
-    if (dx > 12 || dy > 12 || hasDraggedRef.current || isScrollingRef.current) {
-      return;
-    }
-
-    // Clean tap: Trigger video immediately
-    playSFX("pop");
-    try {
-      if (navigator.vibrate) navigator.vibrate(10);
-    } catch {}
-    onSelect(id);
-  };
-
   // Convert vertical mouse wheel into horizontal scroll for desktop
   useEffect(() => {
     const tray = scrollTrayRef.current;
@@ -224,7 +193,7 @@ export default function YouTubeKidsVideoDrawer({
                     style={{ fontFamily: "var(--font-heading)" }}
                   >
                     <span>Bé muốn xem bài nào tiếp theo?</span>
-                    <span className="text-[10px] sm:text-[11px] font-bold text-amber-300 bg-amber-400/20 px-2 py-0.5 rounded-full border border-amber-400/30">
+                    <span className="text-sm sm:text-sm font-bold text-amber-300 bg-amber-400/20 px-2 py-0.5 rounded-full border border-amber-400/30">
                       {recommendations.length} gợi ý
                     </span>
                   </h3>
@@ -242,7 +211,7 @@ export default function YouTubeKidsVideoDrawer({
                       onRandomSurprise();
                     }}
                     style={{ touchAction: "manipulation" }}
-                    className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 text-[10px] sm:text-xs font-black flex items-center gap-1 shadow-md shadow-amber-500/30 cursor-pointer active:scale-95 transition-all"
+                    className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 text-sm sm:text-xs font-black flex items-center gap-1 shadow-md shadow-amber-500/30 cursor-pointer active:scale-95 transition-all"
                     title="Mở 1 bài ngẫu nhiên bất ngờ cho bé"
                   >
                     <Sparkles size={13} />
@@ -258,7 +227,7 @@ export default function YouTubeKidsVideoDrawer({
                     onRefresh();
                   }}
                   style={{ touchAction: "manipulation" }}
-                  className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white/15 hover:bg-white/25 active:bg-white/30 text-cyan-300 border border-cyan-400/30 text-[10px] sm:text-xs font-bold flex items-center gap-1 transition-all cursor-pointer active:scale-95"
+                  className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-white/15 hover:bg-white/25 active:bg-white/30 text-cyan-300 border border-cyan-400/30 text-sm sm:text-xs font-bold flex items-center gap-1 transition-all cursor-pointer active:scale-95"
                   title="Đổi danh sách video khác"
                 >
                   <Shuffle size={12} />
@@ -274,7 +243,7 @@ export default function YouTubeKidsVideoDrawer({
                       onToggleAutoPlayNext();
                     }}
                     style={{ touchAction: "manipulation" }}
-                    className={`hidden md:flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold border transition-all cursor-pointer active:scale-95 ${
+                    className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-sm font-bold border transition-all cursor-pointer active:scale-95 ${
                       isAutoPlayNext
                         ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/30"
                         : "bg-white/10 text-white/60 border-white/15"
@@ -337,8 +306,6 @@ export default function YouTubeKidsVideoDrawer({
                   <button
                     type="button"
                     key={item.id}
-                    onPointerDown={handleCardPointerDown}
-                    onPointerUp={(e) => handleCardPointerUp(item.id, e)}
                     onClick={(e) => {
                       if (hasDraggedRef.current || isScrollingRef.current) {
                         e.preventDefault();
@@ -365,14 +332,14 @@ export default function YouTubeKidsVideoDrawer({
 
                       {/* Duration badge */}
                       {item.duration && (
-                        <span className="absolute bottom-1 right-1 text-[9px] font-bold text-white px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-md border border-white/20 pointer-events-none">
+                        <span className="absolute bottom-1 right-1 text-sm font-bold text-white px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-md border border-white/20 pointer-events-none">
                           {item.duration}
                         </span>
                       )}
 
                       {/* Priority label for first card */}
                       {idx === 0 && (
-                        <span className="absolute top-1 left-1 text-[8px] sm:text-[9px] font-black text-slate-950 px-1.5 py-0.5 rounded bg-amber-400 shadow-md pointer-events-none">
+                        <span className="absolute top-1 left-1 text-[8px] sm:text-sm font-black text-slate-950 px-1.5 py-0.5 rounded bg-amber-400 shadow-md pointer-events-none">
                           Tiếp theo
                         </span>
                       )}
@@ -387,7 +354,7 @@ export default function YouTubeKidsVideoDrawer({
 
                     {/* Channel & Title */}
                     <div className="min-w-0 pointer-events-none select-none">
-                      <div className="flex items-center gap-1 text-[10px] text-amber-300 font-bold mb-0.5">
+                      <div className="flex items-center gap-1 text-sm text-amber-300 font-bold mb-0.5">
                         {renderAvatar(item.avatarOrEmoji, {
                           alt: item.channelOrArtist,
                           sizeClass: "w-4 h-4",
@@ -396,7 +363,7 @@ export default function YouTubeKidsVideoDrawer({
                         <span className="truncate">{item.channelOrArtist}</span>
                       </div>
                       <h4
-                        className="text-white text-[11px] sm:text-xs font-bold line-clamp-2 leading-snug group-hover:text-cyan-300 transition-colors"
+                        className="text-white text-sm sm:text-xs font-bold line-clamp-2 leading-snug group-hover:text-cyan-300 transition-colors"
                         style={{ fontFamily: "var(--font-heading)" }}
                       >
                         {item.title}

@@ -6491,54 +6491,416 @@
       {
         "time": 5,
         "text": "Daddy finger, daddy finger, where are you?",
-        "translation": "Bố ngón tay ơi, bố ở nơi đâu?"
+        "translation": "Bố ngón tay ơi, bố ở nơi đâu?",
+        "words": [
+          {
+            "text": "Daddy",
+            "duration": 0.53
+          },
+          {
+            "text": "finger,",
+            "duration": 0.88
+          },
+          {
+            "text": "daddy",
+            "duration": 0.53
+          },
+          {
+            "text": "finger,",
+            "duration": 0.88
+          },
+          {
+            "text": "where",
+            "duration": 0.53
+          },
+          {
+            "text": "are",
+            "duration": 0.41
+          },
+          {
+            "text": "you?",
+            "duration": 1.03
+          }
+        ]
       },
       {
         "time": 10,
         "text": "Here I am, here I am. How do you do?",
-        "translation": "Bố ở đây này, xin chào con yêu!"
+        "translation": "Bố ở đây này, xin chào con yêu!",
+        "words": [
+          {
+            "text": "Here",
+            "duration": 0.59
+          },
+          {
+            "text": "I",
+            "duration": 0.37
+          },
+          {
+            "text": "am,",
+            "duration": 0.66
+          },
+          {
+            "text": "here",
+            "duration": 0.59
+          },
+          {
+            "text": "I",
+            "duration": 0.37
+          },
+          {
+            "text": "am.",
+            "duration": 0.66
+          },
+          {
+            "text": "How",
+            "duration": 0.51
+          },
+          {
+            "text": "do",
+            "duration": 0.44
+          },
+          {
+            "text": "you",
+            "duration": 0.51
+          },
+          {
+            "text": "do?",
+            "duration": 1.1
+          }
+        ]
       },
       {
         "time": 16,
         "text": "Mommy finger, mommy finger, where are you?",
-        "translation": "Mẹ ngón tay ơi, mẹ ở nơi đâu?"
+        "translation": "Mẹ ngón tay ơi, mẹ ở nơi đâu?",
+        "words": [
+          {
+            "text": "Mommy",
+            "duration": 0.53
+          },
+          {
+            "text": "finger,",
+            "duration": 0.88
+          },
+          {
+            "text": "mommy",
+            "duration": 0.53
+          },
+          {
+            "text": "finger,",
+            "duration": 0.88
+          },
+          {
+            "text": "where",
+            "duration": 0.53
+          },
+          {
+            "text": "are",
+            "duration": 0.41
+          },
+          {
+            "text": "you?",
+            "duration": 1.03
+          }
+        ]
       },
       {
         "time": 21,
         "text": "Here I am, here I am. How do you do?",
-        "translation": "Mẹ ở đây này, xin chào con yêu!"
+        "translation": "Mẹ ở đây này, xin chào con yêu!",
+        "words": [
+          {
+            "text": "Here",
+            "duration": 0.59
+          },
+          {
+            "text": "I",
+            "duration": 0.37
+          },
+          {
+            "text": "am,",
+            "duration": 0.66
+          },
+          {
+            "text": "here",
+            "duration": 0.59
+          },
+          {
+            "text": "I",
+            "duration": 0.37
+          },
+          {
+            "text": "am.",
+            "duration": 0.66
+          },
+          {
+            "text": "How",
+            "duration": 0.51
+          },
+          {
+            "text": "do",
+            "duration": 0.44
+          },
+          {
+            "text": "you",
+            "duration": 0.51
+          },
+          {
+            "text": "do?",
+            "duration": 1.1
+          }
+        ]
       },
       {
         "time": 27,
         "text": "Brother finger, brother finger, where are you?",
-        "translation": "Anh ngón tay ơi, anh ở nơi đâu?"
+        "translation": "Anh ngón tay ơi, anh ở nơi đâu?",
+        "words": [
+          {
+            "text": "Brother",
+            "duration": 0.62
+          },
+          {
+            "text": "finger,",
+            "duration": 0.84
+          },
+          {
+            "text": "brother",
+            "duration": 0.62
+          },
+          {
+            "text": "finger,",
+            "duration": 0.84
+          },
+          {
+            "text": "where",
+            "duration": 0.51
+          },
+          {
+            "text": "are",
+            "duration": 0.39
+          },
+          {
+            "text": "you?",
+            "duration": 0.98
+          }
+        ]
       },
       {
         "time": 32,
         "text": "Here I am, here I am. How do you do?",
-        "translation": "Anh ở đây này, xin chào bé ngoan!"
+        "translation": "Anh ở đây này, xin chào bé ngoan!",
+        "words": [
+          {
+            "text": "Here",
+            "duration": 0.59
+          },
+          {
+            "text": "I",
+            "duration": 0.37
+          },
+          {
+            "text": "am,",
+            "duration": 0.66
+          },
+          {
+            "text": "here",
+            "duration": 0.59
+          },
+          {
+            "text": "I",
+            "duration": 0.37
+          },
+          {
+            "text": "am.",
+            "duration": 0.66
+          },
+          {
+            "text": "How",
+            "duration": 0.51
+          },
+          {
+            "text": "do",
+            "duration": 0.44
+          },
+          {
+            "text": "you",
+            "duration": 0.51
+          },
+          {
+            "text": "do?",
+            "duration": 1.1
+          }
+        ]
       },
       {
         "time": 38,
         "text": "Sister finger, sister finger, where are you?",
-        "translation": "Chị ngón tay ơi, chị ở nơi đâu?"
+        "translation": "Chị ngón tay ơi, chị ở nơi đâu?",
+        "words": [
+          {
+            "text": "Sister",
+            "duration": 0.57
+          },
+          {
+            "text": "finger,",
+            "duration": 0.86
+          },
+          {
+            "text": "sister",
+            "duration": 0.57
+          },
+          {
+            "text": "finger,",
+            "duration": 0.86
+          },
+          {
+            "text": "where",
+            "duration": 0.52
+          },
+          {
+            "text": "are",
+            "duration": 0.4
+          },
+          {
+            "text": "you?",
+            "duration": 1.01
+          }
+        ]
       },
       {
         "time": 43,
         "text": "Here I am, here I am. How do you do?",
-        "translation": "Chị ở đây này, xin chào bé ngoan!"
+        "translation": "Chị ở đây này, xin chào bé ngoan!",
+        "words": [
+          {
+            "text": "Here",
+            "duration": 0.59
+          },
+          {
+            "text": "I",
+            "duration": 0.37
+          },
+          {
+            "text": "am,",
+            "duration": 0.66
+          },
+          {
+            "text": "here",
+            "duration": 0.59
+          },
+          {
+            "text": "I",
+            "duration": 0.37
+          },
+          {
+            "text": "am.",
+            "duration": 0.66
+          },
+          {
+            "text": "How",
+            "duration": 0.51
+          },
+          {
+            "text": "do",
+            "duration": 0.44
+          },
+          {
+            "text": "you",
+            "duration": 0.51
+          },
+          {
+            "text": "do?",
+            "duration": 1.1
+          }
+        ]
       },
       {
         "time": 49,
         "text": "Baby finger, baby finger, where are you?",
-        "translation": "Bé ngón tay út, em ở nơi đâu?"
+        "translation": "Bé ngón tay út, em ở nơi đâu?",
+        "words": [
+          {
+            "text": "Baby",
+            "duration": 0.48
+          },
+          {
+            "text": "finger,",
+            "duration": 0.91
+          },
+          {
+            "text": "baby",
+            "duration": 0.48
+          },
+          {
+            "text": "finger,",
+            "duration": 0.91
+          },
+          {
+            "text": "where",
+            "duration": 0.54
+          },
+          {
+            "text": "are",
+            "duration": 0.42
+          },
+          {
+            "text": "you?",
+            "duration": 1.06
+          }
+        ]
       },
       {
         "time": 54,
         "text": "Here I am, here I am. How do you do?",
-        "translation": "Em ở đây này, xin chào cả nhà!"
+        "translation": "Em ở đây này, xin chào cả nhà!",
+        "words": [
+          {
+            "text": "Here",
+            "duration": 0.81
+          },
+          {
+            "text": "I",
+            "duration": 0.51
+          },
+          {
+            "text": "am,",
+            "duration": 0.91
+          },
+          {
+            "text": "here",
+            "duration": 0.81
+          },
+          {
+            "text": "I",
+            "duration": 0.51
+          },
+          {
+            "text": "am.",
+            "duration": 0.91
+          },
+          {
+            "text": "How",
+            "duration": 0.71
+          },
+          {
+            "text": "do",
+            "duration": 0.61
+          },
+          {
+            "text": "you",
+            "duration": 0.71
+          },
+          {
+            "text": "do?",
+            "duration": 1.52
+          }
+        ]
       }
-    ]
+    ],
+    "aiSynced": false,
+    "syncMethod": "heuristic"
   },
   {
     "id": "five-little-ducks",
@@ -6572,74 +6934,488 @@
       {
         "time": 6,
         "text": "Five little ducks went out one day",
-        "translation": "Năm chú vịt con rủ nhau đi chơi xa"
+        "translation": "Năm chú vịt con rủ nhau đi chơi xa",
+        "words": [
+          {
+            "text": "Five",
+            "duration": 0.46
+          },
+          {
+            "text": "little",
+            "duration": 0.57
+          },
+          {
+            "text": "ducks",
+            "duration": 0.51
+          },
+          {
+            "text": "went",
+            "duration": 0.46
+          },
+          {
+            "text": "out",
+            "duration": 0.4
+          },
+          {
+            "text": "one",
+            "duration": 0.4
+          },
+          {
+            "text": "day",
+            "duration": 1
+          }
+        ]
       },
       {
         "time": 10,
         "text": "Over the hill and far away",
-        "translation": "Vượt qua ngọn đồi và đi thật xa"
+        "translation": "Vượt qua ngọn đồi và đi thật xa",
+        "words": [
+          {
+            "text": "Over",
+            "duration": 0.53
+          },
+          {
+            "text": "the",
+            "duration": 0.47
+          },
+          {
+            "text": "hill",
+            "duration": 0.53
+          },
+          {
+            "text": "and",
+            "duration": 0.47
+          },
+          {
+            "text": "far",
+            "duration": 0.47
+          },
+          {
+            "text": "away",
+            "duration": 1.33
+          }
+        ]
       },
       {
         "time": 14,
         "text": "Mother duck said, 'Quack, quack, quack, quack'",
-        "translation": "Vịt mẹ gọi: 'Cạp cạp cạp cạp mau về thôi'"
+        "translation": "Vịt mẹ gọi: 'Cạp cạp cạp cạp mau về thôi'",
+        "words": [
+          {
+            "text": "Mother",
+            "duration": 0.41
+          },
+          {
+            "text": "duck",
+            "duration": 0.33
+          },
+          {
+            "text": "said,",
+            "duration": 0.49
+          },
+          {
+            "text": "'Quack,",
+            "duration": 0.55
+          },
+          {
+            "text": "quack,",
+            "duration": 0.55
+          },
+          {
+            "text": "quack,",
+            "duration": 0.55
+          },
+          {
+            "text": "quack'",
+            "duration": 0.92
+          }
+        ]
       },
       {
         "time": 18,
         "text": "But only four little ducks came back",
-        "translation": "Nhưng chỉ có bốn chú vịt con quay về"
+        "translation": "Nhưng chỉ có bốn chú vịt con quay về",
+        "words": [
+          {
+            "text": "But",
+            "duration": 0.35
+          },
+          {
+            "text": "only",
+            "duration": 0.4
+          },
+          {
+            "text": "four",
+            "duration": 0.4
+          },
+          {
+            "text": "little",
+            "duration": 0.5
+          },
+          {
+            "text": "ducks",
+            "duration": 0.45
+          },
+          {
+            "text": "came",
+            "duration": 0.4
+          },
+          {
+            "text": "back",
+            "duration": 1
+          }
+        ]
       },
       {
         "time": 24,
         "text": "Four little ducks went out one day",
-        "translation": "Bốn chú vịt con rủ nhau đi chơi xa"
+        "translation": "Bốn chú vịt con rủ nhau đi chơi xa",
+        "words": [
+          {
+            "text": "Four",
+            "duration": 0.46
+          },
+          {
+            "text": "little",
+            "duration": 0.57
+          },
+          {
+            "text": "ducks",
+            "duration": 0.51
+          },
+          {
+            "text": "went",
+            "duration": 0.46
+          },
+          {
+            "text": "out",
+            "duration": 0.4
+          },
+          {
+            "text": "one",
+            "duration": 0.4
+          },
+          {
+            "text": "day",
+            "duration": 1
+          }
+        ]
       },
       {
         "time": 28,
         "text": "Over the hill and far away",
-        "translation": "Vượt qua ngọn đồi và đi thật xa"
+        "translation": "Vượt qua ngọn đồi và đi thật xa",
+        "words": [
+          {
+            "text": "Over",
+            "duration": 0.53
+          },
+          {
+            "text": "the",
+            "duration": 0.47
+          },
+          {
+            "text": "hill",
+            "duration": 0.53
+          },
+          {
+            "text": "and",
+            "duration": 0.47
+          },
+          {
+            "text": "far",
+            "duration": 0.47
+          },
+          {
+            "text": "away",
+            "duration": 1.33
+          }
+        ]
       },
       {
         "time": 32,
         "text": "Mother duck said, 'Quack, quack, quack, quack'",
-        "translation": "Vịt mẹ gọi: 'Cạp cạp cạp cạp mau về thôi'"
+        "translation": "Vịt mẹ gọi: 'Cạp cạp cạp cạp mau về thôi'",
+        "words": [
+          {
+            "text": "Mother",
+            "duration": 0.41
+          },
+          {
+            "text": "duck",
+            "duration": 0.33
+          },
+          {
+            "text": "said,",
+            "duration": 0.49
+          },
+          {
+            "text": "'Quack,",
+            "duration": 0.55
+          },
+          {
+            "text": "quack,",
+            "duration": 0.55
+          },
+          {
+            "text": "quack,",
+            "duration": 0.55
+          },
+          {
+            "text": "quack'",
+            "duration": 0.92
+          }
+        ]
       },
       {
         "time": 36,
         "text": "But only three little ducks came back",
-        "translation": "Nhưng chỉ có ba chú vịt con quay về"
+        "translation": "Nhưng chỉ có ba chú vịt con quay về",
+        "words": [
+          {
+            "text": "But",
+            "duration": 0.35
+          },
+          {
+            "text": "only",
+            "duration": 0.39
+          },
+          {
+            "text": "three",
+            "duration": 0.44
+          },
+          {
+            "text": "little",
+            "duration": 0.49
+          },
+          {
+            "text": "ducks",
+            "duration": 0.44
+          },
+          {
+            "text": "came",
+            "duration": 0.39
+          },
+          {
+            "text": "back",
+            "duration": 0.99
+          }
+        ]
       },
       {
         "time": 42,
         "text": "Three little ducks went out one day",
-        "translation": "Ba chú vịt con rủ nhau đi chơi xa"
+        "translation": "Ba chú vịt con rủ nhau đi chơi xa",
+        "words": [
+          {
+            "text": "Three",
+            "duration": 0.51
+          },
+          {
+            "text": "little",
+            "duration": 0.56
+          },
+          {
+            "text": "ducks",
+            "duration": 0.51
+          },
+          {
+            "text": "went",
+            "duration": 0.45
+          },
+          {
+            "text": "out",
+            "duration": 0.39
+          },
+          {
+            "text": "one",
+            "duration": 0.39
+          },
+          {
+            "text": "day",
+            "duration": 0.99
+          }
+        ]
       },
       {
         "time": 46,
         "text": "Over the hill and far away",
-        "translation": "Vượt qua ngọn đồi và đi thật xa"
+        "translation": "Vượt qua ngọn đồi và đi thật xa",
+        "words": [
+          {
+            "text": "Over",
+            "duration": 0.53
+          },
+          {
+            "text": "the",
+            "duration": 0.47
+          },
+          {
+            "text": "hill",
+            "duration": 0.53
+          },
+          {
+            "text": "and",
+            "duration": 0.47
+          },
+          {
+            "text": "far",
+            "duration": 0.47
+          },
+          {
+            "text": "away",
+            "duration": 1.33
+          }
+        ]
       },
       {
         "time": 50,
         "text": "Mother duck said, 'Quack, quack, quack, quack'",
-        "translation": "Vịt mẹ gọi: 'Cạp cạp cạp cạp mau về thôi'"
+        "translation": "Vịt mẹ gọi: 'Cạp cạp cạp cạp mau về thôi'",
+        "words": [
+          {
+            "text": "Mother",
+            "duration": 0.41
+          },
+          {
+            "text": "duck",
+            "duration": 0.33
+          },
+          {
+            "text": "said,",
+            "duration": 0.49
+          },
+          {
+            "text": "'Quack,",
+            "duration": 0.55
+          },
+          {
+            "text": "quack,",
+            "duration": 0.55
+          },
+          {
+            "text": "quack,",
+            "duration": 0.55
+          },
+          {
+            "text": "quack'",
+            "duration": 0.92
+          }
+        ]
       },
       {
         "time": 54,
         "text": "But only two little ducks came back",
-        "translation": "Nhưng chỉ có hai chú vịt con quay về"
+        "translation": "Nhưng chỉ có hai chú vịt con quay về",
+        "words": [
+          {
+            "text": "But",
+            "duration": 0.36
+          },
+          {
+            "text": "only",
+            "duration": 0.41
+          },
+          {
+            "text": "two",
+            "duration": 0.36
+          },
+          {
+            "text": "little",
+            "duration": 0.51
+          },
+          {
+            "text": "ducks",
+            "duration": 0.46
+          },
+          {
+            "text": "came",
+            "duration": 0.41
+          },
+          {
+            "text": "back",
+            "duration": 1.01
+          }
+        ]
       },
       {
         "time": 60,
         "text": "Sad mother duck went out one day",
-        "translation": "Vịt mẹ buồn rầu bước ra ngoài tìm con"
+        "translation": "Vịt mẹ buồn rầu bước ra ngoài tìm con",
+        "words": [
+          {
+            "text": "Sad",
+            "duration": 0.52
+          },
+          {
+            "text": "mother",
+            "duration": 0.74
+          },
+          {
+            "text": "duck",
+            "duration": 0.6
+          },
+          {
+            "text": "went",
+            "duration": 0.6
+          },
+          {
+            "text": "out",
+            "duration": 0.52
+          },
+          {
+            "text": "one",
+            "duration": 0.52
+          },
+          {
+            "text": "day",
+            "duration": 1.3
+          }
+        ]
       },
       {
         "time": 65,
         "text": "And all the five little ducks came back!",
-        "translation": "Và cả năm chú vịt con đều đã trở về!"
+        "translation": "Và cả năm chú vịt con đều đã trở về!",
+        "words": [
+          {
+            "text": "And",
+            "duration": 0.59
+          },
+          {
+            "text": "all",
+            "duration": 0.59
+          },
+          {
+            "text": "the",
+            "duration": 0.59
+          },
+          {
+            "text": "five",
+            "duration": 0.67
+          },
+          {
+            "text": "little",
+            "duration": 0.84
+          },
+          {
+            "text": "ducks",
+            "duration": 0.76
+          },
+          {
+            "text": "came",
+            "duration": 0.67
+          },
+          {
+            "text": "back!",
+            "duration": 1.68
+          }
+        ]
       }
-    ]
+    ],
+    "aiSynced": false,
+    "syncMethod": "heuristic"
   },
   {
     "id": "open-shut-them",
@@ -6673,44 +7449,266 @@
       {
         "time": 4,
         "text": "Open, shut them, open, shut them",
-        "translation": "Mở bàn tay ra, nắm chặt tay lại"
+        "translation": "Mở bàn tay ra, nắm chặt tay lại",
+        "words": [
+          {
+            "text": "Open,",
+            "duration": 0.63
+          },
+          {
+            "text": "shut",
+            "duration": 0.42
+          },
+          {
+            "text": "them,",
+            "duration": 0.63
+          },
+          {
+            "text": "open,",
+            "duration": 0.63
+          },
+          {
+            "text": "shut",
+            "duration": 0.42
+          },
+          {
+            "text": "them",
+            "duration": 1.06
+          }
+        ]
       },
       {
         "time": 8,
         "text": "Give a little clap, clap, clap",
-        "translation": "Bé hãy vỗ tay thật vui nào"
+        "translation": "Bé hãy vỗ tay thật vui nào",
+        "words": [
+          {
+            "text": "Give",
+            "duration": 0.36
+          },
+          {
+            "text": "a",
+            "duration": 0.22
+          },
+          {
+            "text": "little",
+            "duration": 0.45
+          },
+          {
+            "text": "clap,",
+            "duration": 0.54
+          },
+          {
+            "text": "clap,",
+            "duration": 0.54
+          },
+          {
+            "text": "clap",
+            "duration": 0.9
+          }
+        ]
       },
       {
         "time": 13,
         "text": "Open, shut them, open, shut them",
-        "translation": "Mở bàn tay ra, nắm chặt tay lại"
+        "translation": "Mở bàn tay ra, nắm chặt tay lại",
+        "words": [
+          {
+            "text": "Open,",
+            "duration": 0.63
+          },
+          {
+            "text": "shut",
+            "duration": 0.42
+          },
+          {
+            "text": "them,",
+            "duration": 0.63
+          },
+          {
+            "text": "open,",
+            "duration": 0.63
+          },
+          {
+            "text": "shut",
+            "duration": 0.42
+          },
+          {
+            "text": "them",
+            "duration": 1.06
+          }
+        ]
       },
       {
         "time": 17,
         "text": "Put them in your lap, lap, lap",
-        "translation": "Đặt tay ngay ngắn trên đùi bé ngoan"
+        "translation": "Đặt tay ngay ngắn trên đùi bé ngoan",
+        "words": [
+          {
+            "text": "Put",
+            "duration": 0.5
+          },
+          {
+            "text": "them",
+            "duration": 0.57
+          },
+          {
+            "text": "in",
+            "duration": 0.43
+          },
+          {
+            "text": "your",
+            "duration": 0.57
+          },
+          {
+            "text": "lap,",
+            "duration": 0.75
+          },
+          {
+            "text": "lap,",
+            "duration": 0.75
+          },
+          {
+            "text": "lap",
+            "duration": 1.24
+          }
+        ]
       },
       {
         "time": 22,
         "text": "Creep them, crawl them, creep them, crawl them",
-        "translation": "Nhúc nhích từng ngón bò lên nào"
+        "translation": "Nhúc nhích từng ngón bò lên nào",
+        "words": [
+          {
+            "text": "Creep",
+            "duration": 0.37
+          },
+          {
+            "text": "them,",
+            "duration": 0.5
+          },
+          {
+            "text": "crawl",
+            "duration": 0.37
+          },
+          {
+            "text": "them,",
+            "duration": 0.5
+          },
+          {
+            "text": "creep",
+            "duration": 0.37
+          },
+          {
+            "text": "them,",
+            "duration": 0.5
+          },
+          {
+            "text": "crawl",
+            "duration": 0.37
+          },
+          {
+            "text": "them",
+            "duration": 0.83
+          }
+        ]
       },
       {
         "time": 26,
         "text": "Right up to your chin, chin, chin",
-        "translation": "Bò lên tới tận cằm của bé rồi"
+        "translation": "Bò lên tới tận cằm của bé rồi",
+        "words": [
+          {
+            "text": "Right",
+            "duration": 0.59
+          },
+          {
+            "text": "up",
+            "duration": 0.39
+          },
+          {
+            "text": "to",
+            "duration": 0.39
+          },
+          {
+            "text": "your",
+            "duration": 0.53
+          },
+          {
+            "text": "chin,",
+            "duration": 0.79
+          },
+          {
+            "text": "chin,",
+            "duration": 0.79
+          },
+          {
+            "text": "chin",
+            "duration": 1.32
+          }
+        ]
       },
       {
         "time": 31,
         "text": "Open wide your little mouth",
-        "translation": "Mở rộng chiếc miệng nhỏ xinh xắn ra"
+        "translation": "Mở rộng chiếc miệng nhỏ xinh xắn ra",
+        "words": [
+          {
+            "text": "Open",
+            "duration": 0.54
+          },
+          {
+            "text": "wide",
+            "duration": 0.54
+          },
+          {
+            "text": "your",
+            "duration": 0.54
+          },
+          {
+            "text": "little",
+            "duration": 0.67
+          },
+          {
+            "text": "mouth",
+            "duration": 1.51
+          }
+        ]
       },
       {
         "time": 35,
         "text": "But do not let them in!",
-        "translation": "Nhưng chớ để tay chui vào miệng nhé!"
+        "translation": "Nhưng chớ để tay chui vào miệng nhé!",
+        "words": [
+          {
+            "text": "But",
+            "duration": 0.67
+          },
+          {
+            "text": "do",
+            "duration": 0.58
+          },
+          {
+            "text": "not",
+            "duration": 0.67
+          },
+          {
+            "text": "let",
+            "duration": 0.67
+          },
+          {
+            "text": "them",
+            "duration": 0.77
+          },
+          {
+            "text": "in!",
+            "duration": 1.44
+          }
+        ]
       }
-    ]
+    ],
+    "aiSynced": false,
+    "syncMethod": "heuristic"
   },
   {
     "id": "rain-rain-go-away",
@@ -6744,49 +7742,217 @@
       {
         "time": 5,
         "text": "Rain, rain, go away",
-        "translation": "Mưa ơi mưa hãy mau tạnh đi"
+        "translation": "Mưa ơi mưa hãy mau tạnh đi",
+        "words": [
+          {
+            "text": "Rain,",
+            "duration": 0.48
+          },
+          {
+            "text": "rain,",
+            "duration": 0.48
+          },
+          {
+            "text": "go",
+            "duration": 0.24
+          },
+          {
+            "text": "away",
+            "duration": 0.8
+          }
+        ]
       },
       {
         "time": 9,
         "text": "Come again another day",
-        "translation": "Hẹn hôm khác mưa hãy quay lại nhé"
+        "translation": "Hẹn hôm khác mưa hãy quay lại nhé",
+        "words": [
+          {
+            "text": "Come",
+            "duration": 0.35
+          },
+          {
+            "text": "again",
+            "duration": 0.4
+          },
+          {
+            "text": "another",
+            "duration": 0.48
+          },
+          {
+            "text": "day",
+            "duration": 0.77
+          }
+        ]
       },
       {
         "time": 13,
         "text": "Little Johnny wants to play",
-        "translation": "Bé Johnny đang muốn được ra sân chơi"
+        "translation": "Bé Johnny đang muốn được ra sân chơi",
+        "words": [
+          {
+            "text": "Little",
+            "duration": 0.69
+          },
+          {
+            "text": "Johnny",
+            "duration": 0.69
+          },
+          {
+            "text": "wants",
+            "duration": 0.62
+          },
+          {
+            "text": "to",
+            "duration": 0.41
+          },
+          {
+            "text": "play",
+            "duration": 1.38
+          }
+        ]
       },
       {
         "time": 17,
         "text": "Rain, rain, go away",
-        "translation": "Mưa ơi mưa mau tan biến đi nào"
+        "translation": "Mưa ơi mưa mau tan biến đi nào",
+        "words": [
+          {
+            "text": "Rain,",
+            "duration": 0.48
+          },
+          {
+            "text": "rain,",
+            "duration": 0.48
+          },
+          {
+            "text": "go",
+            "duration": 0.24
+          },
+          {
+            "text": "away",
+            "duration": 0.8
+          }
+        ]
       },
       {
         "time": 22,
         "text": "Rain, rain, go away",
-        "translation": "Mưa ơi mưa hãy mau tạnh đi"
+        "translation": "Mưa ơi mưa hãy mau tạnh đi",
+        "words": [
+          {
+            "text": "Rain,",
+            "duration": 0.48
+          },
+          {
+            "text": "rain,",
+            "duration": 0.48
+          },
+          {
+            "text": "go",
+            "duration": 0.24
+          },
+          {
+            "text": "away",
+            "duration": 0.8
+          }
+        ]
       },
       {
         "time": 26,
         "text": "Daddy wants to play",
-        "translation": "Bố cũng muốn cùng bé vui chơi"
+        "translation": "Bố cũng muốn cùng bé vui chơi",
+        "words": [
+          {
+            "text": "Daddy",
+            "duration": 0.41
+          },
+          {
+            "text": "wants",
+            "duration": 0.41
+          },
+          {
+            "text": "to",
+            "duration": 0.27
+          },
+          {
+            "text": "play",
+            "duration": 0.91
+          }
+        ]
       },
       {
         "time": 30,
         "text": "Rain, rain, go away",
-        "translation": "Mưa ơi mưa mau tan biến đi nào"
+        "translation": "Mưa ơi mưa mau tan biến đi nào",
+        "words": [
+          {
+            "text": "Rain,",
+            "duration": 0.48
+          },
+          {
+            "text": "rain,",
+            "duration": 0.48
+          },
+          {
+            "text": "go",
+            "duration": 0.24
+          },
+          {
+            "text": "away",
+            "duration": 0.8
+          }
+        ]
       },
       {
         "time": 35,
         "text": "Mommy wants to play",
-        "translation": "Mẹ cũng muốn cùng bé vui chơi"
+        "translation": "Mẹ cũng muốn cùng bé vui chơi",
+        "words": [
+          {
+            "text": "Mommy",
+            "duration": 0.41
+          },
+          {
+            "text": "wants",
+            "duration": 0.41
+          },
+          {
+            "text": "to",
+            "duration": 0.27
+          },
+          {
+            "text": "play",
+            "duration": 0.91
+          }
+        ]
       },
       {
         "time": 39,
         "text": "Rain, rain, go away!",
-        "translation": "Mưa ơi mưa hãy đi xa thật xa!"
+        "translation": "Mưa ơi mưa hãy đi xa thật xa!",
+        "words": [
+          {
+            "text": "Rain,",
+            "duration": 0.77
+          },
+          {
+            "text": "rain,",
+            "duration": 0.77
+          },
+          {
+            "text": "go",
+            "duration": 0.38
+          },
+          {
+            "text": "away!",
+            "duration": 1.28
+          }
+        ]
       }
-    ]
+    ],
+    "aiSynced": false,
+    "syncMethod": "heuristic"
   },
   {
     "id": "humpty-dumpty",
@@ -6820,24 +7986,138 @@
       {
         "time": 4,
         "text": "Humpty Dumpty sat on a wall",
-        "translation": "Chú trứng Humpty ngồi trên bức tường cao"
+        "translation": "Chú trứng Humpty ngồi trên bức tường cao",
+        "words": [
+          {
+            "text": "Humpty",
+            "duration": 0.52
+          },
+          {
+            "text": "Dumpty",
+            "duration": 0.52
+          },
+          {
+            "text": "sat",
+            "duration": 0.36
+          },
+          {
+            "text": "on",
+            "duration": 0.31
+          },
+          {
+            "text": "a",
+            "duration": 0.26
+          },
+          {
+            "text": "wall",
+            "duration": 1.03
+          }
+        ]
       },
       {
         "time": 9,
         "text": "Humpty Dumpty had a great fall",
-        "translation": "Humpty sẩy chân rơi nhào xuống đất"
+        "translation": "Humpty sẩy chân rơi nhào xuống đất",
+        "words": [
+          {
+            "text": "Humpty",
+            "duration": 0.49
+          },
+          {
+            "text": "Dumpty",
+            "duration": 0.49
+          },
+          {
+            "text": "had",
+            "duration": 0.34
+          },
+          {
+            "text": "a",
+            "duration": 0.25
+          },
+          {
+            "text": "great",
+            "duration": 0.44
+          },
+          {
+            "text": "fall",
+            "duration": 0.98
+          }
+        ]
       },
       {
         "time": 14,
         "text": "All the King's horses and all the King's men",
-        "translation": "Tất cả kỵ binh và tướng quân của vua"
+        "translation": "Tất cả kỵ binh và tướng quân của vua",
+        "words": [
+          {
+            "text": "All",
+            "duration": 0.42
+          },
+          {
+            "text": "the",
+            "duration": 0.42
+          },
+          {
+            "text": "King's",
+            "duration": 0.54
+          },
+          {
+            "text": "horses",
+            "duration": 0.6
+          },
+          {
+            "text": "and",
+            "duration": 0.42
+          },
+          {
+            "text": "all",
+            "duration": 0.42
+          },
+          {
+            "text": "the",
+            "duration": 0.42
+          },
+          {
+            "text": "King's",
+            "duration": 0.54
+          },
+          {
+            "text": "men",
+            "duration": 1.04
+          }
+        ]
       },
       {
         "time": 19,
         "text": "Couldn't put Humpty together again",
-        "translation": "Không thể ghép chú trứng lành lặn như xưa"
+        "translation": "Không thể ghép chú trứng lành lặn như xưa",
+        "words": [
+          {
+            "text": "Couldn't",
+            "duration": 0.7
+          },
+          {
+            "text": "put",
+            "duration": 0.45
+          },
+          {
+            "text": "Humpty",
+            "duration": 0.64
+          },
+          {
+            "text": "together",
+            "duration": 0.77
+          },
+          {
+            "text": "again",
+            "duration": 1.44
+          }
+        ]
       }
-    ]
+    ],
+    "aiSynced": false,
+    "syncMethod": "heuristic"
   },
   {
     "id": "down-by-the-bay",
@@ -6871,29 +8151,189 @@
       {
         "time": 5,
         "text": "Down by the bay, where the watermelons grow",
-        "translation": "Dưới bờ vịnh xanh, nơi dưa hấu trổ bông"
+        "translation": "Dưới bờ vịnh xanh, nơi dưa hấu trổ bông",
+        "words": [
+          {
+            "text": "Down",
+            "duration": 0.47
+          },
+          {
+            "text": "by",
+            "duration": 0.35
+          },
+          {
+            "text": "the",
+            "duration": 0.41
+          },
+          {
+            "text": "bay,",
+            "duration": 0.61
+          },
+          {
+            "text": "where",
+            "duration": 0.52
+          },
+          {
+            "text": "the",
+            "duration": 0.41
+          },
+          {
+            "text": "watermelons",
+            "duration": 0.87
+          },
+          {
+            "text": "grow",
+            "duration": 1.16
+          }
+        ]
       },
       {
         "time": 10,
         "text": "Back to my home, I dare not go",
-        "translation": "Về lại nhà mình, bé chẳng dám đâu"
+        "translation": "Về lại nhà mình, bé chẳng dám đâu",
+        "words": [
+          {
+            "text": "Back",
+            "duration": 0.45
+          },
+          {
+            "text": "to",
+            "duration": 0.34
+          },
+          {
+            "text": "my",
+            "duration": 0.34
+          },
+          {
+            "text": "home,",
+            "duration": 0.68
+          },
+          {
+            "text": "I",
+            "duration": 0.28
+          },
+          {
+            "text": "dare",
+            "duration": 0.45
+          },
+          {
+            "text": "not",
+            "duration": 0.4
+          },
+          {
+            "text": "go",
+            "duration": 0.85
+          }
+        ]
       },
       {
         "time": 14,
         "text": "For if I do, my mother will say",
-        "translation": "Vì nếu bé về, mẹ sẽ hỏi ngay"
+        "translation": "Vì nếu bé về, mẹ sẽ hỏi ngay",
+        "words": [
+          {
+            "text": "For",
+            "duration": 0.49
+          },
+          {
+            "text": "if",
+            "duration": 0.42
+          },
+          {
+            "text": "I",
+            "duration": 0.35
+          },
+          {
+            "text": "do,",
+            "duration": 0.63
+          },
+          {
+            "text": "my",
+            "duration": 0.42
+          },
+          {
+            "text": "mother",
+            "duration": 0.7
+          },
+          {
+            "text": "will",
+            "duration": 0.56
+          },
+          {
+            "text": "say",
+            "duration": 1.23
+          }
+        ]
       },
       {
         "time": 19,
         "text": "'Did you ever see a bear combing his hair?'",
-        "translation": "'Con có thấy chú gấu chải tóc mượt mà?'"
+        "translation": "'Con có thấy chú gấu chải tóc mượt mà?'",
+        "words": [
+          {
+            "text": "'Did",
+            "duration": 0.42
+          },
+          {
+            "text": "you",
+            "duration": 0.42
+          },
+          {
+            "text": "ever",
+            "duration": 0.48
+          },
+          {
+            "text": "see",
+            "duration": 0.42
+          },
+          {
+            "text": "a",
+            "duration": 0.3
+          },
+          {
+            "text": "bear",
+            "duration": 0.48
+          },
+          {
+            "text": "combing",
+            "duration": 0.66
+          },
+          {
+            "text": "his",
+            "duration": 0.42
+          },
+          {
+            "text": "hair?'",
+            "duration": 1.2
+          }
+        ]
       },
       {
         "time": 24,
         "text": "Down by the bay!",
-        "translation": "Ở ngay bờ vịnh xanh!"
+        "translation": "Ở ngay bờ vịnh xanh!",
+        "words": [
+          {
+            "text": "Down",
+            "duration": 0.66
+          },
+          {
+            "text": "by",
+            "duration": 0.5
+          },
+          {
+            "text": "the",
+            "duration": 0.58
+          },
+          {
+            "text": "bay!",
+            "duration": 1.45
+          }
+        ]
       }
-    ]
+    ],
+    "aiSynced": false,
+    "syncMethod": "heuristic"
   },
   {
     "id": "ants-go-marching",
@@ -6927,29 +8367,217 @@
       {
         "time": 5,
         "text": "The ants go marching one by one, hurrah, hurrah",
-        "translation": "Đoàn kiến hành quân từng con một, hoan hô, hoan hô"
+        "translation": "Đoàn kiến hành quân từng con một, hoan hô, hoan hô",
+        "words": [
+          {
+            "text": "The",
+            "duration": 0.35
+          },
+          {
+            "text": "ants",
+            "duration": 0.4
+          },
+          {
+            "text": "go",
+            "duration": 0.3
+          },
+          {
+            "text": "marching",
+            "duration": 0.6
+          },
+          {
+            "text": "one",
+            "duration": 0.35
+          },
+          {
+            "text": "by",
+            "duration": 0.3
+          },
+          {
+            "text": "one,",
+            "duration": 0.52
+          },
+          {
+            "text": "hurrah,",
+            "duration": 0.75
+          },
+          {
+            "text": "hurrah",
+            "duration": 1.24
+          }
+        ]
       },
       {
         "time": 10,
         "text": "The ants go marching one by one, hurrah, hurrah",
-        "translation": "Đoàn kiến hành quân từng con một, hoan hô, hoan hô"
+        "translation": "Đoàn kiến hành quân từng con một, hoan hô, hoan hô",
+        "words": [
+          {
+            "text": "The",
+            "duration": 0.35
+          },
+          {
+            "text": "ants",
+            "duration": 0.4
+          },
+          {
+            "text": "go",
+            "duration": 0.3
+          },
+          {
+            "text": "marching",
+            "duration": 0.6
+          },
+          {
+            "text": "one",
+            "duration": 0.35
+          },
+          {
+            "text": "by",
+            "duration": 0.3
+          },
+          {
+            "text": "one,",
+            "duration": 0.52
+          },
+          {
+            "text": "hurrah,",
+            "duration": 0.75
+          },
+          {
+            "text": "hurrah",
+            "duration": 1.24
+          }
+        ]
       },
       {
         "time": 15,
         "text": "The little one stops to suck his thumb",
-        "translation": "Chú kiến bé nhất dừng lại mút ngón tay"
+        "translation": "Chú kiến bé nhất dừng lại mút ngón tay",
+        "words": [
+          {
+            "text": "The",
+            "duration": 0.35
+          },
+          {
+            "text": "little",
+            "duration": 0.5
+          },
+          {
+            "text": "one",
+            "duration": 0.35
+          },
+          {
+            "text": "stops",
+            "duration": 0.45
+          },
+          {
+            "text": "to",
+            "duration": 0.3
+          },
+          {
+            "text": "suck",
+            "duration": 0.4
+          },
+          {
+            "text": "his",
+            "duration": 0.35
+          },
+          {
+            "text": "thumb",
+            "duration": 1.12
+          }
+        ]
       },
       {
         "time": 19,
         "text": "And they all go marching down to the ground",
-        "translation": "Rồi tất cả cùng hành quân xuống lòng đất"
+        "translation": "Rồi tất cả cùng hành quân xuống lòng đất",
+        "words": [
+          {
+            "text": "And",
+            "duration": 0.31
+          },
+          {
+            "text": "they",
+            "duration": 0.35
+          },
+          {
+            "text": "all",
+            "duration": 0.31
+          },
+          {
+            "text": "go",
+            "duration": 0.27
+          },
+          {
+            "text": "marching",
+            "duration": 0.53
+          },
+          {
+            "text": "down",
+            "duration": 0.35
+          },
+          {
+            "text": "to",
+            "duration": 0.27
+          },
+          {
+            "text": "the",
+            "duration": 0.31
+          },
+          {
+            "text": "ground",
+            "duration": 1.1
+          }
+        ]
       },
       {
         "time": 23,
         "text": "To get out of the rain, BOOM! BOOM! BOOM!",
-        "translation": "Để tránh cơn mưa rào, BÙM! BÙM! BÙM!"
+        "translation": "Để tránh cơn mưa rào, BÙM! BÙM! BÙM!",
+        "words": [
+          {
+            "text": "To",
+            "duration": 0.49
+          },
+          {
+            "text": "get",
+            "duration": 0.57
+          },
+          {
+            "text": "out",
+            "duration": 0.57
+          },
+          {
+            "text": "of",
+            "duration": 0.49
+          },
+          {
+            "text": "the",
+            "duration": 0.57
+          },
+          {
+            "text": "rain,",
+            "duration": 0.97
+          },
+          {
+            "text": "BOOM!",
+            "duration": 0.97
+          },
+          {
+            "text": "BOOM!",
+            "duration": 0.97
+          },
+          {
+            "text": "BOOM!",
+            "duration": 1.62
+          }
+        ]
       }
-    ]
+    ],
+    "aiSynced": false,
+    "syncMethod": "heuristic"
   },
   {
     "id": "apples-and-bananas",
@@ -6983,24 +8611,222 @@
       {
         "time": 4,
         "text": "I like to eat, eat, eat apples and bananas",
-        "translation": "Bé rất thích ăn, ăn táo thơm và chuối ngọt"
+        "translation": "Bé rất thích ăn, ăn táo thơm và chuối ngọt",
+        "words": [
+          {
+            "text": "I",
+            "duration": 0.25
+          },
+          {
+            "text": "like",
+            "duration": 0.39
+          },
+          {
+            "text": "to",
+            "duration": 0.3
+          },
+          {
+            "text": "eat,",
+            "duration": 0.52
+          },
+          {
+            "text": "eat,",
+            "duration": 0.52
+          },
+          {
+            "text": "eat",
+            "duration": 0.34
+          },
+          {
+            "text": "apples",
+            "duration": 0.49
+          },
+          {
+            "text": "and",
+            "duration": 0.34
+          },
+          {
+            "text": "bananas",
+            "duration": 1.35
+          }
+        ]
       },
       {
         "time": 11,
         "text": "I like to eat, eat, eat apples and bananas",
-        "translation": "Bé rất thích ăn, ăn táo thơm và chuối ngọt"
+        "translation": "Bé rất thích ăn, ăn táo thơm và chuối ngọt",
+        "words": [
+          {
+            "text": "I",
+            "duration": 0.25
+          },
+          {
+            "text": "like",
+            "duration": 0.39
+          },
+          {
+            "text": "to",
+            "duration": 0.3
+          },
+          {
+            "text": "eat,",
+            "duration": 0.52
+          },
+          {
+            "text": "eat,",
+            "duration": 0.52
+          },
+          {
+            "text": "eat",
+            "duration": 0.34
+          },
+          {
+            "text": "apples",
+            "duration": 0.49
+          },
+          {
+            "text": "and",
+            "duration": 0.34
+          },
+          {
+            "text": "bananas",
+            "duration": 1.35
+          }
+        ]
       },
       {
         "time": 18,
         "text": "Now change the vowel sound to A: I like to ate, ate, ate ay-ples and ba-nay-nays",
-        "translation": "Đổi sang âm A nào: Bé thích ăn táo và chuối ngọt ngào"
+        "translation": "Đổi sang âm A nào: Bé thích ăn táo và chuối ngọt ngào",
+        "words": [
+          {
+            "text": "Now",
+            "duration": 0.37
+          },
+          {
+            "text": "change",
+            "duration": 0.52
+          },
+          {
+            "text": "the",
+            "duration": 0.37
+          },
+          {
+            "text": "vowel",
+            "duration": 0.47
+          },
+          {
+            "text": "sound",
+            "duration": 0.47
+          },
+          {
+            "text": "to",
+            "duration": 0.31
+          },
+          {
+            "text": "A:",
+            "duration": 0.26
+          },
+          {
+            "text": "I",
+            "duration": 0.26
+          },
+          {
+            "text": "like",
+            "duration": 0.42
+          },
+          {
+            "text": "to",
+            "duration": 0.31
+          },
+          {
+            "text": "ate,",
+            "duration": 0.55
+          },
+          {
+            "text": "ate,",
+            "duration": 0.55
+          },
+          {
+            "text": "ate",
+            "duration": 0.37
+          },
+          {
+            "text": "ay-ples",
+            "duration": 0.52
+          },
+          {
+            "text": "and",
+            "duration": 0.37
+          },
+          {
+            "text": "ba-nay-nays",
+            "duration": 1.7
+          }
+        ]
       },
       {
         "time": 26,
         "text": "Now change to E: I like to eat, eat, eat ee-ples and bee-nee-nees",
-        "translation": "Đổi sang âm E nào: Luyện âm nguyên âm thật vui"
+        "translation": "Đổi sang âm E nào: Luyện âm nguyên âm thật vui",
+        "words": [
+          {
+            "text": "Now",
+            "duration": 0.57
+          },
+          {
+            "text": "change",
+            "duration": 0.82
+          },
+          {
+            "text": "to",
+            "duration": 0.49
+          },
+          {
+            "text": "E:",
+            "duration": 0.41
+          },
+          {
+            "text": "I",
+            "duration": 0.41
+          },
+          {
+            "text": "like",
+            "duration": 0.66
+          },
+          {
+            "text": "to",
+            "duration": 0.49
+          },
+          {
+            "text": "eat,",
+            "duration": 0.86
+          },
+          {
+            "text": "eat,",
+            "duration": 0.86
+          },
+          {
+            "text": "eat",
+            "duration": 0.57
+          },
+          {
+            "text": "ee-ples",
+            "duration": 0.82
+          },
+          {
+            "text": "and",
+            "duration": 0.57
+          },
+          {
+            "text": "bee-nee-nees",
+            "duration": 2.87
+          }
+        ]
       }
-    ]
+    ],
+    "aiSynced": false,
+    "syncMethod": "heuristic"
   },
   {
     "id": "clean-up-song",
@@ -7034,24 +8860,150 @@
       {
         "time": 3,
         "text": "Clean up, clean up, everybody everywhere",
-        "translation": "Dọn dẹp nào, dọn dẹp nào, mọi người ở khắp mọi nơi"
+        "translation": "Dọn dẹp nào, dọn dẹp nào, mọi người ở khắp mọi nơi",
+        "words": [
+          {
+            "text": "Clean",
+            "duration": 0.32
+          },
+          {
+            "text": "up,",
+            "duration": 0.32
+          },
+          {
+            "text": "clean",
+            "duration": 0.32
+          },
+          {
+            "text": "up,",
+            "duration": 0.32
+          },
+          {
+            "text": "everybody",
+            "duration": 0.46
+          },
+          {
+            "text": "everywhere",
+            "duration": 1.25
+          }
+        ]
       },
       {
         "time": 8,
         "text": "Clean up, clean up, everybody do your share",
-        "translation": "Dọn dẹp nào, dọn dẹp nào, mỗi người hãy góp một tay"
+        "translation": "Dọn dẹp nào, dọn dẹp nào, mỗi người hãy góp một tay",
+        "words": [
+          {
+            "text": "Clean",
+            "duration": 0.51
+          },
+          {
+            "text": "up,",
+            "duration": 0.51
+          },
+          {
+            "text": "clean",
+            "duration": 0.51
+          },
+          {
+            "text": "up,",
+            "duration": 0.51
+          },
+          {
+            "text": "everybody",
+            "duration": 0.73
+          },
+          {
+            "text": "do",
+            "duration": 0.34
+          },
+          {
+            "text": "your",
+            "duration": 0.45
+          },
+          {
+            "text": "share",
+            "duration": 1.26
+          }
+        ]
       },
       {
         "time": 13,
         "text": "Put the toys away, put the books away",
-        "translation": "Cất đồ chơi vào khay, xếp sách lên kệ ngay ngắn"
+        "translation": "Cất đồ chơi vào khay, xếp sách lên kệ ngay ngắn",
+        "words": [
+          {
+            "text": "Put",
+            "duration": 0.44
+          },
+          {
+            "text": "the",
+            "duration": 0.44
+          },
+          {
+            "text": "toys",
+            "duration": 0.5
+          },
+          {
+            "text": "away,",
+            "duration": 0.75
+          },
+          {
+            "text": "put",
+            "duration": 0.44
+          },
+          {
+            "text": "the",
+            "duration": 0.44
+          },
+          {
+            "text": "books",
+            "duration": 0.56
+          },
+          {
+            "text": "away",
+            "duration": 1.25
+          }
+        ]
       },
       {
         "time": 18,
         "text": "Clean up, clean up, put everything away!",
-        "translation": "Dọn dẹp sạch sẽ, cất mọi thứ về đúng chỗ nào!"
+        "translation": "Dọn dẹp sạch sẽ, cất mọi thứ về đúng chỗ nào!",
+        "words": [
+          {
+            "text": "Clean",
+            "duration": 0.65
+          },
+          {
+            "text": "up,",
+            "duration": 0.65
+          },
+          {
+            "text": "clean",
+            "duration": 0.65
+          },
+          {
+            "text": "up,",
+            "duration": 0.65
+          },
+          {
+            "text": "put",
+            "duration": 0.51
+          },
+          {
+            "text": "everything",
+            "duration": 1.02
+          },
+          {
+            "text": "away!",
+            "duration": 1.45
+          }
+        ]
       }
-    ]
+    ],
+    "aiSynced": false,
+    "syncMethod": "heuristic"
   },
   {
     "id": "brush-our-teeth",
@@ -7085,34 +9037,208 @@
       {
         "time": 4,
         "text": "This is the way we brush our teeth",
-        "translation": "Đây là cách chúng mình đánh răng sạch sẽ"
+        "translation": "Đây là cách chúng mình đánh răng sạch sẽ",
+        "words": [
+          {
+            "text": "This",
+            "duration": 0.42
+          },
+          {
+            "text": "is",
+            "duration": 0.31
+          },
+          {
+            "text": "the",
+            "duration": 0.37
+          },
+          {
+            "text": "way",
+            "duration": 0.37
+          },
+          {
+            "text": "we",
+            "duration": 0.31
+          },
+          {
+            "text": "brush",
+            "duration": 0.47
+          },
+          {
+            "text": "our",
+            "duration": 0.37
+          },
+          {
+            "text": "teeth",
+            "duration": 1.18
+          }
+        ]
       },
       {
         "time": 8,
         "text": "Brush our teeth, brush our teeth",
-        "translation": "Đánh răng thật xinh, chải răng thật kỹ"
+        "translation": "Đánh răng thật xinh, chải răng thật kỹ",
+        "words": [
+          {
+            "text": "Brush",
+            "duration": 0.5
+          },
+          {
+            "text": "our",
+            "duration": 0.39
+          },
+          {
+            "text": "teeth,",
+            "duration": 0.75
+          },
+          {
+            "text": "brush",
+            "duration": 0.5
+          },
+          {
+            "text": "our",
+            "duration": 0.39
+          },
+          {
+            "text": "teeth",
+            "duration": 1.26
+          }
+        ]
       },
       {
         "time": 12,
         "text": "This is the way we brush our teeth",
-        "translation": "Đây là cách chúng mình đánh răng sạch sẽ"
+        "translation": "Đây là cách chúng mình đánh răng sạch sẽ",
+        "words": [
+          {
+            "text": "This",
+            "duration": 0.42
+          },
+          {
+            "text": "is",
+            "duration": 0.31
+          },
+          {
+            "text": "the",
+            "duration": 0.37
+          },
+          {
+            "text": "way",
+            "duration": 0.37
+          },
+          {
+            "text": "we",
+            "duration": 0.31
+          },
+          {
+            "text": "brush",
+            "duration": 0.47
+          },
+          {
+            "text": "our",
+            "duration": 0.37
+          },
+          {
+            "text": "teeth",
+            "duration": 1.18
+          }
+        ]
       },
       {
         "time": 16,
         "text": "So early in the morning!",
-        "translation": "Vào mỗi buổi sớm mai thức dậy!"
+        "translation": "Vào mỗi buổi sớm mai thức dậy!",
+        "words": [
+          {
+            "text": "So",
+            "duration": 0.41
+          },
+          {
+            "text": "early",
+            "duration": 0.62
+          },
+          {
+            "text": "in",
+            "duration": 0.41
+          },
+          {
+            "text": "the",
+            "duration": 0.48
+          },
+          {
+            "text": "morning!",
+            "duration": 1.88
+          }
+        ]
       },
       {
         "time": 20,
         "text": "This is the way we wash our face",
-        "translation": "Đây là cách chúng mình rửa mặt thật mát"
+        "translation": "Đây là cách chúng mình rửa mặt thật mát",
+        "words": [
+          {
+            "text": "This",
+            "duration": 0.56
+          },
+          {
+            "text": "is",
+            "duration": 0.42
+          },
+          {
+            "text": "the",
+            "duration": 0.49
+          },
+          {
+            "text": "way",
+            "duration": 0.49
+          },
+          {
+            "text": "we",
+            "duration": 0.42
+          },
+          {
+            "text": "wash",
+            "duration": 0.56
+          },
+          {
+            "text": "our",
+            "duration": 0.49
+          },
+          {
+            "text": "face",
+            "duration": 1.39
+          }
+        ]
       },
       {
         "time": 25,
         "text": "So early in the morning!",
-        "translation": "Vào mỗi buổi sớm mai thức dậy!"
+        "translation": "Vào mỗi buổi sớm mai thức dậy!",
+        "words": [
+          {
+            "text": "So",
+            "duration": 0.43
+          },
+          {
+            "text": "early",
+            "duration": 0.65
+          },
+          {
+            "text": "in",
+            "duration": 0.43
+          },
+          {
+            "text": "the",
+            "duration": 0.5
+          },
+          {
+            "text": "morning!",
+            "duration": 1.98
+          }
+        ]
       }
-    ]
+    ],
+    "aiSynced": false,
+    "syncMethod": "heuristic"
   },
   {
     "id": "ten-in-the-bed",
@@ -7146,29 +9272,193 @@
       {
         "time": 5,
         "text": "There were ten in the bed and the little one said",
-        "translation": "Có mười bạn trên giường và bạn nhỏ nhất bảo rằng"
+        "translation": "Có mười bạn trên giường và bạn nhỏ nhất bảo rằng",
+        "words": [
+          {
+            "text": "There",
+            "duration": 0.45
+          },
+          {
+            "text": "were",
+            "duration": 0.4
+          },
+          {
+            "text": "ten",
+            "duration": 0.35
+          },
+          {
+            "text": "in",
+            "duration": 0.3
+          },
+          {
+            "text": "the",
+            "duration": 0.35
+          },
+          {
+            "text": "bed",
+            "duration": 0.35
+          },
+          {
+            "text": "and",
+            "duration": 0.35
+          },
+          {
+            "text": "the",
+            "duration": 0.35
+          },
+          {
+            "text": "little",
+            "duration": 0.51
+          },
+          {
+            "text": "one",
+            "duration": 0.35
+          },
+          {
+            "text": "said",
+            "duration": 1.01
+          }
+        ]
       },
       {
         "time": 10,
         "text": "'Roll over, roll over!'",
-        "translation": "'Lăn qua đi, lăn qua đi nào!'"
+        "translation": "'Lăn qua đi, lăn qua đi nào!'",
+        "words": [
+          {
+            "text": "'Roll",
+            "duration": 0.33
+          },
+          {
+            "text": "over,",
+            "duration": 0.5
+          },
+          {
+            "text": "roll",
+            "duration": 0.33
+          },
+          {
+            "text": "over!'",
+            "duration": 0.83
+          }
+        ]
       },
       {
         "time": 14,
         "text": "So they all rolled over and one fell out",
-        "translation": "Thế là tất cả lăn qua và một bạn rơi xuống đất"
+        "translation": "Thế là tất cả lăn qua và một bạn rơi xuống đất",
+        "words": [
+          {
+            "text": "So",
+            "duration": 0.37
+          },
+          {
+            "text": "they",
+            "duration": 0.49
+          },
+          {
+            "text": "all",
+            "duration": 0.43
+          },
+          {
+            "text": "rolled",
+            "duration": 0.61
+          },
+          {
+            "text": "over",
+            "duration": 0.49
+          },
+          {
+            "text": "and",
+            "duration": 0.43
+          },
+          {
+            "text": "one",
+            "duration": 0.43
+          },
+          {
+            "text": "fell",
+            "duration": 0.49
+          },
+          {
+            "text": "out",
+            "duration": 1.07
+          }
+        ]
       },
       {
         "time": 19,
         "text": "Nine! There were nine in the bed and the little one said...",
-        "translation": "Còn chín bạn trên giường và bạn nhỏ lại bảo..."
+        "translation": "Còn chín bạn trên giường và bạn nhỏ lại bảo...",
+        "words": [
+          {
+            "text": "Nine!",
+            "duration": 0.64
+          },
+          {
+            "text": "There",
+            "duration": 0.48
+          },
+          {
+            "text": "were",
+            "duration": 0.43
+          },
+          {
+            "text": "nine",
+            "duration": 0.43
+          },
+          {
+            "text": "in",
+            "duration": 0.32
+          },
+          {
+            "text": "the",
+            "duration": 0.38
+          },
+          {
+            "text": "bed",
+            "duration": 0.38
+          },
+          {
+            "text": "and",
+            "duration": 0.38
+          },
+          {
+            "text": "the",
+            "duration": 0.38
+          },
+          {
+            "text": "little",
+            "duration": 0.54
+          },
+          {
+            "text": "one",
+            "duration": 0.38
+          },
+          {
+            "text": "said...",
+            "duration": 1.07
+          }
+        ]
       },
       {
         "time": 25,
         "text": "Good night!",
-        "translation": "Chúc ngủ ngon nhé!"
+        "translation": "Chúc ngủ ngon nhé!",
+        "words": [
+          {
+            "text": "Good",
+            "duration": 0.42
+          },
+          {
+            "text": "night!",
+            "duration": 1.18
+          }
+        ]
       }
-    ]
+    ],
+    "aiSynced": false,
+    "syncMethod": "heuristic"
   },
   {
     "id": "walking-in-the-jungle",
@@ -7202,29 +9492,165 @@
       {
         "time": 5,
         "text": "Walking in the jungle, walking in the jungle",
-        "translation": "Đi dạo trong rừng xanh, bước đi trong rừng già"
+        "translation": "Đi dạo trong rừng xanh, bước đi trong rừng già",
+        "words": [
+          {
+            "text": "Walking",
+            "duration": 0.48
+          },
+          {
+            "text": "in",
+            "duration": 0.26
+          },
+          {
+            "text": "the",
+            "duration": 0.3
+          },
+          {
+            "text": "jungle,",
+            "duration": 0.65
+          },
+          {
+            "text": "walking",
+            "duration": 0.48
+          },
+          {
+            "text": "in",
+            "duration": 0.26
+          },
+          {
+            "text": "the",
+            "duration": 0.3
+          },
+          {
+            "text": "jungle",
+            "duration": 1.08
+          }
+        ]
       },
       {
         "time": 9,
         "text": "We're not afraid, we're not afraid",
-        "translation": "Chúng mình chẳng sợ đâu, chúng mình thật dũng cảm"
+        "translation": "Chúng mình chẳng sợ đâu, chúng mình thật dũng cảm",
+        "words": [
+          {
+            "text": "We're",
+            "duration": 0.34
+          },
+          {
+            "text": "not",
+            "duration": 0.3
+          },
+          {
+            "text": "afraid,",
+            "duration": 0.64
+          },
+          {
+            "text": "we're",
+            "duration": 0.34
+          },
+          {
+            "text": "not",
+            "duration": 0.3
+          },
+          {
+            "text": "afraid",
+            "duration": 1.07
+          }
+        ]
       },
       {
         "time": 14,
         "text": "One step, two steps, three steps forward",
-        "translation": "Một bước, hai bước, ba bước tiến lên"
+        "translation": "Một bước, hai bước, ba bước tiến lên",
+        "words": [
+          {
+            "text": "One",
+            "duration": 0.31
+          },
+          {
+            "text": "step,",
+            "duration": 0.54
+          },
+          {
+            "text": "two",
+            "duration": 0.31
+          },
+          {
+            "text": "steps,",
+            "duration": 0.6
+          },
+          {
+            "text": "three",
+            "duration": 0.4
+          },
+          {
+            "text": "steps",
+            "duration": 0.4
+          },
+          {
+            "text": "forward",
+            "duration": 1.23
+          }
+        ]
       },
       {
         "time": 18,
         "text": "Stop! Listen! What's that?",
-        "translation": "Dừng lại! Lắng nghe xem! Âm thanh gì thế?"
+        "translation": "Dừng lại! Lắng nghe xem! Âm thanh gì thế?",
+        "words": [
+          {
+            "text": "Stop!",
+            "duration": 0.43
+          },
+          {
+            "text": "Listen!",
+            "duration": 0.54
+          },
+          {
+            "text": "What's",
+            "duration": 0.32
+          },
+          {
+            "text": "that?",
+            "duration": 0.71
+          }
+        ]
       },
       {
         "time": 23,
         "text": "It's a frog! Hop hop hop!",
-        "translation": "Đó là một chú ếch! Nhảy nhảy nhảy nào!"
+        "translation": "Đó là một chú ếch! Nhảy nhảy nhảy nào!",
+        "words": [
+          {
+            "text": "It's",
+            "duration": 0.61
+          },
+          {
+            "text": "a",
+            "duration": 0.43
+          },
+          {
+            "text": "frog!",
+            "duration": 1.04
+          },
+          {
+            "text": "Hop",
+            "duration": 0.61
+          },
+          {
+            "text": "hop",
+            "duration": 0.61
+          },
+          {
+            "text": "hop!",
+            "duration": 1.51
+          }
+        ]
       }
-    ]
+    ],
+    "aiSynced": false,
+    "syncMethod": "heuristic"
   },
   {
     "id": "one-little-finger",
@@ -7258,29 +9684,193 @@
       {
         "time": 4,
         "text": "One little finger, one little finger, tap tap tap",
-        "translation": "Một ngón tay nhỏ xinh, gõ nhẹ gõ nhẹ nào"
+        "translation": "Một ngón tay nhỏ xinh, gõ nhẹ gõ nhẹ nào",
+        "words": [
+          {
+            "text": "One",
+            "duration": 0.43
+          },
+          {
+            "text": "little",
+            "duration": 0.61
+          },
+          {
+            "text": "finger,",
+            "duration": 0.91
+          },
+          {
+            "text": "one",
+            "duration": 0.43
+          },
+          {
+            "text": "little",
+            "duration": 0.61
+          },
+          {
+            "text": "finger,",
+            "duration": 0.91
+          },
+          {
+            "text": "tap",
+            "duration": 0.43
+          },
+          {
+            "text": "tap",
+            "duration": 0.43
+          },
+          {
+            "text": "tap",
+            "duration": 1.06
+          }
+        ]
       },
       {
         "time": 10,
         "text": "Point your finger up, point your finger down",
-        "translation": "Chỉ ngón tay lên trời, chỉ ngón tay xuống đất"
+        "translation": "Chỉ ngón tay lên trời, chỉ ngón tay xuống đất",
+        "words": [
+          {
+            "text": "Point",
+            "duration": 0.52
+          },
+          {
+            "text": "your",
+            "duration": 0.46
+          },
+          {
+            "text": "finger",
+            "duration": 0.58
+          },
+          {
+            "text": "up,",
+            "duration": 0.52
+          },
+          {
+            "text": "point",
+            "duration": 0.52
+          },
+          {
+            "text": "your",
+            "duration": 0.46
+          },
+          {
+            "text": "finger",
+            "duration": 0.58
+          },
+          {
+            "text": "down",
+            "duration": 1.16
+          }
+        ]
       },
       {
         "time": 15,
         "text": "Put it on your head. Head!",
-        "translation": "Đặt ngón tay lên đầu nào. Cái đầu!"
+        "translation": "Đặt ngón tay lên đầu nào. Cái đầu!",
+        "words": [
+          {
+            "text": "Put",
+            "duration": 0.36
+          },
+          {
+            "text": "it",
+            "duration": 0.31
+          },
+          {
+            "text": "on",
+            "duration": 0.31
+          },
+          {
+            "text": "your",
+            "duration": 0.41
+          },
+          {
+            "text": "head.",
+            "duration": 0.61
+          },
+          {
+            "text": "Head!",
+            "duration": 1.02
+          }
+        ]
       },
       {
         "time": 20,
         "text": "One little finger, one little finger, tap tap tap",
-        "translation": "Một ngón tay nhỏ xinh, gõ nhẹ gõ nhẹ nào"
+        "translation": "Một ngón tay nhỏ xinh, gõ nhẹ gõ nhẹ nào",
+        "words": [
+          {
+            "text": "One",
+            "duration": 0.43
+          },
+          {
+            "text": "little",
+            "duration": 0.61
+          },
+          {
+            "text": "finger,",
+            "duration": 0.91
+          },
+          {
+            "text": "one",
+            "duration": 0.43
+          },
+          {
+            "text": "little",
+            "duration": 0.61
+          },
+          {
+            "text": "finger,",
+            "duration": 0.91
+          },
+          {
+            "text": "tap",
+            "duration": 0.43
+          },
+          {
+            "text": "tap",
+            "duration": 0.43
+          },
+          {
+            "text": "tap",
+            "duration": 1.06
+          }
+        ]
       },
       {
         "time": 26,
         "text": "Put it on your nose. Nose!",
-        "translation": "Đặt ngón tay lên mũi nào. Cái mũi!"
+        "translation": "Đặt ngón tay lên mũi nào. Cái mũi!",
+        "words": [
+          {
+            "text": "Put",
+            "duration": 0.57
+          },
+          {
+            "text": "it",
+            "duration": 0.49
+          },
+          {
+            "text": "on",
+            "duration": 0.49
+          },
+          {
+            "text": "your",
+            "duration": 0.65
+          },
+          {
+            "text": "nose.",
+            "duration": 0.98
+          },
+          {
+            "text": "Nose!",
+            "duration": 1.63
+          }
+        ]
       }
-    ]
+    ],
+    "aiSynced": false,
+    "syncMethod": "heuristic"
   },
   {
     "id": "days-of-the-week",
@@ -7314,24 +9904,110 @@
       {
         "time": 4,
         "text": "Sunday, Monday, Tuesday, Wednesday",
-        "translation": "Chủ nhật, Thứ hai, Thứ ba, Thứ tư"
+        "translation": "Chủ nhật, Thứ hai, Thứ ba, Thứ tư",
+        "words": [
+          {
+            "text": "Sunday,",
+            "duration": 0.38
+          },
+          {
+            "text": "Monday,",
+            "duration": 0.38
+          },
+          {
+            "text": "Tuesday,",
+            "duration": 0.42
+          },
+          {
+            "text": "Wednesday",
+            "duration": 0.82
+          }
+        ]
       },
       {
         "time": 8,
         "text": "Thursday, Friday, Saturday",
-        "translation": "Thứ năm, Thứ sáu, Thứ bảy"
+        "translation": "Thứ năm, Thứ sáu, Thứ bảy",
+        "words": [
+          {
+            "text": "Thursday,",
+            "duration": 0.43
+          },
+          {
+            "text": "Friday,",
+            "duration": 0.36
+          },
+          {
+            "text": "Saturday",
+            "duration": 0.71
+          }
+        ]
       },
       {
         "time": 12,
         "text": "Seven days are in a week",
-        "translation": "Bảy ngày họp thành một tuần lễ vui tươi"
+        "translation": "Bảy ngày họp thành một tuần lễ vui tươi",
+        "words": [
+          {
+            "text": "Seven",
+            "duration": 0.62
+          },
+          {
+            "text": "days",
+            "duration": 0.55
+          },
+          {
+            "text": "are",
+            "duration": 0.48
+          },
+          {
+            "text": "in",
+            "duration": 0.41
+          },
+          {
+            "text": "a",
+            "duration": 0.35
+          },
+          {
+            "text": "week",
+            "duration": 1.38
+          }
+        ]
       },
       {
         "time": 16,
         "text": "Sing them happy, sing them loud!",
-        "translation": "Bé hãy hát thật vui, hát thật vang nào!"
+        "translation": "Bé hãy hát thật vui, hát thật vang nào!",
+        "words": [
+          {
+            "text": "Sing",
+            "duration": 0.59
+          },
+          {
+            "text": "them",
+            "duration": 0.59
+          },
+          {
+            "text": "happy,",
+            "duration": 0.99
+          },
+          {
+            "text": "sing",
+            "duration": 0.59
+          },
+          {
+            "text": "them",
+            "duration": 0.59
+          },
+          {
+            "text": "loud!",
+            "duration": 1.47
+          }
+        ]
       }
-    ]
+    ],
+    "aiSynced": false,
+    "syncMethod": "heuristic"
   },
   {
     "id": "the-train-song",

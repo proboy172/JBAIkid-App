@@ -28,6 +28,8 @@ export interface Song {
   introDuration?: number; // Time in seconds for the intro music
   bpm?: number; // Beats per minute for the song
   keyVocab?: SongVocab[];
+  /** Chủ đề gắn thủ công cho bài hát tiếng Việt (dùng để lọc chính xác) */
+  theme?: string;
 }
 
 import songsEnData from "./songs-en.json";
@@ -38,7 +40,12 @@ import { isUnplayableVideo } from "@/utils/videoHealthManager";
 export const songsEn: Song[] = songsEnData as Song[];
 export const songsVi: Song[] = songsViData as Song[];
 
-export function getRecommendedSongs(currentSong: Song, count = 16, randomMode = false): Song[] {
+export function getRecommendedSongs(
+  currentSong: Song,
+  count = 16,
+  randomMode = false,
+  language?: "en" | "vi"
+): Song[] {
   const shuffle = <T>(arr: T[]): T[] => {
     const copy = [...arr];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -48,11 +55,12 @@ export function getRecommendedSongs(currentSong: Song, count = 16, randomMode = 
     return copy;
   };
 
-  const allOtherSongs = [...songsEn, ...songsVi].filter(
+  const pool = language === "en" ? songsEn : language === "vi" ? songsVi : [...songsEn, ...songsVi];
+  const allOtherSongs = pool.filter(
     (s) => s.id !== currentSong.id && !isUnplayableVideo(s.youtubeId)
   );
 
-  if (randomMode) {
+  if (randomMode || language) {
     return shuffle(allOtherSongs).slice(0, count);
   }
 
